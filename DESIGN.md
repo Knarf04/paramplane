@@ -1,6 +1,6 @@
 # ParamPlane design and implementation plan
 
-Version 0.1 · 2026-11-28 · Implementation handoff
+Version 0.2 · 2026-11-28 · Next-stage goals added; original handoff retained
 
 **Shared parameters, independent execution.**
 
@@ -8,7 +8,7 @@ ParamPlane separates frozen model parameter ownership, placement and delivery fr
 
 The first release must provide a useful **single-GPU shared-resident mode**. Multi-GPU streaming extends that working foundation. Persistent caching of previously used layers is optional and is not part of the initial design. Prefetching, sharing concurrent reads, and safe buffer reuse are core features.
 
-This document can be copied to `DESIGN.md` in the new repository. Interfaces below are proposed contracts, not APIs already available in a published package. The existing research prototype is described in the final section; its implementation status does not imply that all requirements here are complete.
+**Current next-stage goal: [§17 — per-parameter sharding and overlapped one-sided delivery](#17-next-stage-per-parameter-sharding-and-overlapped-one-sided-delivery).** Sections 1–16 retain the initial design and handoff; §17 sets the development priority after the first H200 validation. Proposed contracts are not claims of implementation. See [README.md](README.md) for implemented features and saved validation evidence.
 
 ## 1 Purpose and scope
 
@@ -189,7 +189,7 @@ Queued acquisitions must not block release, completion, cancellation or shutdown
 
 The first topology is a single host with explicitly enumerated owner GPUs. Inspect physical GPU identity, usable capacity, peer-access capability and interconnect connectivity. Do not assume that two H200s have a particular NVLink configuration. Pin a placement manifest before publishing readiness.
 
-For sharding, begin with balanced byte ranges across owners, grouped by storage dtype and preserving canonical alias identity. Each local consumer receives a full execution unit reconstructed from those ranges. This is parameter storage sharding; a unit's matrix multiplication still runs on the worker's own GPU. Heterogeneous capacity and arbitrary topology optimization can follow after the two-GPU case is correct.
+For the initial implementation, begin with balanced byte ranges across owners, grouped by storage dtype and preserving canonical alias identity. The next stage in §17 adds per-parameter sharding and retains the flat layout as a comparison path. Each local consumer receives a full execution unit reconstructed from those ranges. This is parameter storage sharding; a unit's matrix multiplication still runs on the worker's own GPU. Heterogeneous capacity and arbitrary topology optimization can follow after the two-GPU case is correct.
 
 | Backend | Request semantics | Role |
 |---|---|---|
@@ -358,4 +358,90 @@ The research pack promotes some values to FP32 and derives others; preserving th
 
 The recorded prototype has 17 passing CPU tests and no validated NVSHMEM implementation or multi-GPU performance result. Its reference document is `doc/rebuild/sharded_weight_owner_20261128.md`. Do not copy the claim that CPU parity establishes GPU readiness. Preserve the originating experiments and their settings during extraction.
 
-The implementation agent should begin with M0 and M1, make the single-GPU example work independently, and keep every later backend behind the same explicit ownership and execution contracts. No name or architectural abstraction by itself establishes novelty; the reusable package and measured benefits must carry that claim.
+The initial handoff began with M0 and M1 so the single-GPU example worked independently. The active next stage is now §17; every later backend remains behind the same explicit ownership and execution contracts. No name or architectural abstraction by itself establishes novelty; the reusable package and measured benefits must carry that claim.
+
+## 17 Next stage: per-parameter sharding and overlapped one-sided delivery
+
+**Status: active development goal, approved 2026-11-28. Not implemented or performance-validated by this document.** This section sets the next stage after the initial H200 validation. It extends M4 and completes the intended M5 contract; the original implementation sequence and prototype notes above remain historical context.
+
+**Goal:** provide a distributed parameter service in which independent GPU workers fetch FSDP2-style parameter shards on demand, overlap delivery with computation through CUDA events, and use bounded memory. Demonstrate the benefit in completed real-model work under a fixed GPU/memory budget. Preserve the independently usable single-GPU shared-resident fallback.
+
+The systems contribution to establish is independent request scheduling with explicit communication/computation dependencies, resource accounting and measurable throughput. Neither adopting DTensor nor adding NVSHMEM alone establishes a contribution or a speedup. Same-host NVLink results do not establish cross-node RDMA performance.
+
+### 17.1 Starting point and scope
+
+The source baseline for this plan is `5f10201`. Its sharded placement divides the whole checkpoint arena into contiguous byte ranges (`placement.shard_ranges`); `owner._fill` reconstructs requested units with peer copies. Owners exchange source mappings at startup, so a source owner does not execute a matching per-layer gather. Readiness and release still use device synchronization in `owner._fill` and `client.use_many`. Depth-one prefetch exists, but the fine-grained event path does not.
+
+The saved eight-H200 validation is tied to the runtime hash recorded in `benchmarks/results/h200_run_20261129T035501Z/`, subsequently pinned by `bdff8e0`. That evidence covers the earlier synchronous paths. It does not certify the new stage or independently validate changes made afterward. The existing real-model benchmarks used one worker per configuration; concurrent real-model throughput remains to be established.
+
+Required scope: frozen weights, Linux/CUDA, one host, independent workers each computing on one GPU, static source placement, existing supported adapters and unchanged arithmetic. Keep the current flat layout and synchronous path available as explicit comparison modes. No persistent cache of completed layers is required: keep active materializations and bounded prefetch, then reuse their allocations.
+
+### 17.2 Parameter layout and DTensor boundary
+
+Replace the flat-checkpoint default for the new backend with a versioned **per-parameter layout**. Start with a one-dimensional owner mesh and dimension-zero sharding of eligible dense parameters, following FSDP2's default layout. A tensor's rows are distributed across owners, so a typical execution unit draws from several source GPUs. This distributes potential source traffic; it does not guarantee saturation of every link. [FSDP2 sharding](https://docs.pytorch.org/docs/2.15/distributed.fsdp.fully_shard.html)
+
+- Record each canonical tensor's global shape/dtype, shard dimension, owner-local offsets, valid extents, alignment/padding, alias map and unit reconstruction map. Define deterministic treatment of uneven dimensions, empty shards, scalars and small tensors; any replication must be explicit and charged to the memory budget.
+- Preserve stored bytes exactly, including mixed dtypes and tied embedding/output weights. Do not upcast canonical storage or duplicate tied tensors because they appear in multiple units.
+- Pack compatible local pieces for a unit into contiguous transfer ranges where useful. The packing map must reconstruct the canonical tensor layout; report and budget any destination unpacking or extra staging. Avoid a separate tiny transfer per parameter when batching is possible.
+- Use DTensor/DeviceMesh for layout representation and interoperability where appropriate; keep the native manifest independently readable. Prove a small native-layout/DTensor shard equivalence case. General distributed-checkpoint format support is a separate feature, not implied by this check.
+- Only owners participate in an owner mesh. Workers do not join collective groups for each forward. The request path must not invoke `DTensor.full_tensor()`, Shard-to-Replicate redistribution, or FSDP unsharding: those require collective participation. ParamPlane supplies its own one-sided materialization. [DTensor materialization](https://docs.pytorch.org/docs/2.15/distributed.tensor.html)
+
+### 17.3 Event-based materialization and leases
+
+Fine-grained readiness and completion are required, not an optional optimization. Introduce an asynchronous backend contract returning a completion token for **all** local and remote pieces of a materialization. Begin with explicit CUDA peer-copy streams. Merely adding `non_blocking=True` is not the completion protocol.
+
+For each slot generation:
+
+1. Reserve capacity and the generation before submitting any transfer. Local source reads and remote copies must all belong to its dependency graph.
+2. Submit copies on explicit transfer streams. Join their completion on a readiness stream and enqueue recording of an interprocess, non-timing ready event.
+3. Publish the slot, generation and ready-event handle only after that record call has been issued. The CPU need not wait for GPU completion. A worker may bind the views, but every consuming compute stream must first wait on readiness.
+4. After the final weight use, join any adapter side streams and record a completion event for that reader's lease. Remove bindings and send logical release with the event identity. Returning from Python or sending release is not proof of GPU completion.
+5. Retire the generation only after all readers, transfers and reservations are accounted for. Any next overwrite must be ordered after every completion dependency; a dependent reuse may be enqueued without a host/device-wide wait.
+6. Retain IPC objects and event identities until their users have acknowledged retirement. Start with distinct ready events per generation and completion events per lease. Re-recording or pooling an event is permitted only after the previous generation's consumers can no longer observe it. Uncertain reader completion quarantines the slot.
+
+CUDA permits waiting on an event that was never recorded to succeed immediately; record-before-publication is therefore an explicit protocol invariant. A PyTorch event supports IPC and stream waits, but the package must validate its cross-process lifecycle on supported versions. [CUDA event ordering](https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-host-programming.html), [PyTorch event IPC](https://docs.pytorch.org/docs/2.15/generated/torch.cuda.Event.html)
+
+No device-wide synchronization in the normal asynchronous acquire/compute/release path. Startup, integrity inspection, conservative debug mode and final drain may synchronize. Required stress cases include delayed transfer, delayed side-stream reads, multiple readers, rapid slot generations, stale/duplicate messages, cancellation during transfer, worker disconnect and owner loss. Cancellation never frees a destination while a transfer can still write it.
+
+### 17.4 Independent progress, scheduling and transport
+
+Demonstrate owner 0 serving layer 4 while owner 1 serves layer 19 and owner 2 has no local worker but still supplies source shards. No per-request matching call at the remote owner, global layer barrier or common worker sequence is allowed. Owners remain alive and maintain valid published allocations.
+
+Use bounded per-worker request credits and per-owner transfer/slot budgets. Coalesce simultaneous requests for the same local unit generation, prioritize demand over speculative prefetch, and prevent starvation. Release, completion and cancellation processing must remain live when demand is queued. Begin with prefetch depth zero and one; arbitrary depth or a cache policy is not a stage requirement.
+
+Bound the union of workers' live units explicitly. Different workers asking for every layer must produce backpressure, not an automatic full-model materialization. Track bytes and contention by source/destination; packing and striping can improve transfer efficiency, but fan-out, destination bandwidth, HBM traffic and compute contention can still limit throughput.
+
+**Transport order:** first make the event protocol work with the existing same-host peer mechanism. Then add an optional NVSHMEM get backend behind the same completion-token contract. Owners publish immutable symmetric source buffers with coordinated setup/allocation/teardown; workers stay outside the NVSHMEM group. Stream submission alone is not remote-operation completion: implement the selected API's completion semantics before recording readiness. [NVSHMEM CUDA interaction](https://docs.nvidia.com/nvshmem/api/latest/cuda-interactions.html)
+
+Keep worker-visible destination slots in ordinary CUDA IPC-compatible allocations initially. Do not assume DLPack interoperability makes symmetric allocations exportable through the current IPC mechanism. Unsupported transport/topology combinations fail visibly. Multi-node transport and heterogeneous topology optimization are follow-on work; the first target is measured same-host behavior.
+
+### 17.5 Deliverables and execution order
+
+| Step | Deliverable | Completion evidence |
+|---|---|---|
+| S0 Baseline | Pin source, supported topology, numerical policy, memory budgets and current synchronous measurements | Exact transport/model reference and one-/multi-worker baseline; startup and steady-state times separated |
+| S1 Layout | Versioned per-parameter sharding, packing and reconstruction, with the flat layout retained | Exact CPU reconstruction for edge cases; two-GPU byte parity; DTensor layout equivalence; alias/dtype preservation |
+| S2 Async peer path | Ready/done IPC events, per-generation leases, asynchronous copies and bounded depth-one prefetch | Lifetime/failure stress tests, independent request schedules and no hot-path device-wide sync; output parity |
+| S3 Concurrent workloads | Credits, demand priority, coalescing, cancellation and observability | Aligned and staggered real-model workers progress within budget; no starvation or silent memory growth; overlap trace |
+| S4 Optional NVSHMEM | Alternate get transport using the same layout and completion contract | Same correctness/independence gates and a like-for-like comparison to peer transfer; no NVSHMEM dependency for base use |
+| S5 Evidence and release | Reproducible reports, capability matrix, examples and limitations | Source-pinned artifacts, numerical gates enforced, measured throughput/memory/wait latency, and documented fallback |
+
+S1 and S2 are separable implementation changes so layout and synchronization effects can be measured independently. S2's event protocol must also be testable with the old flat layout. S4 follows a working peer path; its absence does not block a correct useful S0–S3 release. Keep failed or neutral performance comparisons in the report.
+
+### 17.6 Performance acceptance and stopping rules
+
+Use the same model, inputs, execution precision, work amount and physical resource budget for each comparison. Establish exact byte reconstruction and predeclared numerical acceptance first. Start with one and two workers; raise concurrency only within measured memory capacity. The minimum comparison set is:
+
+- Private copies versus shared resident on one GPU; replicated resident versus streaming when both fit.
+- Flat versus per-parameter placement with synchronization and workload held fixed.
+- Synchronous versus event-based peer delivery, then prefetch depth zero versus one, with layout held fixed.
+- Aligned requests versus staggered/different-rate workers, plus an idle source owner. Include concurrent workers on a real supported checkpoint.
+- If implemented, peer versus NVSHMEM with the same layout, slots and schedules. A coordinated collective reference is useful for aligned workloads; it must not be presented as an independent-request service.
+
+Report completed jobs/tokens per second, end-to-end wall time, physical GPU memory (including source, slots, contexts and private state), parameter-wait latency including tail latency, per-worker progress/fairness, transfer bytes, coalescing and prefetch hit/cancel counts. Repeat steady-state comparisons and show variability. Save profiler traces with transfer, wait and compute ranges; account for packing/unpacking time. An overlap trace alone does not demonstrate a throughput gain.
+
+Engineering completion requires correctness, bounded memory and independent progress. A performance-success claim additionally requires a reproducible useful-work improvement at a fixed resource budget, or a quantified capacity gain for a workload that the resident baseline cannot fit, with its throughput cost reported. Do not invent a target speedup or count extra runnable processes as success. If sharding or prefetch loses on a workload, retain resident/replicated or depth-zero mode for that workload. Stop performance work on any byte/parity/lifetime failure and resolve it before expansion.
+
+The single-GPU fallback must still load one checkpoint once, map it into multiple independent workers and perform no layer gathers. Its install and execution must not require NVSHMEM, FSDP2, a DTensor process group or `torchrun`. Test private state, parity, clean drain and a concurrent-worker workload. No silent mode change, precision change or private-copy fallback is permitted.
+
+This update authorizes the next-stage design, not a GPU campaign or changes to the running hybrid experiments. Estimate the smallest synthetic GPU check before execution, then use its measured cost to budget real-model comparisons. Do not rent/restart machines or disrupt queued jobs for this stage without the corresponding authorization. A future release/résumé claim should name the measured hardware and benefits; multi-node, RDMA, arbitrary-model and production-reliability claims stay out until separately demonstrated.

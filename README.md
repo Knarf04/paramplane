@@ -69,6 +69,18 @@ These timings are one run on one machine with NVLink between the GPUs and one ac
 
 **Review history.** An independent review after the first H200 run reproduced seven defects on CPU (owner loss not enforced by `start()`, stored mutable buffers shared, outputs aliasing a released slot, split tensors not checked against the manifest, unbounded connection and authentication, ambient autocast in the fp32 forward, biased Bamba configurations accepted); a follow-up found two residual cases (alias inspection stopped at a nesting depth; a trickled answer could outlast the timeout) and a shutdown-ordering defect (owners exiting while peers still mapped their memory). None concerned the normal transfer path. All are fixed, each with a regression test (`tests/unit/test_review_20261128.py`, and the teardown tests under `tests/cuda/`).
 
+## Next stage
+
+The active goal is [per-parameter sharding and overlapped one-sided delivery](DESIGN.md#17-next-stage-per-parameter-sharding-and-overlapped-one-sided-delivery), approved 2026-11-28. This is planned work, not part of the validated implementation above:
+
+- FSDP2-style per-parameter shards with a DTensor-compatible layout; independent workers use one-sided materialization rather than collective unsharding.
+- CUDA IPC ready/completion events, safe generation-based buffer reuse, and next-unit prefetch overlapping current-unit compute without device-wide synchronization in the normal path.
+- Bounded concurrent requests, coalescing, demand priority and progress with staggered workers or idle source owners.
+- A peer-transfer implementation first, then an optional NVSHMEM backend; measured real-model throughput, memory and wait latency, with profiler evidence for overlap.
+- The single-GPU `shared_resident` mode remains independently usable without distributed dependencies or per-layer gathers.
+
+The design sets implementation order, correctness gates and performance acceptance. The current flat/synchronous path remains a comparison baseline. No new GPU campaign is launched by this roadmap update.
+
 ## Not done, not verified
 
 - **Many workers on a real checkpoint.** The real-model run used one worker per configuration; throughput against the number of concurrent workers (the reason to share weights at all) is not measured. With one worker, sharded streaming costs 65 to 100 % more time per token than a resident copy on this model.
