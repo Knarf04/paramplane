@@ -90,6 +90,27 @@ class _Deadlined(Connection):
         return buf
 
 
+    def _send(self, buf, write=os.write):
+        """Writes under the same absolute deadline: non-blocking writes, waiting for room only as long as time is left."""
+        if self.deadline is None:
+            return super()._send(buf, write)
+        handle = self._handle
+        view = memoryview(buf)
+        os.set_blocking(handle, False)
+        try:
+            while len(view):
+                left = self.deadline - time.monotonic()
+                if left <= 0 or not select.select([], [handle], [], left)[1]:
+                    raise TimeoutError("deadline passed while writing")
+                try:
+                    n = write(handle, view)
+                except BlockingIOError:
+                    continue
+                view = view[n:]
+        finally:
+            os.set_blocking(handle, True)
+
+
 def _deadline(sock_or_fd, seconds: float) -> None:
     """Bound every blocking read and write on a socket (kernel timeouts: no thread, no cost per request)."""
     tv = struct.pack("ll", int(seconds), int((seconds - int(seconds)) * 1e6))

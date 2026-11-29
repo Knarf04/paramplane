@@ -307,3 +307,25 @@ def test_coordinated_shutdown_releases_peer_mappings_first(endpoint):
     with pytest.raises(OwnerLost):
         Client.connect(endpoint, device="cpu:0")                                   # no new session once shutdown has begun
     assert svc.stop(force=True) and not os.path.exists(endpoint + ".json")
+
+
+def test_r5_a_slowly_drained_request_cannot_outlast_the_deadline(endpoint):
+    from multiprocessing.connection import Connection, answer_challenge, deliver_challenge
+
+    def drain_slowly(conn):
+        c = Connection(conn.detach())
+        deliver_challenge(c, b"k" * 32); answer_challenge(c, b"k" * 32)
+        try:
+            for _ in range(200):                                                   # 4 KiB every 20 ms: the request never gets through in time
+                os.read(c.fileno(), 4096)
+                time.sleep(0.02)
+        except OSError:
+            pass
+
+    s, held = _server(endpoint, drain_slowly)
+    ch = Channel(endpoint, b"k" * 32, None, timeout=0.2)
+    t0 = time.time()
+    with pytest.raises(OwnerLost):
+        ch.ask("status", blob=b"x" * (4 << 20))                                    # larger than the socket buffer
+    assert time.time() - t0 < 0.7 and ch.conn is None
+    s.close()

@@ -20,6 +20,7 @@ os.environ.setdefault("TRITON_F32_DEFAULT", "ieee")      # before Triton loads: 
 import torch
 import torch.nn.functional as F
 
+import accept
 from paramplane import Client, Placement, Service, build_manifest, status
 from paramplane.adapters import bamba_stepping
 from paramplane.diagnostics import provenance
@@ -127,7 +128,10 @@ def main():
                 new = model.stepper(block=blk).consume(ids, "all").cpu()
                 report["research_forward"]["blocks"][str(blk)] = {"identical": bool(torch.equal(old, new)), "max_abs_diff": float((old - new).abs().max()), "max_abs_dlogit_vs_reference": float((old - ref).abs().max())}
         print("research forward:", report["research_forward"], flush=True)
+    report["rejected"] = accept.bamba(report, expect_research=bool(a.research_forward), n_devices=len(a.devices))
     json.dump(report, open(a.report or os.path.join(a.dir, "report.json"), "w"), indent=1)
+    if report["rejected"]:                                           # a finished benchmark with a wrong result is a failed benchmark
+        raise SystemExit("NOT accepted: " + "; ".join(report["rejected"]))
 
 
 if __name__ == "__main__":

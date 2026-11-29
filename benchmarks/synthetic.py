@@ -16,6 +16,7 @@ import time
 
 import torch
 
+import accept
 from paramplane import Client, Placement, Service, build_manifest, status
 from paramplane.adapters import prefix_units
 from paramplane.diagnostics import provenance
@@ -115,8 +116,11 @@ def run(args):
                 print(json.dumps(run_), flush=True)
     res = {round(r["output_fingerprint"], 5) for r in report["runs"]}
     report["same_fingerprint_in_every_placement"] = len(res) == 1    # mean |output|: a scalar fingerprint, not output equality. Exactness of the weights is `bad_tensors` == 0
+    report["rejected"] = accept.synthetic(report, len(devs))
     json.dump(report, open(os.path.join(args.dir, "report.json"), "w"), indent=1)
-    print(json.dumps({k: v for k, v in report.items() if k != "runs"}))
+    print(json.dumps({k: v for k, v in report.items() if k not in ("runs", "provenance")}))
+    if report["rejected"]:                                           # a finished benchmark with a wrong result is a failed benchmark
+        raise SystemExit("NOT accepted: " + "; ".join(report["rejected"]))
 
 
 if __name__ == "__main__":

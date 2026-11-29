@@ -1,6 +1,7 @@
 #!/bin/bash
 # Validation run on a multi-GPU machine: the test suite, the synthetic benchmark and (when a Bamba checkpoint directory is given) the
-# real-checkpoint benchmark. Fail-fast: a stage that fails ends the run, and COMPLETE.json is written only when every stage succeeded.
+# real-checkpoint benchmark. Fail-fast: a stage that fails ends the run, and COMPLETE.json is written only when every stage succeeded
+# AND its report passed the acceptance rules of benchmarks/accept.py (exact weights, exact placement parity, declared reference tolerance).
 # Every run gets its own directory; nothing from an earlier run is deleted or overwritten.
 #
 #   benchmarks/validate.sh OUT_ROOT [BAMBA_DIR [RESEARCH_FORWARD_DIR]]
@@ -27,6 +28,7 @@ tail -1 "$RUN/pytest.log"
 echo "stage 2: synthetic benchmark"
 $PY benchmarks/synthetic.py --dir "$SYNTH" --devices $DEVICES > "$RUN/synthetic.log" 2>&1 || { echo "FAILED: synthetic benchmark (see $RUN/synthetic.log)"; exit 1; }
 cp "$SYNTH/report.json" "$RUN/synthetic_report.json"
+$PY benchmarks/accept.py synthetic "$RUN/synthetic_report.json" --devices "$(echo $DEVICES | wc -w)" | tee "$RUN/accept_synthetic.txt"
 
 if [ -n "$BAMBA" ]; then
   echo "stage 3: Bamba benchmark"
@@ -34,6 +36,7 @@ if [ -n "$BAMBA" ]; then
   USE=$(echo $DEVICES | awk '{n = NF > 4 ? 4 : NF; for (i = 1; i <= n; i++) printf "%s ", $i}')
   $PY benchmarks/bamba_real.py --dir "$BAMBA" --devices $USE --reference-device "$REF" --report "$RUN/bamba_report.json" ${RESEARCH:+--research-forward "$RESEARCH"} > "$RUN/bamba.log" 2>&1 \
     || { echo "FAILED: Bamba benchmark (see $RUN/bamba.log)"; exit 1; }
+  $PY benchmarks/accept.py bamba "$RUN/bamba_report.json" --devices "$(echo $USE | wc -w)" ${RESEARCH:+--research} | tee "$RUN/accept_bamba.txt"
 fi
 
 # a clean teardown is part of the result: the CUDA runtime warns when a producer exits while a consumer still maps its memory
