@@ -285,16 +285,18 @@ def build_manifest(source, ties: Iterable[Iterable[str]] = (), units=None, meta:
                 alias_of[n] = by_storage[key]
             else:
                 by_storage[key] = n
+    from .diagnostics import checksum_tensor
     tensors: dict[str, TensorSpec] = {}
     digests: dict[str, str] = {}
     cursor = 0
     for n in names:
-        b = tensor_bytes(source.read(n))
-        digests[n] = hashlib.sha256(b.tobytes() if b.size < (1 << 20) else memoryview(b)).hexdigest()
+        t = source.read(n)                                           # read once, in its stored dtype
+        b = tensor_bytes(t)
+        digests[n] = hashlib.sha256(memoryview(b)).hexdigest()
         if n in alias_of:
             continue
-        t = source.read(n)
-        tensors[n] = TensorSpec(n, dtype_name(t.dtype), tuple(t.shape), cursor, int(b.size), digests[n], checksum_bytes(b), "buffer" if n in source.buffers else "parameter")
+        check = checksum_tensor(torch.from_numpy(b)) if b.size else (0, 0)       # the same definition as checksum_bytes, multi-threaded
+        tensors[n] = TensorSpec(n, dtype_name(t.dtype), tuple(t.shape), cursor, int(b.size), digests[n], check, "buffer" if n in source.buffers else "parameter")
         cursor = align(cursor + int(b.size))
     for alias, target in alias_of.items():
         if alias in present:

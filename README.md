@@ -8,9 +8,9 @@ ParamPlane is a runtime that decouples frozen model parameters from execution. I
 
 | mode | owners | what a worker does | status |
 |---|---|---|---|
-| `shared_resident` | one, with the full checkpoint | maps the owner's memory once; no per-layer traffic | implemented; tested on one GPU |
-| `replicated` | one per device, each with the full checkpoint | attaches to the owner of its own device | implemented; tested on the host-memory backend only |
-| `sharded_stream` | one per device, each with a byte range | leases whole units that its device's owner materializes from all ranges into a bounded slot pool; depth-one prefetch | implemented; tested on the host-memory backend and with two owners on **one** physical GPU |
+| `shared_resident` | one, with the full checkpoint | maps the owner's memory once; no per-layer traffic | implemented; tested on GPUs |
+| `replicated` | one per device, each with the full checkpoint | attaches to the owner of its own device | implemented; tested on four H200s |
+| `sharded_stream` | one per device, each with a byte range | leases whole units that its device's owner materializes from all ranges into a bounded slot pool; depth-one prefetch | implemented; tested across 2, 3 and 8 H200s |
 | `private_reference` | none | loads its own copy (explicit parity reference) | implemented |
 
 ## Quick start
@@ -39,11 +39,12 @@ Multi-GPU: `Placement.replicated(["cuda:0", "cuda:1"])` or `Placement.sharded_st
 
 - **One identity.** A manifest records every tensor's name, stored dtype, shape, byte range, sha256 and a GPU-computable checksum, the ties, the units and the recorded metadata. Clients pass `expected_checkpoint`; owners, peers and clients compare identities at every attachment.
 - **Bytes as stored.** Each tensor keeps the dtype its checkpoint file records (read per tensor, not through an automatic dtype). Transport converts nothing. Tied tensors are stored once; a tie is declared or comes from shared storage, never from equal values.
-- **Shared weights, private state.** Only weight bytes are shared. Position rules, controllers, recurrent and attention state, mutable buffers and derived values are built by each worker.
+- **Shared weights, private state.** Only weight bytes are shared. Position rules, controllers, recurrent and attention state and derived values are built by each worker. With the generic adapter every buffer is a private copy in each worker, also when the checkpoint stores it; only buffers the caller declares immutable (`shared_buffers=[...]`) are bound to the shared memory. An output that is a view of the weights is refused.
 - **A worker computes on its owner's device.** Devices are matched by GPU UUID; binding weights from another device is refused.
 - **Bounded memory in streaming.** A fixed pool of slots; equal requests share one transfer; a working set is reserved atomically (`use_many`); excess demand waits up to a timeout and then fails with `CapacityExceeded`; prefetch never blocks and gives way to demand.
 - **Readiness before use, completion before reuse.** In this version both are synchronous: a slot is published only after the device finished the copies, and a worker releases a lease only after its own device work finished. A dropped connection frees a slot only when the worker process is verified gone; otherwise the slot is quarantined.
-- **Visible failure.** Startup is transactional (the cohort file appears only when every owner is ready). The loss of an owner ends the cohort. Nothing falls back to private copies, fewer devices or another mode by itself.
+- **Visible failure.** Startup is transactional (the cohort file appears only when every owner is ready). The loss of an owner ends the cohort, whether the service blocks in `serve()` or was started with `start()`: a supervisor unpublishes it and stops the other owners, and a sharded owner that sees a peer disappear refuses every further request by itself. Nothing falls back to private copies, fewer devices or another mode. Connecting, authenticating, sending and receiving each have a deadline; after a timeout the channel is closed.
+- **The checkpoint is the one the manifest describes.** At load every tensor an owner touches is checked whole against the manifest, also when only part of it belongs to that owner's range; a checkpoint that changed after the manifest was built does not start.
 - **Immutability is a contract, not a wall.** Shared GPU memory is writable by every process that maps it. The package never writes it, adapters refuse `.to()`, casts, `load_state_dict`, `train()`, `state_dict()`, and `verify` detects a persistent change. That is detection, not isolation.
 
 ## Adapters
@@ -53,17 +54,28 @@ Multi-GPU: `Placement.replicated(["cuda:0", "cuda:1"])` or `Placement.sharded_st
 
 ## What has been run
 
-| level | evidence |
+Two machines: a laptop GPU (RTX 3080 Ti, 16 GB) and a VM with 8 x NVIDIA H200 (144 GB each), both with torch 2.13 + CUDA 13. `pytest` runs 50 tests without CUDA; `pytest --cuda` adds 5 single-GPU and 8 multi-GPU cases (skipped with fewer than two GPUs).
+
+**The evidence of record is one validation run on the H200 VM**, `benchmarks/results/h200_run_20261129T035501Z/`, produced by `benchmarks/validate.sh` (fail-fast; `COMPLETE.json` is written only when every stage succeeded). It holds the raw test log, both reports, the logs, and a provenance file: source hash `d646cf50…` (equal to this working tree's when it was copied back), library versions, the eight GPU UUIDs and the command lines. The VM had no git checkout, so the run is tied to the source hash, not to a commit. Earlier reports in `benchmarks/results/` are from older source and are kept as history only.
+
+| stage | result in that run |
 |---|---|
-| CPU contract tests (`pytest`, 37 tests, no CUDA) | manifest (ties, mixed dtypes, scalar / integer / boolean / empty tensors, identity, safetensors), slot lifecycle, placement and planner, and through real owner processes: resident, replicated and three-owner sharded reconstruction in any order, an idle remote owner, coalescing, a full pool that still releases and admits, atomic sets, prefetch use / cancel / demand priority, duplicate and stale requests, a dead worker, a dropped connection, owner loss, transactional startup, module-adapter parity and refusals |
-| Single GPU (`pytest --cuda`, 4 tests; RTX 3080 Ti Laptop, 16 GB, torch 2.13 + CUDA 13) | three independent worker processes map one owner's weights with 0 bytes allocated for them; resident = private bit for bit in one process; two owners on the one GPU: exact unit reconstruction checked on the GPU, three streaming workers on two slots; Bamba stepping adapter on a random five-layer Bamba against the module's own fp32 forward, and identical logits and generated tokens across resident / sharded and prefetch depth 0 / 1, for native RoPE, YaRN, a step-size controller and another block size; the Hugging Face adapter runs the model's own forward without a weight copy |
+| Tests | **63 passed** in 215 s on 8 x H200 (all CPU, single-GPU and multi-GPU cases; none skipped) |
+| Teardown | 0 CUDA "producer terminated before all shared tensors released" warnings in all logs (the previous run had 3 to 4: owners used to exit while peers still mapped their memory; shutdown is now two-phase) |
+| 16 GiB synthetic checkpoint, 8 GPUs (`synthetic.py`) | every unit of every placement carries the manifest's checksum (the exactness evidence); owners intact; the scalar output fingerprint agrees across devices and placements. One worker process per owner, one matrix product per 512 MiB unit: resident 0.26 ms per unit, replicated x8 0.25 ms; sharded x2 / x4 / x8 1.64 / 2.27 / 2.39 ms without prefetch, 1.45 / 2.14 / 2.03 ms with depth one; source per GPU 8 / 4 / 2 GiB plus a 1 GiB slot pool. Manifest 91 s |
+| Bamba-9B-v2 (`bamba_real.py`) | 407 tensors, 18.2 GiB, all fp16, 34 units. 1,536 tokens: loss 3.41087 for the library's own fp32 forward and for the adapter; largest logit difference 6e-4; same top token at every position; logits and 24 generated tokens identical (`torch.equal`) for resident and sharded over 2 and 4 GPUs, with and without prefetch. The research forward the adapter was ported from, on its own private copy: identical at block sizes 64, 256 and 1,536. Time per token at block 64: resident 1.03 ms; sharded x2 1.99 ms (1.79 with prefetch); sharded x4 2.20 ms (1.92). Worker peak 3.0 GiB; source per GPU 18.2 / 9.1 / 4.6 GiB. Manifest 102 s |
+
+These timings are one run on one machine with NVLink between the GPUs and one access pattern; they are measurements, not a claim about other hardware or workloads. On the laptop GPU the same source gives 55 passed and 5 skipped (the multi-GPU cases).
+
+**Review history.** An independent review after the first H200 run reproduced seven defects on CPU (owner loss not enforced by `start()`, stored mutable buffers shared, outputs aliasing a released slot, split tensors not checked against the manifest, unbounded connection and authentication, ambient autocast in the fp32 forward, biased Bamba configurations accepted); a follow-up found two residual cases (alias inspection stopped at a nesting depth; a trickled answer could outlast the timeout) and a shutdown-ordering defect (owners exiting while peers still mapped their memory). None concerned the normal transfer path. All are fixed, each with a regression test (`tests/unit/test_review_20261128.py`, and the teardown tests under `tests/cuda/`).
 
 ## Not done, not verified
 
-- **No run on two physical GPUs.** The machine this was written on has one. A cross-device copy between owners, UUID routing between real devices and `replicated` on GPUs are untested. The peer backend needs every owner process to see every owner GPU.
-- **No real checkpoint has been served by this package yet** (multi-GB safetensors, Bamba-9B-v2, Nemotron-H); manifest building hashes the whole checkpoint once at service start. No throughput measurement exists.
+- **Many workers on a real checkpoint.** The real-model run used one worker per configuration; throughput against the number of concurrent workers (the reason to share weights at all) is not measured. With one worker, sharded streaming costs 65 to 100 % more time per token than a resident copy on this model.
 - **Event-based readiness and completion (design M5) is not implemented**: device-level synchronization at each lease boundary instead; prefetch depth is 0 or 1.
-- **Transfer backends**: only one-sided peer copies. NVSHMEM and the FSDP2 collective reference are not implemented and are rejected by name.
-- **Nemotron-H** has no adapter here (its custom model code was not available to check tensor names); the generic adapter's streaming mode has only been exercised on small models.
+- **Transfer backends**: only one-sided peer copies between GPUs of one host, and every owner process must see every owner GPU. NVSHMEM and the FSDP2 collective reference are not implemented and are rejected by name. GPUs without a direct peer path were not tested.
+- **Manifest building is slow**: about 190 MB/s (it hashes every tensor once at service start); the manifest can be passed in to avoid repeating it.
+- **Nemotron-H** has no adapter here; the generic adapter's streaming mode has only been exercised on small models.
+- **Triton kernels and the current device.** A Triton kernel runs on the process's current CUDA device; the Bamba adapter sets it, and a caller of other Triton code on a GPU other than `cuda:0` must do the same (the library's own Bamba forward fails otherwise). `TRITON_F32_DEFAULT=ieee` must be set before Triton loads for exact fp32 kernels: without it the library's forward moves by 0.065 in its largest logit on the test text (the adapter's result does not depend on it).
 - MPS is neither required nor tested with this package. Separate processes can differ by about 1e-7 in logits on identical weights (a property of the GPU matrix library, present without sharing): bit-for-bit claims are made within one process.
 - Differences from DESIGN.md, chosen for the first version: one aligned byte arena for all dtypes instead of per-dtype groups; every slot has the size of the largest unit; the service always starts owners as spawned processes.

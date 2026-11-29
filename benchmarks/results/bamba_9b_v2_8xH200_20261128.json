@@ -1,0 +1,207 @@
+{
+ "tokens": 1536,
+ "triton_f32_default": "ieee",
+ "runs": [
+  {
+   "placement": "shared_resident",
+   "prefetch_depth": 1,
+   "load_seconds": 6.504807710647583,
+   "ms_per_token": 1.1028680019080639,
+   "loss": 3.410872220993042,
+   "max_abs_dlogit_vs_reference": 0.0005970001220703125,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3226291712,
+   "generated": ".\n\n## 2 Design\n\n### 2.1 Shared parameters\n\nThe model owner processes load a checkpoint and store it",
+   "resident_mapping_intact": true,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 18.217108011245728,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    }
+   ]
+  },
+  {
+   "placement": "sharded_stream x2",
+   "prefetch_depth": 0,
+   "load_seconds": 5.235379457473755,
+   "ms_per_token": 1.9652481811741989,
+   "loss": 3.410872220993042,
+   "max_abs_dlogit_vs_reference": 0.0005970001220703125,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3219774976,
+   "generated": ".\n\n## 2 Design\n\n### 2.1 Shared parameters\n\nThe model owner processes load a checkpoint and store it",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 528.2961323261261,
+     "fills": 1972,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    }
+   ]
+  },
+  {
+   "placement": "sharded_stream x2",
+   "prefetch_depth": 1,
+   "load_seconds": 5.235379457473755,
+   "ms_per_token": 1.8192237863938014,
+   "loss": 3.410872220993042,
+   "max_abs_dlogit_vs_reference": 0.0005970001220703125,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3219774976,
+   "generated": ".\n\n## 2 Design\n\n### 2.1 Shared parameters\n\nThe model owner processes load a checkpoint and store it",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 1056.5922646522522,
+     "fills": 3944,
+     "prefetch_used": 1856
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    }
+   ]
+  },
+  {
+   "placement": "sharded_stream x4",
+   "prefetch_depth": 0,
+   "load_seconds": 7.4745378494262695,
+   "ms_per_token": 2.1830981907745204,
+   "loss": 3.410872220993042,
+   "max_abs_dlogit_vs_reference": 0.0005970001220703125,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3219774976,
+   "generated": ".\n\n## 2 Design\n\n### 2.1 Shared parameters\n\nThe model owner processes load a checkpoint and store it",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 792.4441984891891,
+     "fills": 1972,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    }
+   ]
+  },
+  {
+   "placement": "sharded_stream x4",
+   "prefetch_depth": 1,
+   "load_seconds": 7.4745378494262695,
+   "ms_per_token": 1.9155826109151046,
+   "loss": 3.410872220993042,
+   "max_abs_dlogit_vs_reference": 0.0005970001220703125,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3219774976,
+   "generated": ".\n\n## 2 Design\n\n### 2.1 Shared parameters\n\nThe model owner processes load a checkpoint and store it",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 1584.8883969783783,
+     "fills": 3944,
+     "prefetch_used": 1856
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    }
+   ]
+  }
+ ],
+ "reference": {
+  "loss": 3.410872220993042,
+  "seconds": 24.98982834815979,
+  "first_call_max_abs_diff_to_second": 0.0
+ },
+ "manifest": {
+  "identity": "6e672b440ff123dd0b2de8f761019fb6e814353fa74171d3c9f22d4e01492d8d",
+  "seconds": 97.68970036506653,
+  "bytes": 19560470784,
+  "bytes_by_dtype": {
+   "float16": 19560470784
+  },
+  "tensors": 407,
+  "aliases": 0,
+  "units": 34,
+  "largest_unit_bytes": 1050681344
+ }
+}

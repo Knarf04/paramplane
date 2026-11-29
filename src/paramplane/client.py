@@ -54,6 +54,7 @@ class Client:
         self.manifest = Manifest.from_json(r["manifest"], expect_identity=cohort["checkpoint"])
         self.streaming = self.mode == "sharded_stream"
         self._closed = False
+        self._attached: list = []
         self._leases: dict[str, dict] = {}
         self._tickets: dict[str, str] = {}
         self.stats = {"acquires": 0, "acquire_seconds": 0.0, "prefetch_sent": 0, "prefetch_dropped": 0, "attached": time.time()}
@@ -99,12 +100,16 @@ class Client:
         for unit in units:
             self._tickets.pop(unit, None)
         out = {}
+        abandoned = False
         try:
             for lease in leases:
                 self._leases[lease["lease"]] = lease
                 buf = self._slots[lease["slot"]]
                 out[lease["unit"]] = {p.name: view(buf, p.slot_offset, p.spec) for p in self.manifest.unit_layout(lease["unit"])}
             yield out
+        except GeneratorExit:                                        # the block was never left: the context object was dropped
+            abandoned = True
+            raise
         finally:
             for d in out.values():
                 d.clear()
@@ -113,7 +118,11 @@ class Client:
             ids = [lease["lease"] for lease in leases]
             for i in ids:
                 self._leases.pop(i, None)
-            self.channel.ask("release", leases=ids)
+            try:
+                self.channel.ask("release", leases=ids)
+            except OwnerLost:
+                if not abandoned:                                    # inside a `with` block the caller must learn that the owner is gone
+                    raise
 
     def prefetch(self, unit: str) -> bool:
         """Hint that a unit is needed next. Never blocks and never grants access; returns whether the owner took the hint."""
@@ -140,7 +149,9 @@ class Client:
         precision.check(execution=execution, supported=tuple(adapter.executions))
         if prefetch_depth not in (0, 1):
             raise ParamPlaneError("prefetch_depth must be 0 or 1")
-        return adapter.attach(self, execution, prefetch_depth)
+        model = adapter.attach(self, execution, prefetch_depth)
+        self._attached.append(model)
+        return model
 
     # ---- integrity and reports
     def verify(self, full: bool = False) -> bool:
@@ -174,11 +185,18 @@ class Client:
             return
         self._closed = True
         try:
+            import gc
             self.backend.sync(self.device)
+            for model in self._attached:                             # models built on this session lose their bindings with it
+                detach = getattr(model, "close", None)
+                if callable(detach):
+                    detach()
+            self._attached = []
             if not self.streaming:
                 self._resident.clear()
             self._arena = None
             self._slots = [] if self.streaming else None
+            gc.collect()                                             # the owner's memory is unmapped here, not at interpreter exit
             try:
                 self.channel.ask("bye", timeout=10.0)
             except OwnerLost:

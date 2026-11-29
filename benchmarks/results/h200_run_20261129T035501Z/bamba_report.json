@@ -1,0 +1,320 @@
+{
+ "provenance": {
+  "git_commit": null,
+  "git_dirty": null,
+  "package_source_sha256": "d646cf50f4d64c49e478dec6be8298c29399a8e870c9f35d4eb64664def6f793",
+  "versions": {
+   "python": "3.12.16",
+   "torch": "2.13.0+cu130",
+   "triton": "3.7.1",
+   "transformers": "5.16.1",
+   "safetensors": "0.8.0",
+   "numpy": "2.5.5"
+  },
+  "argv": [
+   "benchmarks/bamba_real.py",
+   "--dir",
+   "/home/ubuntu/bamba",
+   "--devices",
+   "cuda:0",
+   "cuda:1",
+   "cuda:2",
+   "cuda:3",
+   "--reference-device",
+   "cuda:7",
+   "--report",
+   "/home/ubuntu/validation/run_20261129T035501Z/bamba_report.json",
+   "--research-forward",
+   "/home/ubuntu/research"
+  ],
+  "host": "computeinstance-e02qjxq4pfddj00c0g",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA H200",
+    "uuid": "GPU-5b48ce3f-1e5c-601c-293d-7d9eecd600e1",
+    "total_bytes": 150109880320
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA H200",
+    "uuid": "GPU-bcf819f0-0546-6c67-74d8-7185942868db",
+    "total_bytes": 150109880320
+   },
+   {
+    "index": 2,
+    "name": "NVIDIA H200",
+    "uuid": "GPU-87348522-6c80-b320-50d0-68fc0ae78818",
+    "total_bytes": 150109880320
+   },
+   {
+    "index": 3,
+    "name": "NVIDIA H200",
+    "uuid": "GPU-089d3f25-4e7d-508d-5399-7a1587b6b2d2",
+    "total_bytes": 150109880320
+   },
+   {
+    "index": 4,
+    "name": "NVIDIA H200",
+    "uuid": "GPU-911dcb20-c5c5-cbe3-8dd7-632ab315c07c",
+    "total_bytes": 150109880320
+   },
+   {
+    "index": 5,
+    "name": "NVIDIA H200",
+    "uuid": "GPU-de271ae2-6592-14a7-513c-1400371b0b52",
+    "total_bytes": 150109880320
+   },
+   {
+    "index": 6,
+    "name": "NVIDIA H200",
+    "uuid": "GPU-205648de-94c6-8bb3-78f6-1e27157b4627",
+    "total_bytes": 150109880320
+   },
+   {
+    "index": 7,
+    "name": "NVIDIA H200",
+    "uuid": "GPU-b8d5a9ad-4d1f-6eae-6cc6-e691675563b6",
+    "total_bytes": 150109880320
+   }
+  ],
+  "cuda_visible_devices": null,
+  "numeric": {
+   "torch": "2.13.0+cu130",
+   "matmul_tf32": false,
+   "cudnn_tf32": true,
+   "cudnn_enabled": true,
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "float32_matmul_precision": "highest",
+   "autocast": false,
+   "triton_f32_default": "ieee"
+  }
+ },
+ "tokens": 1536,
+ "text": "/home/ubuntu/paramplane/DESIGN.md",
+ "triton_f32_default": "ieee",
+ "runs": [
+  {
+   "placement": "shared_resident",
+   "prefetch_depth": 1,
+   "load_seconds": 6.914181232452393,
+   "ms_per_token": 1.0290911110738914,
+   "loss": 3.410872220993042,
+   "max_abs_dlogit_vs_reference": 0.0005970001220703125,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3226291712,
+   "generated": ".\n\n## 2 Design\n\n### 2.1 Shared parameters\n\nThe model owner processes load a checkpoint and store it",
+   "resident_mapping_intact": true,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 18.217108011245728,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    }
+   ]
+  },
+  {
+   "placement": "sharded_stream x2",
+   "prefetch_depth": 0,
+   "load_seconds": 5.534972429275513,
+   "ms_per_token": 1.989876851439476,
+   "loss": 3.410872220993042,
+   "max_abs_dlogit_vs_reference": 0.0005970001220703125,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3219774976,
+   "generated": ".\n\n## 2 Design\n\n### 2.1 Shared parameters\n\nThe model owner processes load a checkpoint and store it",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 528.2961323261261,
+     "fills": 1972,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    }
+   ]
+  },
+  {
+   "placement": "sharded_stream x2",
+   "prefetch_depth": 1,
+   "load_seconds": 5.534972429275513,
+   "ms_per_token": 1.7879768274724483,
+   "loss": 3.410872220993042,
+   "max_abs_dlogit_vs_reference": 0.0005970001220703125,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3219774976,
+   "generated": ".\n\n## 2 Design\n\n### 2.1 Shared parameters\n\nThe model owner processes load a checkpoint and store it",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 1056.5922646522522,
+     "fills": 3944,
+     "prefetch_used": 1856
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    }
+   ]
+  },
+  {
+   "placement": "sharded_stream x4",
+   "prefetch_depth": 0,
+   "load_seconds": 6.930178165435791,
+   "ms_per_token": 2.1962585548559823,
+   "loss": 3.410872220993042,
+   "max_abs_dlogit_vs_reference": 0.0005970001220703125,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3219774976,
+   "generated": ".\n\n## 2 Design\n\n### 2.1 Shared parameters\n\nThe model owner processes load a checkpoint and store it",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 792.4441984891891,
+     "fills": 1972,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    }
+   ]
+  },
+  {
+   "placement": "sharded_stream x4",
+   "prefetch_depth": 1,
+   "load_seconds": 6.930178165435791,
+   "ms_per_token": 1.922761866201957,
+   "loss": 3.410872220993042,
+   "max_abs_dlogit_vs_reference": 0.0005970001220703125,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3219774976,
+   "generated": ".\n\n## 2 Design\n\n### 2.1 Shared parameters\n\nThe model owner processes load a checkpoint and store it",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 1584.8883969783783,
+     "fills": 3944,
+     "prefetch_used": 1856
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0
+    }
+   ]
+  }
+ ],
+ "reference": {
+  "loss": 3.410872220993042,
+  "seconds": 19.655579805374146,
+  "first_call_max_abs_diff_to_second": 0.0
+ },
+ "manifest": {
+  "identity": "6e672b440ff123dd0b2de8f761019fb6e814353fa74171d3c9f22d4e01492d8d",
+  "seconds": 101.5703227519989,
+  "bytes": 19560470784,
+  "bytes_by_dtype": {
+   "float16": 19560470784
+  },
+  "tensors": 407,
+  "aliases": 0,
+  "units": 34,
+  "largest_unit_bytes": 1050681344
+ },
+ "research_forward": {
+  "hyb_sha256": "f042303a311873739df8e48d3b3244b457d2300c092e4643da78af4f0ef83f92",
+  "blocks": {
+   "64": {
+    "identical": true,
+    "max_abs_diff": 0.0,
+    "max_abs_dlogit_vs_reference": 0.0005970001220703125
+   },
+   "256": {
+    "identical": true,
+    "max_abs_diff": 0.0,
+    "max_abs_dlogit_vs_reference": 0.000438690185546875
+   },
+   "1536": {
+    "identical": true,
+    "max_abs_diff": 0.0,
+    "max_abs_dlogit_vs_reference": 0.0004100799560546875
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "complete": true,
+ "clean_teardown": true,
+ "ipc_lifetime_warnings": 0,
+ "finished": "2026-11-29T04:05:35Z",
+ "files": {
+  "bamba.log": "9985d6f50612ba826bb650df663cf64d89affaf990c31af3ae224ca7064d9e9a",
+  "bamba_report.json": "9c15ba73ae7ac1c05f6df8b62bd53103b78966cbfdea2d487ed258e82678649b",
+  "provenance.json": "0aa5bd7ae9e0cd87d796c5ff78fdeaab5d843501a7c461e80753e2bb014f18be",
+  "pytest.log": "2a2de55db222832cf33687b9f23533e3e99858b59c6ab2f507ba3b706e18dff2",
+  "synthetic.log": "d611e8a2ffb9d10476b0676dbf63a1f110a93418da41d06a6594bdbe4b713f60",
+  "synthetic_report.json": "7c7c37be9f11c624721ef3585215f6e06f62a0031a54f501b273fba5e31b8f9c"
+ }
+}

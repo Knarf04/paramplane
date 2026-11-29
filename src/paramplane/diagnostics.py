@@ -43,3 +43,42 @@ def view(buf: torch.Tensor, offset: int, spec) -> torch.Tensor:
     if spec.nbytes == 0:
         return torch.empty(spec.shape, dtype=spec.torch_dtype, device=buf.device)
     return buf[offset:offset + spec.nbytes].view(spec.torch_dtype).reshape(spec.shape)
+
+
+def provenance(root: str | None = None) -> dict:
+    """What a saved measurement needs to be tied to: the source (git commit, uncommitted files, a hash of the package's source files),
+    library versions, the command line, the host and its GPUs by UUID, and the numeric settings of this process."""
+    import hashlib
+    import os
+    import platform
+    import subprocess
+    import sys
+    from . import precision
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = root or os.path.dirname(os.path.dirname(here))
+    h = hashlib.sha256()
+    for base, _, files in sorted(os.walk(here)):
+        for f in sorted(files):
+            if f.endswith(".py"):
+                h.update(os.path.relpath(os.path.join(base, f), here).encode())
+                h.update(open(os.path.join(base, f), "rb").read())
+    def git(*args):
+        try:
+            return subprocess.check_output(["git", *args], cwd=root, stderr=subprocess.DEVNULL).decode().strip()
+        except Exception:
+            return None
+    versions = {"python": platform.python_version(), "torch": str(torch.__version__)}
+    for mod in ("triton", "transformers", "safetensors", "numpy"):
+        try:
+            versions[mod] = str(__import__(mod).__version__)
+        except Exception:
+            versions[mod] = None
+    gpus = []
+    if torch.cuda.is_available():
+        for i in range(torch.cuda.device_count()):
+            p = torch.cuda.get_device_properties(i)
+            gpus.append({"index": i, "name": p.name, "uuid": "GPU-" + str(p.uuid), "total_bytes": int(p.total_memory)})
+    status_ = git("status", "--porcelain")
+    return {"git_commit": git("rev-parse", "HEAD"), "git_dirty": None if status_ is None else [l for l in status_.splitlines() if l],
+            "package_source_sha256": h.hexdigest(), "versions": versions, "argv": list(sys.argv), "host": platform.node(), "gpus": gpus,
+            "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"), "numeric": precision.settings()}

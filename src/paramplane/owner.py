@@ -54,6 +54,9 @@ class Owner:
         self.sessions: dict[str, Session] = {}
         self.queue: list[str] = []
         self.draining = False
+        self.lost: str | None = None                                 # set when a peer owner is gone: this owner's cohort is invalid
+        self.releasing = False                                       # coordinated shutdown has begun: peers closing is expected
+        self.peer_channels: list = []
         self.stopped = threading.Event()
         self.sources: dict[int, torch.Tensor] = {}
         self.pool = Pool(cfg["slots"]) if self.streaming else None
@@ -76,9 +79,13 @@ class Owner:
             if str(t.dtype).removeprefix("torch.") != spec.dtype or tuple(t.shape) != spec.shape:
                 raise IdentityMismatch(f"{spec.name}: the checkpoint now holds {t.dtype}{tuple(t.shape)}, the manifest {spec.dtype}{spec.shape}")
             raw = t.detach().contiguous().reshape(-1).view(torch.uint8)
+            whole = a == spec.offset and b == spec.offset + spec.nbytes
             arena[a - self.lo:b - self.lo].copy_(raw[a - spec.offset:b - spec.offset])
-            if a == spec.offset and b == spec.offset + spec.nbytes and checksum_tensor(arena[a - self.lo:b - self.lo]) != spec.checksum:
-                raise IdentityMismatch(f"{spec.name}: the bytes loaded do not carry the manifest's checksum")
+            # The WHOLE tensor is checked against the manifest, also when only a part of it belongs to this owner's range: otherwise a
+            # checkpoint that changed after the manifest was built would pass wherever a tensor crosses a shard boundary.
+            got = checksum_tensor(arena[a - self.lo:b - self.lo]) if whole else checksum_tensor(raw.to(arena.device))
+            if got != spec.checksum:
+                raise IdentityMismatch(f"{spec.name}: the checkpoint's bytes do not carry the manifest's checksum (the checkpoint changed after the manifest was built?)")
         self.backend.sync(self.device)
         self.arena = arena
         self.sources[self.rank] = arena
@@ -107,14 +114,38 @@ class Owner:
                     time.sleep(0.1)
             try:
                 r = ch.ask("peer_source", rank=self.rank)
-            finally:
+            except BaseException:
                 ch.close()
+                raise
+            self.peer_channels.append(ch)                            # kept open: its end is how this owner learns that the peer is gone
+            threading.Thread(target=self._watch_peer, args=(rank, ch), daemon=True, name=f"paramplane-peer-{rank}").start()
             if tuple(r["range"]) != self.ranges[rank] or r["identity"] != self.manifest.identity:
                 raise IdentityMismatch(f"peer owner {rank} serves another range or checkpoint")
             src = self.backend.import_(r["handle"], None)             # the peer's allocation, mapped on the peer's device
             if src.numel() != self.ranges[rank][1] - self.ranges[rank][0]:
                 raise IdentityMismatch(f"peer owner {rank} published {src.numel()} bytes for a range of {self.ranges[rank][1] - self.ranges[rank][0]}")
             self.sources[rank] = src
+
+    def _watch_peer(self, rank: int, ch) -> None:
+        """Blocks until the peer's end of the connection closes. The peer's memory is then gone (or going): nothing may read it."""
+        try:
+            protocol._deadline(ch.conn.fileno(), 0)                  # no deadline: this read ends only with the peer
+            ch.conn.deadline = None
+            ch.conn.recv()
+        except Exception:
+            pass
+        if self.stopped.is_set() or self.releasing:
+            return
+        with self.cond:
+            if self.lost is None:
+                self.lost = f"peer owner {rank} is gone; this cohort is invalid"
+            self.cond.notify_all()
+
+    def _check_alive(self) -> None:
+        if self.lost is not None:
+            raise OwnerLost(self.lost)
+        if self.draining:
+            raise OwnerLost("the owner is shutting down")
 
     # ---------------------------------------------------------------------------------------- serving
     def serve(self, ready=None) -> None:
@@ -123,7 +154,7 @@ class Owner:
             os.remove(path)
         old = os.umask(0o177)
         try:
-            listener = Listener(path, family="AF_UNIX", authkey=self.key)
+            listener = Listener(path, family="AF_UNIX", authkey=self.key, backlog=128)
         finally:
             os.umask(old)
         self.listener = listener
@@ -139,8 +170,10 @@ class Owner:
         finally:
             if os.path.exists(path):
                 os.remove(path)
+        for ch in self.peer_channels:
+            ch.close()
         if self.streaming:
-            self.executor.shutdown(wait=True)                        # no transfer is left writing a slot
+            self.executor.shutdown(wait=True)                        # no transfer is left writing a slot (a second shutdown is a no-op)
         self.backend.sync(self.device)
         self.sources.clear()
         self.slot_bufs = []
@@ -217,8 +250,7 @@ class Owner:
 
     # ---------------------------------------------------------------------------------------- requests
     def _hello(self, msg: dict, pid: int | None):
-        if self.draining:
-            raise OwnerLost("the owner is shutting down and takes no new session")
+        self._check_alive()
         expect = msg.get("expect_identity")
         if expect is not None and expect != self.manifest.identity:
             raise IdentityMismatch(f"the owner serves checkpoint {self.manifest.identity[:16]}, the client expects {expect[:16]}")
@@ -243,11 +275,12 @@ class Owner:
         if op == "verify":
             return {"ok": True, **self.verify(full=bool(msg.get("full")))}
         if op == "peer_source":
-            if self.draining:
-                raise OwnerLost("the owner is shutting down")
+            self._check_alive()
             return {"ok": True, "handle": self.backend.export(self.arena), "range": (self.lo, self.hi), "identity": self.manifest.identity}
         if op == "stop":
             return self._stop(float(msg.get("drain_timeout", 30.0)), bool(msg.get("force")))
+        if op == "release_peers":
+            return self._release_peers()
         if sess is None or sess.id != msg.get("session"):
             raise ProtocolError(f"'{op}' needs a session (send hello first)")
         if op == "bye":
@@ -256,6 +289,8 @@ class Owner:
             return {"ok": True}
         if not self.streaming:
             raise ProtocolError(f"'{op}' is a streaming request; this owner is resident ({self.mode})")
+        if op in ("acquire", "prefetch"):
+            self._check_alive()
         if op == "acquire":
             return {"ok": True, "leases": self._acquire(sess, list(msg["units"]), f"{sess.id}:{msg['req']}", msg.get("wait"))}
         if op == "release":
@@ -287,6 +322,8 @@ class Owner:
         try:
             if self.opt["fill_delay"]:
                 time.sleep(float(self.opt["fill_delay"]))
+            if self.lost is not None:
+                raise OwnerLost(self.lost)
             buf = self.slot_bufs[index]
             done = set()
             for placed in self.manifest.unit_layout(unit):
@@ -330,8 +367,7 @@ class Owner:
             self.queue.append(tag)
             try:
                 while True:
-                    if self.draining:
-                        raise OwnerLost("the owner is shutting down")
+                    self._check_alive()
                     need = [u for u in units if pool.live(u) is None]
                     if not need or self.queue[0] == tag:             # coalesced requests pass; new slots are granted in arrival order
                         if len(pool.free()) < len(need):
@@ -367,6 +403,7 @@ class Owner:
                 bad = [s.failed for s in slots if s.failed is not None]
                 if bad:
                     raise BackendUnavailable(f"materialization failed: {bad[0]}")
+                self._check_alive()                                  # a peer lost during the transfer: its bytes are not handed out
             except BaseException:
                 for s in slots:
                     pool.drop_waiter(s, tag)
@@ -386,7 +423,7 @@ class Owner:
         if unit not in self.manifest.units:
             raise ProtocolError(f"unknown unit {unit!r}")
         with self.cond:
-            if self.draining:
+            if self.draining or self.lost is not None:
                 return None
             mine = pool.session_tickets(sess.id)
             if any(u == unit for _, u in mine):
@@ -407,7 +444,7 @@ class Owner:
     def status(self) -> dict:
         st = {"pid": os.getpid(), "rank": self.rank, "owners": self.n, "mode": self.mode, "device": self.device, "device_identity": self.backend.identity(self.device),
               "backend": self.backend.name, "cohort": self.cohort, "incarnation": self.incarnation, "checkpoint": self.manifest.identity,
-              "source_range": [self.lo, self.hi], "source_bytes": self.hi - self.lo, "sessions": len(self.sessions), "draining": self.draining,
+              "source_range": [self.lo, self.hi], "source_bytes": self.hi - self.lo, "sessions": len(self.sessions), "draining": self.draining, "lost": self.lost,
               "uptime": time.time() - self.started, **self.stats}
         if self.pool is not None:
             st["slot_bytes"] = self.cfg["slot_bytes"]
@@ -424,6 +461,28 @@ class Owner:
                     if checksum_tensor(self.arena[spec.offset - self.lo:spec.offset - self.lo + spec.nbytes]) != spec.checksum:
                         bad.append(spec.name)
         return {"intact": now == self.load_checksum and not bad, "checksum": now, "load_checksum": self.load_checksum, "changed_tensors": bad}
+
+    def _release_peers(self) -> dict:
+        """Coordinated shutdown, phase one: take no new work, let transfers in flight finish, then drop every mapping of the other
+        owners' memory. The service runs this on every owner and waits for all answers before any owner frees its source: a producer
+        must not exit while a consumer still maps its allocation."""
+        import gc
+        with self.cond:
+            self.releasing = True
+            self.draining = True
+            self.cond.notify_all()
+        if self.streaming:
+            self.executor.shutdown(wait=True)                        # no transfer is reading a peer any more
+        self.backend.sync(self.device)
+        for rank in [r for r in self.sources if r != self.rank]:
+            src = self.sources.pop(rank)
+            if src.is_cuda:
+                torch.cuda.synchronize(src.device)
+            del src
+        gc.collect()
+        if torch.cuda.is_available() and self.backend.name == "cuda_ipc":
+            torch.cuda.ipc_collect()
+        return {"ok": True, "released": True}
 
     def _stop(self, drain_timeout: float, force: bool) -> dict:
         """Refuse new work, wait for sessions to end, then free. Without force, a session that will not end keeps the owner alive."""

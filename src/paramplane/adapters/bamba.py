@@ -63,6 +63,9 @@ class BambaStepping(Adapter):
             raise UnsupportedModel(f"hidden_act {config.hidden_act!r} is not covered by this adapter")
         if config.mamba_n_groups != 1:
             raise UnsupportedModel("this adapter covers one group of B and C per Mamba block")
+        for flag, want in (("attention_bias", False), ("mlp_bias", False), ("mamba_proj_bias", False), ("mamba_conv_bias", True)):
+            if bool(getattr(config, flag, want)) != want:            # the forward below has no term for these biases: refuse, do not drop them
+                raise UnsupportedModel(f"{flag}={getattr(config, flag)} is not covered by this adapter (it implements {flag}={want})")
 
     def units(self, names: list[str]) -> dict[str, list[str]]:
         """Unit definitions for Service.from_checkpoint(units=adapter.units)."""
@@ -77,11 +80,11 @@ class BambaStepping(Adapter):
         return units
 
     def attach(self, client, execution: str, prefetch_depth: int) -> "BambaModel":
-        try:
+        os.environ.setdefault("TRITON_F32_DEFAULT", "ieee")              # exact fp32 in Triton kernels; recorded in the session's numeric settings.
+        try:                                                             # (It only takes effect if Triton has not been loaded yet: set it in the environment to be sure.)
             from mamba_ssm.ops.triton.ssd_combined import mamba_chunk_scan_combined  # noqa: F401
         except Exception as e:
             raise BackendUnavailable(f"the Bamba stepping adapter needs mamba_ssm's Triton scan kernel: {e}") from e
-        os.environ.setdefault("TRITON_F32_DEFAULT", "ieee")              # exact fp32 scans; recorded in the session's numeric settings
         return BambaModel(self.config, client, prefetch_depth)
 
 
@@ -113,6 +116,10 @@ class BambaModel:
             raise UnsupportedModel("the cohort's units are not this adapter's (start the service with units=adapters.bamba_stepping(config).units)")
         self._li = 0
 
+    def close(self) -> None:
+        """Nothing is bound between calls: weights are taken from the session inside each block."""
+        return None
+
     # ---- position rules (private objects)
     def yarn(self, factor: float, original_len: int) -> Rope:
         """YaRN as the transformers library computes it for this configuration (beta_fast 32, beta_slow 1, attention factor
@@ -135,8 +142,9 @@ class BambaModel:
         """x [1, k, H, P], dt [1, k, H], A [H], B / C [1, k, N], init [1, H, P, N] -> (y, final state)."""
         from mamba_ssm.ops.triton.ssd_combined import mamba_chunk_scan_combined
         self._li += 1
-        return mamba_chunk_scan_combined(x.contiguous(), dt.contiguous(), A, B[:, :, None].contiguous(), C[:, :, None].contiguous(),
-                                         int(self.config.mamba_chunk_size), D=None, initial_states=init, return_final_states=True)
+        with torch.cuda.device(x.device):                                # Triton launches on the current CUDA device: make it the worker's
+            return mamba_chunk_scan_combined(x.contiguous(), dt.contiguous(), A, B[:, :, None].contiguous(), C[:, :, None].contiguous(),
+                                             int(self.config.mamba_chunk_size), D=None, initial_states=init, return_final_states=True)
 
     @staticmethod
     def rms(h, w, eps):
@@ -179,7 +187,8 @@ class Stepper:
 
     def consume(self, ids, want: str | None = None):
         out = []
-        with torch.inference_mode():
+        # fp32_reference means fp32 arithmetic whatever the caller's context: an ambient autocast would run these operations in half precision
+        with torch.inference_mode(), torch.autocast(device_type=self.m.device.type, enabled=False):
             for a in range(0, len(ids), self.block):
                 lg = self._block(ids[a:a + self.block], want)
                 if want == "all":

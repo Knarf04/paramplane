@@ -41,7 +41,7 @@ def test_parity_with_a_private_model(endpoint, placement, device, dtype):
                     pool = status(endpoint)["owners"][c.owner["rank"]]["pool"]
                     assert pool["leases"] == 0 and (depth == 0 or pool["prefetch_used"] > 0)             # depth one: the next boundary was fetched ahead
                 else:
-                    assert m.module.layers[0].scale.dtype == dtype and m.module.layers[0].scale.data_ptr() == c.resident()["layers.0.scale"].data_ptr()   # a stored buffer is bound like a parameter
+                    assert m.module.layers[0].scale.dtype == dtype and m.module.layers[0].scale.data_ptr() != c.resident()["layers.0.scale"].data_ptr()   # a stored buffer is a private copy unless declared immutable
                     assert m.module.embed.weight.data_ptr() == m.module.head.weight.data_ptr() == c.resident()["embed.weight"].data_ptr()   # no hidden copy; the tie holds
                 m.close()
 

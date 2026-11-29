@@ -13,6 +13,7 @@ import json
 import multiprocessing as mp
 import os
 import signal
+import threading
 import time
 import uuid
 
@@ -26,6 +27,8 @@ class Service:
     def __init__(self, manifest: Manifest, source, plan: Plan, options: dict | None = None):
         self.manifest, self.source, self.plan, self.options = manifest, source, plan, dict(options or {})
         self.procs: list[mp.Process] = []
+        self.lost: list[str] = []
+        self._stopping = True
         self.endpoint: str | None = None
         self.cohort: dict | None = None
 
@@ -112,7 +115,19 @@ class Service:
         with open(tmp, "w") as f:
             json.dump(self.cohort, f, indent=1)
         os.replace(tmp, protocol.cohort_file(endpoint))                # publication is atomic
+        self._stopping = False
+        threading.Thread(target=self._supervise, daemon=True, name="paramplane-supervisor").start()
         return self
+
+    def _supervise(self) -> None:
+        """Runs for the life of a started cohort, also when the caller does not block in serve(): the loss of any owner ends the
+        cohort at once (file removed, remaining owners stopped), so no new client can attach to a partial cohort."""
+        procs = list(self.procs)
+        while not self._stopping and all(p.is_alive() for p in procs):
+            time.sleep(0.1)
+        if not self._stopping:
+            self.lost = [p.name for p in procs if not p.is_alive()]
+            self._kill()
 
     def serve(self, endpoint: str, ready_timeout: float = 3600.0) -> None:
         """Start, then supervise until the owners stop (a `stop` request, SIGTERM / SIGINT here, or the loss of any owner)."""
@@ -121,7 +136,7 @@ class Service:
         stop = []
         for sig in (signal.SIGTERM, signal.SIGINT):
             signal.signal(sig, lambda *_: stop.append(1))
-        while not stop and all(p.is_alive() for p in self.procs):
+        while not stop and self.alive():
             time.sleep(0.2)
         self.stop(force=True)
 
@@ -132,8 +147,11 @@ class Service:
         """Ask every owner to drain and stop. Returns False (and leaves the cohort up) when sessions remain and force is not set."""
         if self.endpoint is None:
             return True
+        self._stopping = True
         if self.alive():
             if not stop(self.endpoint, drain_timeout, force):
+                self._stopping = False
+                threading.Thread(target=self._supervise, daemon=True, name="paramplane-supervisor").start()
                 return False
             for p in self.procs:
                 p.join(timeout=60)
@@ -149,6 +167,13 @@ class Service:
             if p.is_alive():
                 p.kill()
                 p.join(timeout=10)
+        import glob
+        for p in self.procs:                                             # host-memory allocations of an owner that died without cleaning up
+            for path in glob.glob(f"/dev/shm/paramplane-{p.pid}-*"):
+                try:
+                    os.remove(path)
+                except OSError:
+                    pass
         if self.endpoint is not None:
             n = len(self.procs)
             for path in [protocol.cohort_file(self.endpoint), protocol.key_file(self.endpoint)] + [protocol.owner_socket(self.endpoint, r, n) for r in range(n)]:
@@ -208,7 +233,16 @@ def stop(endpoint: str, drain_timeout: float = 30.0, force: bool = False) -> boo
                 time.sleep(0.2)
             if any(st["sessions"] for st in status(endpoint)["owners"]):
                 return False
-    for o in cohort["owners"]:
+    for o in cohort["owners"]:                                       # phase one, on every owner: drop the mappings of the other owners' memory
+        try:
+            ch = protocol.Channel(o["socket"], key, cohort["cohort"], timeout=drain_timeout + 120.0)
+            try:
+                ch.ask("release_peers")
+            finally:
+                ch.close()
+        except OwnerLost:
+            pass
+    for o in cohort["owners"]:                                       # phase two: only now may an owner free its source and exit
         try:
             ch = protocol.Channel(o["socket"], key, cohort["cohort"], timeout=drain_timeout + 60.0)
             try:

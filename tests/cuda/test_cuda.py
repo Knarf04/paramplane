@@ -49,7 +49,7 @@ def run_workers(endpoint, identity, n, tmp_path, passes=3):
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(sys.path))
     outs = [str(tmp_path / f"w{i}.pt") for i in range(n)]
     procs = [subprocess.Popen([sys.executable, "-c", WORKER, endpoint, identity, os.path.dirname(os.path.dirname(__file__)), str(passes), o], env=env) for o in outs]
-    assert [p.wait() for p in procs] == [0] * n
+    assert [p.wait(timeout=300) for p in procs] == [0] * n
     return [torch.load(o) for o in outs]
 
 
@@ -122,6 +122,11 @@ def test_bamba_stepping_adapter(endpoint):
                 assert name == "sharded" or c.verify(full=True)
             with Client.connect(endpoint, device=DEV) as c:
                 results[name + "-depth0"] = arms(c.wrap(adapter, execution="fp32_reference", prefetch_depth=0))
+            with Client.connect(endpoint, device=DEV) as c:                                   # an ambient autocast must not change fp32_reference execution
+                model = c.wrap(adapter, execution="fp32_reference")
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    cast = model.stepper().consume(ids, "all")
+                assert cast.dtype == torch.float32 and torch.equal(cast.cpu(), results[name]["native"])
     r = results["resident"]
     d = float((r["native"] - own).abs().max())
     assert d < 1e-3 and float((r["native"].argmax(-1) == own.argmax(-1)).float().mean()) > 0.995       # the model's own fp32 forward
@@ -148,3 +153,27 @@ def test_huggingface_adapter_runs_the_models_own_forward(endpoint):
             assert torch.cuda.memory_allocated() - before < 1 << 20            # only the private position buffers, no weight copy
             got = m(ids).logits.cpu()
             assert float((got - want).abs().max()) < 1e-4
+
+
+WARNING = "Producer process has been terminated"
+
+
+def test_clean_teardown_leaves_no_ipc_lifetime_warning(endpoint, tmp_path, capfd):
+    """A producer must not exit while a consumer still maps its memory (the CUDA runtime prints a warning when it does). Covers worker
+    processes that end normally, a model still referenced when its session closes, and two owners that map each other."""
+    ref = tiny_lm().cuda()
+    ids = torch.randint(0, 37, (2, 11), generator=torch.Generator().manual_seed(3)).cuda()
+    with Service.from_checkpoint(ref.state_dict(), Placement.shared_resident(DEV), ties=TIES).start(endpoint) as svc:
+        run_workers(endpoint, svc.manifest.identity, 2, tmp_path, passes=1)
+        c = Client.connect(endpoint, device=DEV)
+        kept = c.wrap(module(lambda: TinyLM()))                              # the caller keeps the model object past close()
+        kept(ids)
+        c.close()
+    assert kept.module.embed.weight is None                                  # closing the session unbound it
+    pl = Placement.sharded_stream([DEV, DEV], slots=2, allow_shared_device=True)
+    with Service.from_checkpoint(ref.state_dict(), pl, units=prefix_units(UNITS), ties=TIES).start(endpoint) as svc:
+        run_workers(endpoint, svc.manifest.identity, 2, tmp_path, passes=1)
+        with Client.connect(endpoint, device=DEV) as c:
+            c.wrap(module(lambda: TinyLM()))(ids)
+    err = capfd.readouterr().err
+    assert WARNING not in err, err[-600:]
