@@ -45,6 +45,16 @@ def view(buf: torch.Tensor, offset: int, spec) -> torch.Tensor:
     return buf[offset:offset + spec.nbytes].view(spec.torch_dtype).reshape(spec.shape)
 
 
+def percentiles(samples) -> dict:
+    """Summary of a sequence of durations (seconds): count, mean, p50, p90, p99, max."""
+    xs = sorted(samples)
+    n = len(xs)
+    if not n:
+        return {"count": 0, "mean": None, "p50": None, "p90": None, "p99": None, "max": None}
+    pick = lambda q: xs[min(n - 1, int(q * n))]
+    return {"count": n, "mean": sum(xs) / n, "p50": pick(0.5), "p90": pick(0.9), "p99": pick(0.99), "max": xs[-1]}
+
+
 def provenance(root: str | None = None) -> dict:
     """What a saved measurement needs to be tied to: the source (git commit, uncommitted files, a hash of the package's source files),
     library versions, the command line, the host and its GPUs by UUID, and the numeric settings of this process."""

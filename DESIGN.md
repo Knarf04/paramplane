@@ -1,6 +1,6 @@
 # ParamPlane design and implementation plan
 
-Version 0.2 · 2026-11-28 · Next-stage goals added; original handoff retained
+Version 0.4 · 2026-11-30 · §17.8 added: multi-GPU validation on 8 x A100 and the NVSHMEM backend; §17.7 (status and deviations) and the original handoff retained
 
 **Shared parameters, independent execution.**
 
@@ -8,7 +8,7 @@ ParamPlane separates frozen model parameter ownership, placement and delivery fr
 
 The first release must provide a useful **single-GPU shared-resident mode**. Multi-GPU streaming extends that working foundation. Persistent caching of previously used layers is optional and is not part of the initial design. Prefetching, sharing concurrent reads, and safe buffer reuse are core features.
 
-**Current next-stage goal: [§17 — per-parameter sharding and overlapped one-sided delivery](#17-next-stage-per-parameter-sharding-and-overlapped-one-sided-delivery).** Sections 1–16 retain the initial design and handoff; §17 sets the development priority after the first H200 validation. Proposed contracts are not claims of implementation. See [README.md](README.md) for implemented features and saved validation evidence.
+**Current next-stage goal: [§17 — per-parameter sharding and overlapped one-sided delivery](#17-next-stage-per-parameter-sharding-and-overlapped-one-sided-delivery).** Sections 1–16 retain the initial design and handoff; §17 sets the development priority after the first H200 validation. Proposed contracts are not claims of implementation: [§17.7](#177-implementation-status-and-deviations-2026-11-29) records what of §17 exists in code and where it differs. See [README.md](README.md) for implemented features and saved validation evidence.
 
 ## 1 Purpose and scope
 
@@ -362,7 +362,7 @@ The initial handoff began with M0 and M1 so the single-GPU example worked indepe
 
 ## 17 Next stage: per-parameter sharding and overlapped one-sided delivery
 
-**Status: active development goal, approved 2026-11-28. Not implemented or performance-validated by this document.** This section sets the next stage after the initial H200 validation. It extends M4 and completes the intended M5 contract; the original implementation sequence and prototype notes above remain historical context.
+**Status: active development goal, approved 2026-11-28. S1–S4 are implemented; they are tested and measured on one 8 x A100 node (§17.8). The measurements do not support a general performance-success claim (§17.8).** This section sets the next stage after the initial H200 validation. It extends M4 and completes the intended M5 contract; the original implementation sequence and prototype notes above remain historical context.
 
 **Goal:** provide a distributed parameter service in which independent GPU workers fetch FSDP2-style parameter shards on demand, overlap delivery with computation through CUDA events, and use bounded memory. Demonstrate the benefit in completed real-model work under a fixed GPU/memory budget. Preserve the independently usable single-GPU shared-resident fallback.
 
@@ -445,3 +445,50 @@ Engineering completion requires correctness, bounded memory and independent prog
 The single-GPU fallback must still load one checkpoint once, map it into multiple independent workers and perform no layer gathers. Its install and execution must not require NVSHMEM, FSDP2, a DTensor process group or `torchrun`. Test private state, parity, clean drain and a concurrent-worker workload. No silent mode change, precision change or private-copy fallback is permitted.
 
 This update authorizes the next-stage design, not a GPU campaign or changes to the running hybrid experiments. Estimate the smallest synthetic GPU check before execution, then use its measured cost to budget real-model comparisons. Do not rent/restart machines or disrupt queued jobs for this stage without the corresponding authorization. A future release/résumé claim should name the measured hardware and benefits; multi-node, RDMA, arbitrary-model and production-reliability claims stay out until separately demonstrated.
+
+### 17.7 Implementation status and deviations (2026-11-29)
+
+Written after the first implementation of S1–S3 (package version 0.2.0), tested on the host backend and one GPU. The contracts of §17.1–17.6 stand; this section records decisions the implementation made and one contract it had to restrict.
+
+**Deviation: an owner's device streams never wait on a worker's event.** §17.3 step 5 allows a dependent reuse to be enqueued without a host wait, which suggests ordering the owner's transfer stream after the readers' completion events on the device. Measured on the development GPU (torch 2.13, CUDA 13): a stream that waits on an imported interprocess event **never resumes when the recording process is killed before the event completes** (still waiting after 10 s; the imported event's query stays false). With device-side ordering, one killed worker would therefore stall its slot's transfer stream for ever, and with it every later reader of that slot. The implementation splits the dependency graph by who recorded the event:
+
+- the owner's own events (the previous transfer into the slot, including a cancelled or failed one) are ordered on the device by the transfer streams, as §17.3 describes;
+- the readers' completion events are polled (a non-blocking query) by a scheduler thread in the owner, which submits the next transfer into a slot only once all of them are complete. A reserved generation whose transfer is not yet submitted is `FILLING` and not published; its acquire request waits (bounded by the acquire timeout) and costs nothing if it gives up.
+
+No device-wide or host-blocking wait is on the request path, and a dead worker is handled by the existing rule (process verified gone: its events are dropped; connection lost but process alive: quarantine). The cost is the polling latency before a dependent transfer is submitted (the thread yields, then sleeps 50 µs between rounds); it is reported per run as `deferred_fills` / `deferred_seconds`. The worker side keeps the device-side wait on the ready event that §17.3 requires. There the same hazard exists in the other direction (owner dies with a transfer in flight) and cannot be removed without giving up the device-side wait; it is made visible by a watchdog (stderr message, optional process exit 71) and documented as a limit. Whether polling costs measurable throughput against device-side ordering is an open measurement; the device-side variant should not be enabled without a liveness story for dead readers.
+
+**Event lifetime rules as implemented.** Distinct ready event per generation and one completion event per release. An exported event is destroyed by its creator only after (a) it has completed and (b) the importer has let go: workers drop imported ready events before they send the release; the owner acknowledges completion events in its next answer to that session, after observing them complete, and the worker destroys them then. A ready event stays among its slot's dependencies until the next transfer has been ordered after it.
+
+**Layout decisions (§17.2).** Schema 1 of the per-parameter layout: dimension-0 shards with DTensor's chunk rule; a 0-dimensional tensor counts as one row; tensors below `min_shard_bytes` (default 64 KiB) are kept whole on a home owner chosen per unit (unit index modulo owners) so that a unit's small tensors form one contiguous transfer; `min_shard_bytes=0` reproduces DTensor's placement for every tensor; empty tensors have no piece; no replication. The slot layout is unchanged and independent of the source layout, so reconstruction needs no destination unpacking or staging: per unit there is one copy per (split tensor, owner) plus one merged range per run of adjacent whole tensors. Merging is restricted to true tensor boundaries: an earlier, looser rule let a merged range's padding overwrite another owner's bytes of a split tensor, which the exact-reconstruction test caught. DTensor is used only in tests (equivalence with `Shard(0)` in process and on a three-rank gloo mesh); the package does not import it.
+
+**Scheduling decisions (§17.4).** Credits per session (`credits_per_session`, default the pool size); new slots in arrival order; coalescing onto live generations, except that once the oldest queued request has waited `starvation_wait` (0.25 s) newer requests without held leases stop joining live generations ahead of it; demand takes back generations only prefetch holds; a prefetch may reserve a slot whose previous reader is unfinished (deferred, free to cancel) but not one with a cancelled transfer still in flight, so speculation cannot chain transfers. Per-slot transfer streams (one per remote source) keep a slot that waits for a slow reader from delaying another slot.
+
+**Not done.** S4 (NVSHMEM); any multi-GPU run of this code; every measurement of §17.6. The benchmark scripts produce the §17.6 comparison set (private / shared resident; replicated / streaming; flat / param; sync / event; depth 0 / 1; aligned / staggered; idle sources; concurrent real-model workers), repeated passes with spread, wait-latency percentiles, physical memory and a transfer / compute trace, and their acceptance rules gate correctness and bounded memory only. On one GPU they were run in smoke mode, which exercises the scripts and nothing else.
+
+**To check first on the multi-GPU machine.** (1) The cross-device copy path under explicit streams: PyTorch enqueues a cross-device copy on the source device's current stream behind a barrier on the destination device's current stream; the transport sets both. The tests `test_cross_device_*` and `test_independent_schedules_with_an_idle_source_owner` exist for this and have not run. (2) That the flat + synchronous path, now routed through the same transport, still reproduces the first version's results. (3) Only then the performance comparisons; a loss or a neutral result stays in the report.
+
+### 17.8 Multi-GPU validation and the NVSHMEM backend (2026-11-30)
+
+Written after one validation run of package source `9dd56f43…` on 8 x A100-SXM4-40GB with NVLink (`benchmarks/results/a100_run_20261130T205318Z/`; numbers and their qualifications are in README.md). It supersedes the "not done" and "to check first" paragraphs of §17.7 where they conflict.
+
+**What was checked of §17.7's list.** (1) The cross-device copy path under explicit streams works: the cross-device event tests and the independent-schedule test with an idle owner pass with both transfer backends. (2) The flat + synchronous path through the new transport gives exact bytes and resident-identical model outputs; it was not compared numerically with the first version's H200 timings (another machine). (3) The performance comparisons were run and are reported, including the ones that came out neutral or negative.
+
+**S4: NVSHMEM as a second transfer backend, and why not NCCL.** NCCL's point-to-point and collective operations need a matching call on every participating rank; serving a one-sided read through it would put a per-request action at the source owner, which §17.4 excludes. NVSHMEM's `get` needs none. The backend (`backends/nvshmem.py`) keeps the transport contract of §9 unchanged and differs from the peer backend only in where the source lives and how a remote piece is read:
+
+- one PE per owner; the job is bootstrapped without a launcher (owner 0 creates the unique id, the others fetch it over the existing control channel, all call the collective init). This required the owner to listen before it loads; start-up is now open → joint transport setup → load → peer check → ready;
+- each owner loads into one symmetric allocation of the same size on every owner (the largest part of the layout; the difference is padding and is charged to the plan);
+- a remote piece is `getmem_on_stream(slot address + offset, symmetric address + offset, n, pe, stream)` into the ordinary CUDA slot allocation that workers map through CUDA IPC. §9's caution about exporting symmetric memory does not arise: nothing symmetric is exported to a worker. On one host the get is enqueued on the given stream, so the completion token is built from stream events exactly as for peer copies, and S2's event protocol, leases and tests apply unchanged;
+- constraints found by running it: every NVSHMEM call needs the owner's GPU as the calling thread's current device (the library aborts the process otherwise); `NVSHMEM_REMOTE_TRANSPORT=none`; errors end the process instead of raising; teardown is collective.
+
+Scope: one host, one owner per physical GPU. This is not the multi-node transport the original goal statement had in mind for NVSHMEM, and same-host results say nothing about it (§17 preamble).
+
+**Performance acceptance (§17.6), as measured on this machine.**
+
+- Engineering completion holds: exact reconstruction, bounded owner memory, independent progress with idle sources, no device-wide synchronization on the event path, on 2 to 8 GPUs with both backends.
+- Event delivery against synchronous delivery, per-parameter against flat placement, and NVSHMEM against peer copies each show gains in some comparisons and none or a loss in others; which layout wins depends on the backend, and the peer event path is no faster than the first version's path when every owner is busy. Prefetch depth one adds nothing to event delivery, for the reason §17.7 predicted (a worker's host thread runs ahead of its device).
+- Streaming never matches a resident copy in throughput where a resident copy fits. On the real model it costs 24 % to 62 % more time per token for one worker.
+- The capacity case exists and is quantified: two Bamba workers per 40 GB GPU do not fit beside a resident copy and do run on shards; the eight workers then complete fewer tokens per second than four resident copies with one worker each would. By the rule of §17.6 this is a capacity result with its throughput cost reported, not a performance-success claim, and the recommendation of §14 stands: keep `replicated` / `shared_resident` where a copy fits.
+
+**Corrections to earlier statements.** A Bamba worker takes about 13 GiB of its GPU, of which about 10 GiB is allocated outside PyTorch by the `mamba_ssm` Triton chunk scan on first use; the first version's 3.0 GiB was the allocator's figure. Memory planning must use measured process memory (§10 already says allocator statistics are not enough). With many owners the per-process CUDA contexts (every owner on every owner GPU) are a fixed cost of the same order as the shards for a model of this size: sharding over more owners saves less than `W / owners` suggests.
+
+**Open after this run.** The cause of the peer event path's long parameter-wait tail under contention; whether device-side ordering of readers' events (the deviation of §17.7) would change it; contexts created on GPUs outside a placement; several workers per GPU against a resident copy on a GPU large enough to hold both; a repeat on a second machine.

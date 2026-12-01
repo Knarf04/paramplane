@@ -1,0 +1,108 @@
+Loading weights:   0%|          | 0/407 [00:00<?, ?it/s]Loading weights:   0%|          | 1/407 [00:00<00:42,  9.58it/s]Loading weights:  14%|█▍        | 56/407 [00:00<00:01, 293.14it/s]Loading weights:  23%|██▎       | 95/407 [00:00<00:00, 323.14it/s]Loading weights:  32%|███▏      | 132/407 [00:00<00:00, 338.04it/s]Loading weights:  42%|████▏     | 170/407 [00:00<00:00, 344.85it/s]Loading weights:  52%|█████▏    | 211/407 [00:00<00:00, 365.73it/s]Loading weights:  61%|██████    | 248/407 [00:00<00:00, 359.29it/s]Loading weights:  72%|███████▏  | 294/407 [00:00<00:00, 384.10it/s]Loading weights:  82%|████████▏ | 333/407 [00:00<00:00, 382.69it/s]Loading weights:  91%|█████████▏| 372/407 [00:01<00:00, 368.74it/s]Loading weights: 100%|██████████| 407/407 [00:01<00:00, 356.97it/s]
+Traceback (most recent call last):
+  File "/tmp/pp/src/benchmarks/bamba_real.py", line 368, in <module>
+    main()
+  File "/tmp/pp/src/benchmarks/bamba_real.py", line 207, in main
+    first = ref_model(torch.tensor(ids, device=a.reference_device)[None]).logits[0].float().cpu()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 939, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/transformers/models/bamba/modeling_bamba.py", line 1056, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1068, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 262, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/transformers/models/bamba/modeling_bamba.py", line 985, in forward
+    hidden_states, attn_weights = decoder_layer(
+                                  ^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 114, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/transformers/models/bamba/modeling_bamba.py", line 868, in forward
+    hidden_states = self.mamba(
+                    ^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/transformers/integrations/accelerate.py", line 1010, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/transformers/models/bamba/modeling_bamba.py", line 719, in forward
+    hidden_states_B_C = causal_conv1d_fn(
+                        ^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/transformers/integrations/hub_kernels.py", line 861, in wrapped
+    return implementation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/causal_conv1d/causal_conv1d_interface.py", line 117, in causal_conv1d_fn
+    return CausalConv1dFn.apply(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/autograd/function.py", line 625, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/causal_conv1d/causal_conv1d_interface.py", line 53, in forward
+    out = causal_conv1d_fwd_function(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/causal_conv1d/cpp_functions.py", line 104, in causal_conv1d_fwd_function
+    _causal_conv1d_fwd_cpp(
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 863, in __call__
+    return self._opoverload(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/_ops.py", line 875, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/_library/autograd.py", line 123, in autograd_impl
+    result = forward_no_grad(*args, Metadata(keyset, keyword_only_args))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/_library/autograd.py", line 41, in forward_no_grad
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/_ops.py", line 882, in redispatch
+    return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 826, in adinplaceorview_impl
+    return op.redispatch(keyset & after_ADInplaceOrView_keyset, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/_ops.py", line 882, in redispatch
+    return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 441, in backend_impl
+    result = self._backend_fns[device_type](*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1446, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 502, in wrapped_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pp/venv/lib/python3.12/site-packages/causal_conv1d/cpp_functions.py", line 22, in _causal_conv1d_fwd_cpp
+    causal_conv1d_cuda.causal_conv1d_fwd(
+RuntimeError: Expected x.is_cuda() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)

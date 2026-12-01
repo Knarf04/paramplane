@@ -10,6 +10,13 @@ A slot is a reusable allocation. A *generation* is one materialization of one un
 A generation is retired when it is READY or IN_USE with no interest left; a fill that loses all interest finishes first and is then
 retired (the transfer still owns its destination until it completes). A slot whose readers cannot be proven finished is QUARANTINED
 and never reused. Reusing a slot's memory is not a cache: a FREE slot's old contents are never served.
+
+Completion (DESIGN.md §17.3). With synchronous delivery a release states that the reader's device work has finished and a published
+fill has finished, so FREE means "may be overwritten now". With event delivery neither is true at the time of the message: a fill
+is published with a ready event that may still be pending, and a release carries a completion event that may still be pending.
+A slot therefore keeps `deps`: every event that must complete before its memory is written again (its last fill's ready event and
+its readers' completion events). FREE then means "the next overwrite may be enqueued behind `deps`"; the owner passes them to the
+transport and nothing waits on the host. Events are opaque here.
 """
 from __future__ import annotations
 
@@ -31,6 +38,17 @@ class State(str, Enum):
 LIVE = (State.RESERVED, State.FILLING, State.READY, State.IN_USE)
 
 
+class Dep:
+    """An event the next overwrite of a slot must be ordered after. session/leases: whose completion it is (None: the owner's own
+    ready event); handle: what the session exported (to clean up after a session that ended without doing so)."""
+
+    __slots__ = ("event", "session", "leases", "handle", "generation", "acked")
+
+    def __init__(self, event, session: str | None = None, leases: tuple = (), handle=None, generation: int = 0):
+        self.event, self.session, self.leases, self.handle, self.generation = event, session, tuple(leases), handle, generation
+        self.acked = False
+
+
 class Slot:
     def __init__(self, index: int):
         self.index = index
@@ -41,13 +59,16 @@ class Slot:
         self.waiters: set[str] = set()
         self.tickets: set[str] = set()
         self.failed: str | None = None
+        self.ready = None                        # event delivery: the ready event of the current generation (None: synchronous)
+        self.ready_handle = None
+        self.deps: list[Dep] = []                # events the next overwrite must follow
 
     def interest(self) -> int:
         return len(self.readers) + len(self.waiters) + len(self.tickets)
 
     def describe(self) -> dict:
         return {"slot": self.index, "state": self.state.value, "unit": self.unit, "generation": self.generation,
-                "readers": len(self.readers), "waiters": len(self.waiters), "tickets": len(self.tickets)}
+                "readers": len(self.readers), "waiters": len(self.waiters), "tickets": len(self.tickets), "deps": len(self.deps)}
 
 
 class Pool:
@@ -88,12 +109,18 @@ class Pool:
         self.stats["fills"] += 1
         return slot.generation
 
-    def finish_fill(self, slot: Slot, generation: int, error: str | None = None) -> None:
-        """The transfer into the slot completed (its bytes are final on the device), or failed."""
+    def finish_fill(self, slot: Slot, generation: int, error: str | None = None, ready=None, ready_handle=None) -> None:
+        """Synchronous delivery: the transfer into the slot completed (its bytes are final on the device), or failed.
+        Event delivery: the transfer was submitted and its ready event recorded (`ready`); the generation may be published, and
+        every consumer must order its reads after that event. The event also joins the slot's dependencies: whatever writes the
+        slot next must follow this transfer, also when it was cancelled."""
         if slot.state != State.FILLING or slot.generation != generation:
             raise ProtocolError(f"slot {slot.index}: fill of generation {generation} finished in state {slot.state.value} / generation {slot.generation}")
         if error is not None:
             slot.failed = error
+        slot.ready, slot.ready_handle = ready, ready_handle
+        if ready is not None:
+            slot.deps.append(Dep(ready, None, (), None, generation))
         slot.state = State.READY
         if slot.failed is None and not slot.interest():
             self.stats["cancelled_fills"] += 1
@@ -116,8 +143,16 @@ class Pool:
         slot.state = State.IN_USE
         self.leases[lease] = (slot.index, slot.generation, session)
 
-    def release(self, lease: str, session: str) -> bool:
-        """The session's work on the lease has completed on its device. Idempotent: True when released now, False when it already was."""
+    def take_deps(self, slot: Slot) -> list[Dep]:
+        """The events the fill that is about to be submitted must follow. The slot forgets them: the caller keeps them alive until
+        they have completed."""
+        deps, slot.deps = slot.deps, []
+        return deps
+
+    def release(self, lease: str, session: str, done: Dep | None = None) -> bool:
+        """Synchronous delivery (done None): the session's work on the lease has completed on its device. Event delivery: the session
+        recorded `done` after its last use; the slot's next overwrite is ordered after it. Idempotent: True when released now,
+        False when it already was."""
         if lease not in self.leases:
             if lease in self.released:
                 return False
@@ -131,6 +166,8 @@ class Pool:
             self.released.pop(next(iter(self.released)))
         slot = self.slots[index]
         if slot.generation == generation:
+            if done is not None and not any(d is done for d in slot.deps):
+                slot.deps.append(done)
             slot.readers.discard(lease)
             self._settle(slot)
         return True
@@ -166,6 +203,20 @@ class Pool:
                     out.append(index)
         return out
 
+    def quarantine_slot(self, slot: Slot) -> None:
+        """The slot's memory may still be read or written by something that cannot be proven finished: never reuse it."""
+        for lease, (index, generation, _) in list(self.leases.items()):
+            if index == slot.index and generation == slot.generation:
+                del self.leases[lease]
+        for ticket, (index, generation, _) in list(self.tickets.items()):
+            if index == slot.index and generation == slot.generation:
+                del self.tickets[ticket]
+        slot.readers.clear()
+        slot.tickets.clear()
+        if slot.failed is None:
+            slot.failed = "quarantined"
+        slot.state = State.QUARANTINED
+
     def end_session(self, session: str) -> None:
         """A session ended cleanly, or its process is verified gone: every lease and ticket of it is released."""
         for lease, (_, _, owner) in list(self.leases.items()):
@@ -181,8 +232,9 @@ class Pool:
             for t in list(slot.tickets):
                 self.tickets.pop(t, None)
             slot.tickets.clear()
-            slot.state = State.RETIRING                              # every reader reported completion before releasing (synchronous completion)
+            slot.state = State.RETIRING                              # every reader reported completion (synchronous) or left its completion event in deps
             slot.unit, slot.failed = None, None
+            slot.ready, slot.ready_handle = None, None               # the event itself stays in deps until the next fill is ordered after it
             slot.state = State.FREE
             self.stats["retired"] += 1
         elif slot.state == State.IN_USE and not slot.readers:

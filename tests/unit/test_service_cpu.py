@@ -25,6 +25,25 @@ def start(endpoint, placement, **options):
     return Service.from_checkpoint(mixed_tensors(), placement, units=UNITS, options=options).start(endpoint)
 
 
+VARIANTS = [("param", "event"), ("flat", "sync"), ("flat", "event"), ("param", "sync")]
+
+
+@pytest.fixture(params=VARIANTS[:2], ids=lambda v: f"{v[0]}-{v[1]}")
+def variant(request):
+    """The new default (per-parameter shards, event delivery) and the first version's path (byte ranges, synchronous)."""
+    return request.param
+
+
+@pytest.fixture(params=VARIANTS, ids=lambda v: f"{v[0]}-{v[1]}")
+def every_variant(request):
+    return request.param
+
+
+def sharded(devices, variant, **kw):
+    """A sharded placement of the test checkpoint; min_shard_bytes=64 makes the per-parameter layout split its (small) tensors."""
+    return Placement.sharded_stream(devices, layout=variant[0], delivery=variant[1], min_shard_bytes=64, **kw)
+
+
 def test_shared_resident(endpoint):
     t = mixed_tensors()
     with start(endpoint, Placement.shared_resident("cpu")) as svc:
@@ -67,9 +86,9 @@ def test_replicated_routes_by_device(endpoint):
         assert [o["source_bytes"] for o in st["owners"]] == [st["cohort"]["checkpoint_bytes"]] * 2
 
 
-def test_sharded_reconstruction_any_order_and_idle_owner(endpoint):
+def test_sharded_reconstruction_any_order_and_idle_owner(endpoint, every_variant):
     t = mixed_tensors()
-    with start(endpoint, Placement.sharded_stream(["cpu:0", "cpu:1", "cpu:2"], slots=2)) as svc:
+    with start(endpoint, sharded(["cpu:0", "cpu:1", "cpu:2"], every_variant, slots=2)) as svc:
         man = svc.manifest
         with Client.connect(endpoint, device="cpu:2") as c:
             for order in (list(man.units), list(reversed(man.units)), ["layers.2", "emb", "layers.2", "head", "layers.0"]):
@@ -84,16 +103,23 @@ def test_sharded_reconstruction_any_order_and_idle_owner(endpoint):
         st = status(endpoint, verify=True, full=True)["owners"]
         assert [o["sessions"] for o in st] == [0, 0, 0] and [o["pool"]["fills"] > 0 for o in st] == [False, False, True]
         assert st[0]["bytes_transferred"] == 0 and st[2]["peer_bytes"] > 0             # owners 0 and 1 did nothing per request (one-sided reads)
-        assert sum(o["source_bytes"] for o in st) == man.total_bytes and all(o["verify"]["intact"] for o in st)
+        assert all(o["verify"]["intact"] and o["layout"]["kind"] == every_variant[0] and o["delivery"] == every_variant[1] for o in st)
+        payload = sum(s.nbytes for s in man.tensors.values())
+        assert payload <= sum(o["source_bytes"] for o in st) <= payload + 64 * 3 * (len(man.tensors) + 1)   # every byte stored once; only alignment padding on top
+        assert sum(st[2]["bytes_from"]) == st[2]["bytes_transferred"] and all(b > 0 for b in st[2]["bytes_from"])     # this owner drew from every owner
+        if every_variant[0] == "flat":
+            assert sum(o["source_bytes"] for o in st) == man.total_bytes and [o["source_range"][0] for o in st] == sorted(o["source_range"][0] for o in st)
+        else:
+            assert all(o["source_range"] is None for o in st)
         with Client.connect(endpoint, device="cpu:0") as a, Client.connect(endpoint, device="cpu:1") as b:      # independent orders on two owners
             for ua, ub in zip(man.units, reversed(list(man.units))):
                 with a.use(ua) as wa, b.use(ub) as wb:
                     assert all(same(wa[n], t[n]) for n in wa) and all(same(wb[n], t[n]) for n in wb)
 
 
-def test_coalescing_and_repeated_generations(endpoint):
+def test_coalescing_and_repeated_generations(endpoint, variant):
     t = mixed_tensors()
-    with start(endpoint, Placement.sharded_stream(["cpu:0", "cpu:1"], slots=2), fill_delay=0.15):
+    with start(endpoint, sharded(["cpu:0", "cpu:1"], variant, slots=2), fill_delay=0.15):
         errs, gens = [], []
 
         def reader(i):
@@ -115,8 +141,8 @@ def test_coalescing_and_repeated_generations(endpoint):
         assert pool["leases"] == 0 and all(s["state"] == "FREE" for s in pool["slots"])
 
 
-def test_bounded_pool_release_progress_and_atomic_sets(endpoint):
-    with start(endpoint, Placement.sharded_stream(["cpu:0", "cpu:1"], slots=2), acquire_timeout=5.0):
+def test_bounded_pool_release_progress_and_atomic_sets(endpoint, variant):
+    with start(endpoint, sharded(["cpu:0", "cpu:1"], variant, slots=2), acquire_timeout=5.0):
         with Client.connect(endpoint, device="cpu:1") as a, Client.connect(endpoint, device="cpu:1") as b:
             with pytest.raises(CapacityExceeded):
                 with a.use_many(["emb", "head", "layers.0"]):                          # a working set larger than the pool is refused at once
@@ -139,9 +165,9 @@ def test_bounded_pool_release_progress_and_atomic_sets(endpoint):
                         pass
 
 
-def test_prefetch_hint_cancel_and_demand_priority(endpoint):
+def test_prefetch_hint_cancel_and_demand_priority(endpoint, variant):
     t = mixed_tensors()
-    with start(endpoint, Placement.sharded_stream(["cpu:0", "cpu:1"], slots=3), fill_delay=0.2):
+    with start(endpoint, sharded(["cpu:0", "cpu:1"], variant, slots=3), fill_delay=0.2):
         with Client.connect(endpoint, device="cpu:0") as c:
             t0 = time.time()
             with c.use("layers.0"):
@@ -161,7 +187,7 @@ def test_prefetch_hint_cancel_and_demand_priority(endpoint):
             time.sleep(0.4)
             pool = status(endpoint)["owners"][0]["pool"]
             assert pool["cancelled_fills"] >= 1 and all(s["state"] == "FREE" for s in pool["slots"])
-    with start(endpoint, Placement.sharded_stream(["cpu:0", "cpu:1"], slots=2), fill_delay=0.1):
+    with start(endpoint, sharded(["cpu:0", "cpu:1"], variant, slots=2), fill_delay=0.1):
         with Client.connect(endpoint, device="cpu:0") as a, Client.connect(endpoint, device="cpu:0") as b:
             with a.use("emb"):
                 assert a.prefetch("layers.1") is False                                 # one slot left and another session attached: kept for demand
@@ -170,8 +196,8 @@ def test_prefetch_hint_cancel_and_demand_priority(endpoint):
                 assert same(w["head"]["head.norm"], t["head.norm"])
 
 
-def test_duplicate_and_stale_requests(endpoint):
-    with start(endpoint, Placement.sharded_stream(["cpu:0", "cpu:1"], slots=2)):
+def test_duplicate_and_stale_requests(endpoint, variant):
+    with start(endpoint, sharded(["cpu:0", "cpu:1"], variant, slots=2)):
         with Client.connect(endpoint, device="cpu:0") as c:
             ch = c.channel
             r1 = ch.ask("acquire", units=["emb"], wait=None)
@@ -200,9 +226,9 @@ time.sleep(60)
 """
 
 
-def test_dead_client_frees_its_slot_and_live_clients_are_not_reclaimed(endpoint):
+def test_dead_client_frees_its_slot_and_live_clients_are_not_reclaimed(endpoint, variant):
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(sys.path))
-    with start(endpoint, Placement.sharded_stream(["cpu:0", "cpu:1"], slots=2)):
+    with start(endpoint, sharded(["cpu:0", "cpu:1"], variant, slots=2)):
         p = subprocess.Popen([sys.executable, "-c", HOLD, endpoint], stdout=subprocess.PIPE, text=True, env=env)
         assert p.stdout.readline().strip() == "holding"
         assert status(endpoint)["owners"][0]["pool"]["leases"] == 1
@@ -222,8 +248,8 @@ def test_dead_client_frees_its_slot_and_live_clients_are_not_reclaimed(endpoint)
         assert st["quarantined_slots"] == 1 and sum(s["state"] == "QUARANTINED" for s in st["pool"]["slots"]) == 1    # never reused on a guess
 
 
-def test_owner_loss_and_stop(endpoint):
-    svc = start(endpoint, Placement.sharded_stream(["cpu:0", "cpu:1"], slots=2))
+def test_owner_loss_and_stop(endpoint, variant):
+    svc = start(endpoint, sharded(["cpu:0", "cpu:1"], variant, slots=2))
     c = Client.connect(endpoint, device="cpu:0")
     assert stop(endpoint, drain_timeout=0.5) is False and svc.alive()                  # a session is attached: nothing is stopped
     with c.use("emb"):

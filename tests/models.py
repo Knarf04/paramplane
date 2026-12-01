@@ -87,3 +87,22 @@ def tiny_bamba(dtype=torch.float16, seed=20261128):
     for p in m.parameters():
         p.requires_grad_(False)
     return m, cfg
+
+
+def big_tensors(layers=6, dim=768, seed=0):
+    """Units of a few megabytes: every matrix is split between the owners by the per-parameter layout."""
+    g = torch.Generator().manual_seed(seed)
+    t = {}
+    for i in range(layers):
+        t[f"layers.{i}.w"] = torch.randn(dim, dim, generator=g).half()
+        t[f"layers.{i}.b"] = torch.randn(dim, generator=g)
+    return t
+
+
+def stall(stream, n, device=None):
+    """Enqueue n large matrix products on a CUDA stream: slow device work that later work on the stream must follow."""
+    with torch.cuda.stream(stream):
+        a = torch.randn(3072, 3072, device=device if device is not None else stream.device)
+        for _ in range(n):
+            a = (a @ a).clamp_(-1.0, 1.0)
+    return a

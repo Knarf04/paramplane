@@ -1,7 +1,7 @@
 import pytest
 
 from paramplane.errors import ProtocolError, StaleGeneration
-from paramplane.lifecycle import Pool, State
+from paramplane.lifecycle import Dep, Pool, State
 
 
 def fill(pool, slot, unit):
@@ -100,3 +100,50 @@ def test_illegal_transitions():
         p.attach(s, "L", "sess")                                           # not readable before the transfer completed
     with pytest.raises(ProtocolError):
         p.finish_fill(s, gen + 1)
+
+
+# ---- event delivery: what a slot's next overwrite must follow (DESIGN.md §17.3)
+def test_dependencies_of_a_slot_follow_it_across_generations():
+    p = Pool(1)
+    s = p.slots[0]
+    g1 = fill(p, s, "a"); p.add_waiter(s, "r")
+    p.finish_fill(s, g1, ready="ready-1", ready_handle="h1")                  # published with its ready event
+    assert s.state == State.READY and s.ready == "ready-1" and [d.event for d in s.deps] == ["ready-1"]
+    p.attach(s, "L1", "A", "r"); p.add_waiter(s, "r2"); p.attach(s, "L2", "B", "r2")
+    done = Dep("done-A", "A", ("rid",), "hA")
+    assert p.release("L1", "A", done) is True
+    assert s.state == State.IN_USE and done in s.deps                         # still read by B; A's completion is already recorded
+    assert p.release("L1", "A", done) is False and s.deps.count(done) == 1    # a repeated release adds nothing
+    p.release("L2", "B", Dep("done-B", "B", ("rid2",), "hB"))
+    assert s.state == State.FREE and s.ready is None                          # logically free ...
+    assert [d.event for d in s.deps] == ["ready-1", "done-A", "done-B"]       # ... and the next overwrite follows the transfer and both readers
+    p.reserve(s, "b"); p.begin_fill(s)
+    deps = p.take_deps(s)
+    assert [d.event for d in deps] == ["ready-1", "done-A", "done-B"] and s.deps == []      # handed to the fill exactly once
+    p.finish_fill(s, s.generation, ready="ready-2")
+    assert [d.event for d in s.deps] == ["ready-2"] and [d.generation for d in s.deps] == [2]
+
+
+def test_a_cancelled_transfer_still_binds_the_slot_and_a_stale_completion_does_not():
+    p = Pool(1)
+    s = p.slots[0]
+    g1 = fill(p, s, "a"); p.add_ticket(s, "T", "A")
+    p.finish_fill(s, g1, ready="ready-1")                                     # submitted for a prefetch
+    p.drop_ticket("T")                                                        # cancelled while in flight
+    assert s.state == State.FREE and [d.event for d in s.deps] == ["ready-1"] # free to reserve, but the transfer still owns the memory
+    p.leases["ghost"] = (0, g1, "A")                                          # a lease that outlives its generation
+    g2 = fill(p, s, "b")
+    assert [d.event for d in p.take_deps(s)] == ["ready-1"]
+    p.finish_fill(s, g2, ready="ready-2")
+    p.release("ghost", "A", Dep("late", "A", ("x",)))                         # refers to generation 1: generation 2 does not depend on it
+    assert [d.event for d in s.deps] == ["ready-2"]
+
+
+def test_quarantined_slot_is_never_handed_out():
+    p = Pool(2)
+    s = p.slots[0]
+    g = fill(p, s, "a"); p.add_waiter(s, "r"); p.finish_fill(s, g, ready="e"); p.attach(s, "L", "A", "r"); p.add_ticket(s, "T", "B")
+    p.quarantine_slot(s)
+    assert s.state == State.QUARANTINED and not p.leases and not p.tickets and p.live("a") is None and p.free() == [p.slots[1]]
+    with pytest.raises(ProtocolError):
+        p.reserve(s, "b")

@@ -3,8 +3,11 @@
 Modes
   shared_resident    one owner, one device, the full checkpoint; local workers map it
   replicated         one owner per device, each with the full checkpoint; a worker uses the owner of its own device
-  sharded_stream     one owner per device, each with a byte range of the arena; an owner materializes whole units for its local
-                     workers into a bounded pool of slots, reading the other ranges from its peers
+  sharded_stream     one owner per device, each with a share of every parameter (layout "param": FSDP2-style dimension-0 shards) or
+                     a byte range of the arena (layout "flat"); an owner materializes whole units for its local workers into a
+                     bounded pool of slots, reading the other owners' pieces one-sidedly. delivery "event": transfers are
+                     asynchronous and ordered against computation by interprocess events; "sync": the device is synchronized at
+                     every lease boundary (the first version's path, kept for comparison)
   private_reference  no service: one worker loads its own copy (explicit debugging / parity reference)
 
 Capacity model per device g (bytes): resident modes  W + workers + overhead;  sharded  S_g + B_g + workers + overhead, where W is the
@@ -14,20 +17,25 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, asdict
 
-from .errors import CapacityExceeded, UnsupportedModel
-from .manifest import ALIGN, Manifest, align
+from .errors import BackendUnavailable, CapacityExceeded, UnsupportedModel
+from .layout import KINDS as LAYOUTS, MIN_SHARD_BYTES, build_layout, flat_ranges
+from .manifest import ALIGN, Manifest
 
 MODES = ("shared_resident", "replicated", "sharded_stream", "private_reference")
+DELIVERIES = ("event", "sync")
 
 
 @dataclass(frozen=True)
 class Placement:
     mode: str
     devices: tuple[str, ...]
-    backend: str = "local"                       # sharded_stream: "peer" (one-sided copies from published peer ranges)
+    backend: str = "local"                       # sharded_stream: "peer" (copies from mapped peer allocations) or "nvshmem" (one-sided gets)
     buffer_bytes_per_device: int | None = None   # sharded_stream: slot pool budget B_g
     slots: int | None = None                     # sharded_stream: number of slots (default: as many as the budget holds, at least 2)
     allow_shared_device: bool = False            # tests only: several owners on one physical device
+    layout: str = "param"                        # sharded_stream: source layout, "param" (per-parameter shards) or "flat" (byte ranges)
+    delivery: str = "event"                      # sharded_stream: "event" (asynchronous, event-ordered) or "sync" (device synchronization)
+    min_shard_bytes: int = MIN_SHARD_BYTES       # layout "param": smaller tensors are kept whole on one owner
 
     @classmethod
     def shared_resident(cls, device: str = "cuda:0") -> "Placement":
@@ -39,11 +47,12 @@ class Placement:
 
     @classmethod
     def sharded_stream(cls, devices, backend: str = "peer", buffer_bytes_per_device: int | None = None, slots: int | None = None,
-                       allow_shared_device: bool = False) -> "Placement":
-        if backend != "peer":
-            from .errors import BackendUnavailable
-            raise BackendUnavailable(f"sharded transfer backend {backend!r} is not implemented (available: 'peer')")
-        return cls("sharded_stream", tuple(devices), backend, buffer_bytes_per_device, slots, allow_shared_device)
+                       allow_shared_device: bool = False, layout: str = "param", delivery: str = "event",
+                       min_shard_bytes: int = MIN_SHARD_BYTES) -> "Placement":
+        from .backends import TRANSPORTS
+        if backend not in TRANSPORTS:
+            raise BackendUnavailable(f"sharded transfer backend {backend!r} is not implemented (available: {TRANSPORTS})")
+        return cls("sharded_stream", tuple(devices), backend, buffer_bytes_per_device, slots, allow_shared_device, layout, delivery, int(min_shard_bytes))
 
     @classmethod
     def private_reference(cls, device: str = "cuda:0") -> "Placement":
@@ -56,12 +65,24 @@ class Placement:
             raise UnsupportedModel("a placement needs at least one device")
         if self.mode in ("shared_resident", "private_reference") and len(self.devices) != 1:
             raise UnsupportedModel(f"{self.mode} uses exactly one device")
+        if self.layout not in LAYOUTS:
+            raise UnsupportedModel(f"unknown source layout {self.layout!r} (available: {LAYOUTS})")
+        if self.delivery not in DELIVERIES:
+            raise UnsupportedModel(f"unknown delivery {self.delivery!r} (available: {DELIVERIES})")
+
+    def layout_params(self) -> dict:
+        return {"min_shard_bytes": self.min_shard_bytes} if self.layout == "param" else {}
+
+    def build_layout(self, manifest: Manifest):
+        """The source layout of a sharded cohort (None for the resident modes)."""
+        if self.mode != "sharded_stream":
+            return None
+        return build_layout(manifest, self.layout, len(self.devices), **self.layout_params())
 
 
 def shard_ranges(total_bytes: int, n: int) -> list[tuple[int, int]]:
-    """n contiguous byte ranges of the arena, balanced, cut at aligned offsets. They cover [0, total_bytes) exactly."""
-    cuts = [0] + [min(total_bytes, align(total_bytes * i // n)) for i in range(1, n)] + [total_bytes]
-    return [(cuts[i], cuts[i + 1]) for i in range(n)]
+    """The byte ranges of the flat layout (see layout.flat_ranges)."""
+    return flat_ranges(total_bytes, n)
 
 
 def pieces(offset: int, nbytes: int, ranges: list[tuple[int, int]]) -> list[tuple[int, int, int]]:
@@ -93,7 +114,7 @@ class DevicePlan:
     device: str
     identity: str
     rank: int
-    source_range: tuple[int, int]
+    source_range: tuple[int, int] | None        # the arena byte range this owner holds (resident modes and the flat layout)
     source_bytes: int
     slots: int
     slot_bytes: int
@@ -110,9 +131,15 @@ class Plan:
     checkpoint_bytes: int
     reasons: list[str] = field(default_factory=list)
 
+    layout: dict | None = None                   # sharded_stream: summary of the source layout (kind, identity, bytes per owner)
+
     def report(self) -> dict:
-        return {"mode": self.placement.mode, "backend": self.placement.backend, "checkpoint_bytes": self.checkpoint_bytes,
-                "devices": [asdict(d) for d in self.devices], "reasons": self.reasons}
+        p = self.placement
+        out = {"mode": p.mode, "backend": p.backend, "checkpoint_bytes": self.checkpoint_bytes,
+               "devices": [asdict(d) for d in self.devices], "reasons": self.reasons}
+        if p.mode == "sharded_stream":
+            out.update(layout=self.layout, delivery=p.delivery)
+        return out
 
 
 def resolve(manifest: Manifest, placement: Placement, worker_bytes_per_device: int = 0, overhead_bytes: int = 0,
@@ -130,25 +157,38 @@ def resolve(manifest: Manifest, placement: Placement, worker_bytes_per_device: i
         raise UnsupportedModel(f"the placement names one physical device twice ({idents}); owners need distinct devices")
     W = manifest.total_bytes
     n = len(devs)
+    layout = None
     if placement.mode == "sharded_stream":
-        ranges = shard_ranges(W, n)
+        from .backends import transport_available
+        why = transport_available(placement.backend)
+        if why is not None:
+            raise BackendUnavailable(why)
         nslots, slot = slot_plan(manifest, placement)
+        layout = placement.build_layout(manifest)
+        ranges = layout.ranges if layout.ranges is not None else [None] * n
+        sizes = layout.owner_bytes
+        if placement.backend == "nvshmem":
+            if placement.allow_shared_device or any(not d.startswith("cuda") for d in devs):
+                raise BackendUnavailable("the NVSHMEM transport needs one distinct CUDA device per owner")
+            sizes = [max(sizes)] * n                                 # a symmetric allocation has the same size on every owner (the difference is padding)
     else:
         ranges = [(0, W)] * n
+        sizes = [W] * n
         nslots, slot = 0, 0
     plans = []
     for rank, (d, ident, free) in enumerate(zip(devs, idents, frees)):
-        src = ranges[rank][1] - ranges[rank][0]
+        src = sizes[rank]
         need = src + nslots * slot + worker_bytes_per_device + overhead_bytes
         if free is not None and need > free:
             raise CapacityExceeded(f"{placement.mode} on {d} ({ident}) needs {need} bytes (source {src}, slots {nslots} x {slot}, "
                                    f"workers {worker_bytes_per_device}, overhead {overhead_bytes}) but {free} are free")
         plans.append(DevicePlan(d, ident, rank, ranges[rank], src, nslots, slot, worker_bytes_per_device, need, free))
-    return Plan(placement, plans, W, [f"explicit mode {placement.mode}"])
+    return Plan(placement, plans, W, [f"explicit mode {placement.mode}"], layout.summary() if layout is not None else None)
 
 
 def auto(manifest: Manifest, devices, worker_bytes_per_device: int = 0, overhead_bytes: int = 0,
-         modes=("shared_resident", "replicated", "sharded_stream"), buffer_bytes_per_device: int | None = None) -> Plan:
+         modes=("shared_resident", "replicated", "sharded_stream"), buffer_bytes_per_device: int | None = None,
+         layout: str = "param", delivery: str = "event") -> Plan:
     """Pick the first mode of the caller's ordered list that fits the caller's devices. One device: shared_resident. Several: replicated
     when a full copy plus the declared worker budget fits on each, else sharded_stream. The device list is never shortened silently:
     every listed device is used, or the plan fails with every reason collected."""
@@ -170,7 +210,7 @@ def auto(manifest: Manifest, devices, worker_bytes_per_device: int = 0, overhead
                 if len(devices) < 2:
                     reasons.append("sharded_stream: needs at least two devices (sharding on one device saves nothing)")
                     continue
-                p = Placement.sharded_stream(devices, buffer_bytes_per_device=buffer_bytes_per_device)
+                p = Placement.sharded_stream(devices, buffer_bytes_per_device=buffer_bytes_per_device, layout=layout, delivery=delivery)
             else:
                 reasons.append(f"{mode}: not selectable automatically")
                 continue

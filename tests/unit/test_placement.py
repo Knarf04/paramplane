@@ -29,8 +29,16 @@ def test_explicit_modes_are_strict():
     m = manifest()
     p = resolve(m, Placement.shared_resident("cpu"))
     assert p.devices[0].source_bytes == m.total_bytes and p.devices[0].slots == 0
-    p = resolve(m, Placement.sharded_stream(["cpu:0", "cpu:1"]))
+    p = resolve(m, Placement.sharded_stream(["cpu:0", "cpu:1"], layout="flat", delivery="sync"))
     assert sum(d.source_bytes for d in p.devices) == m.total_bytes and p.devices[0].slot_bytes >= m.max_unit_bytes() and p.devices[0].slots == 2
+    assert p.layout["kind"] == "flat" and p.report()["delivery"] == "sync" and p.devices[0].source_range[0] == 0
+    p = resolve(m, Placement.sharded_stream(["cpu:0", "cpu:1"]))                # the default: per-parameter shards, event delivery
+    assert p.layout["kind"] == "param" and p.placement.delivery == "event" and all(d.source_range is None for d in p.devices)
+    assert [d.source_bytes for d in p.devices] == p.layout["owner_bytes"] and sum(p.layout["payload_bytes"]) == sum(s.nbytes for s in m.tensors.values())
+    with pytest.raises(UnsupportedModel):
+        Placement.sharded_stream(["cpu:0", "cpu:1"], layout="diagonal")
+    with pytest.raises(UnsupportedModel):
+        Placement.sharded_stream(["cpu:0", "cpu:1"], delivery="telepathy")
     with pytest.raises(UnsupportedModel):
         resolve(m, Placement.replicated(["cpu:0", "cpu:0"]))               # one physical device named twice
     with pytest.raises(CapacityExceeded):
@@ -40,7 +48,9 @@ def test_explicit_modes_are_strict():
     with pytest.raises(UnsupportedModel):
         resolve(build_manifest(mixed_tensors()), Placement.sharded_stream(["cpu:0", "cpu:1"]))     # no units declared
     with pytest.raises(BackendUnavailable):
-        Placement.sharded_stream(["cpu:0", "cpu:1"], backend="nvshmem")    # not implemented: said so, not imitated
+        Placement.sharded_stream(["cpu:0", "cpu:1"], backend="fsdp2")      # not implemented: said so, not imitated
+    with pytest.raises(BackendUnavailable):
+        resolve(m, Placement.sharded_stream(["cpu:0", "cpu:1"], backend="nvshmem"))   # needs the bindings and one CUDA device per owner: never imitated on the host backend
     with pytest.raises(UnsupportedModel):
         Placement("shared_resident", ("cpu:0", "cpu:1"))
 

@@ -1,0 +1,29 @@
+{
+ "complete": true,
+ "clean_teardown": true,
+ "ipc_lifetime_warnings": 0,
+ "finished": "2026-11-30T23:33:55Z",
+ "files": {
+  "COMPLETE.json": "822bb2507f7aece106c931afa278c28bb3fe9f52021f02c3aaec9c7235b0a6a1",
+  "accept_bamba.txt": "01683a658548b8635b4c03ecdee3b5fdd3f4ab328d78386113380cb63869ff8a",
+  "accept_synthetic.txt": "49f38da5cf7a867a1b91847c79ff562d78b70ae376acf4b09bb3ae363d721c95",
+  "bamba.log": "0baa92f2f0a3e15c122261af62762a4346bfb0a0efafc21f63f0dfc30881c371",
+  "bamba_before_concurrent_rerun.log": "b1e3ec8d691a334603518d99bd368b6961ad8c587d3ecb8ae5da0c569b5ff331",
+  "bamba_failed_cpu_reference.log": "04ad0cab1ca5b856e73f7d26883275df9124b15b0d5af2e16822c36814583f9c",
+  "bamba_failed_oom_concurrent.log": "cdce776a17ce8f74c0bffb2c6be8179130c34b7d82a225744d6d16384b6ffde7",
+  "bamba_failed_oom_concurrent_2.log": "6beaeedfff6dbbc92426e083b07df4f85802b30b4652b102493f4024bc2df4d8",
+  "bamba_failed_oom_concurrent_3.log": "0aeca1b8dd8fa836e7a0d64aa935d366d9524fec6af3b97b21c5d0ebb4c6d2da",
+  "bamba_report.json": "053864fa905534732175f1e1a72c789294ef9b4bc898dc4f4cc9971a26a32712",
+  "bamba_report_before_concurrent_rerun.json": "7a9ca952049294b7208f8a3c54240b3e029751a6fdfacf769830c41978772e8e",
+  "provenance.json": "522d491b228aa6f308b1463b4bf451c60161e2b3557e73ac7423aa1dff9b56bb",
+  "provenance_20261130T212800Z.json": "522d491b228aa6f308b1463b4bf451c60161e2b3557e73ac7423aa1dff9b56bb",
+  "provenance_20261130T215959Z.json": "522d491b228aa6f308b1463b4bf451c60161e2b3557e73ac7423aa1dff9b56bb",
+  "provenance_20261130T222304Z.json": "522d491b228aa6f308b1463b4bf451c60161e2b3557e73ac7423aa1dff9b56bb",
+  "provenance_20261130T225056Z.json": "522d491b228aa6f308b1463b4bf451c60161e2b3557e73ac7423aa1dff9b56bb",
+  "provenance_20261130T233349Z.json": "522d491b228aa6f308b1463b4bf451c60161e2b3557e73ac7423aa1dff9b56bb",
+  "pytest.log": "09e733c098a80f135dc0a32bacc157aa31802d70693f517ca8b04cdad6184245",
+  "synthetic.log": "fe19c5da91162b9fbb822f0f96179d8c488b7e26bb7c663ba5d8b860b9c04a22",
+  "synthetic_report.json": "c6efba51f4515e3e14f3bc0de4fb572b6977f6260a6c7f6cb41b7b46b7c4f14e",
+  "synthetic_trace.json": "709defc16f40eb4265d680dcd11338b6249c1617eebc971bd4eb5d32beab7ea3"
+ }
+}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paramplane"
-version = "0.1.0"
+version = "0.2.0"
 description = "Shared frozen model parameters for independent PyTorch workers: one copy per GPU, or shards streamed across GPUs."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -14,6 +14,8 @@ dependencies = ["torch>=2.4", "numpy"]
 [project.optional-dependencies]
 safetensors = ["safetensors"]
 bamba = ["transformers", "mamba-ssm"]
+nvshmem-cu13 = ["nvshmem4py-cu13", "cuda-core"]      # optional NVSHMEM transfer backend (sharded_stream, backend="nvshmem")
+nvshmem-cu12 = ["nvshmem4py-cu12", "cuda-core"]
 test = ["pytest"]
 
 [project.scripts]

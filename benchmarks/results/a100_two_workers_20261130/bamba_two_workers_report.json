@@ -1,0 +1,4563 @@
+{
+ "schema": 2,
+ "provenance": {
+  "git_commit": null,
+  "git_dirty": null,
+  "package_source_sha256": "9dd56f43fb518166ad03fc1b8fc82a6cebd52bff9432122d7333ec6dce2e91c3",
+  "versions": {
+   "python": "3.12.13",
+   "torch": "2.13.0+cu130",
+   "triton": "3.7.1",
+   "transformers": "5.16.1",
+   "safetensors": "0.8.0",
+   "numpy": "2.3.5"
+  },
+  "argv": [
+   "benchmarks/bamba_real.py",
+   "--dir",
+   "/tmp/pp/bamba",
+   "--devices",
+   "cuda:0",
+   "cuda:1",
+   "cuda:2",
+   "cuda:3",
+   "--reference-device",
+   "cuda:6,cuda:7",
+   "--report",
+   "/u/hshen14/paramplane-runs/a100/run_20261130T205318Z/bamba_report.json",
+   "--endpoint",
+   "/tmp/ppv/b",
+   "--workers",
+   "1",
+   "2",
+   "4",
+   "--repeats",
+   "3",
+   "--backends",
+   "peer",
+   "nvshmem",
+   "--slots",
+   "2"
+  ],
+  "host": "gpuc05.delta.ncsa.illinois.edu",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 2,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 3,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 4,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 5,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 6,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 7,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559",
+    "total_bytes": 42405855232
+   }
+  ],
+  "cuda_visible_devices": "0,1,2,3,4,5,6,7",
+  "numeric": {
+   "torch": "2.13.0+cu130",
+   "matmul_tf32": false,
+   "cudnn_tf32": true,
+   "cudnn_enabled": true,
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "float32_matmul_precision": "highest",
+   "autocast": false,
+   "triton_f32_default": "ieee"
+  }
+ },
+ "tokens": 1536,
+ "text": "/tmp/pp/src/DESIGN.md",
+ "smoke": false,
+ "triton_f32_default": "ieee",
+ "repeats": 3,
+ "slots": 2,
+ "backends": [
+  "peer",
+  "nvshmem"
+ ],
+ "runs": [
+  {
+   "placement": "shared_resident",
+   "layout": null,
+   "delivery": null,
+   "transport": null,
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 9.470792531967163,
+   "ms_per_token": 2.3637602312697306,
+   "ms_per_token_stdev": 0.0010215556610539058,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": 29628563456,
+   "worker_device_syncs": 0,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": true,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 18.217108011245728,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": null,
+     "allocated_GiB": 18.217108249664307,
+     "sessions_total": 1,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0
+   ],
+   "transfers": 0,
+   "peer_bytes": 0,
+   "deferred_fills": 0,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": null,
+   "wait_p99": null,
+   "wait_max": null,
+   "transfer_p50": null,
+   "transfer_max": null
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "peer",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 10.736607789993286,
+   "ms_per_token": 3.1894572700063386,
+   "ms_per_token_stdev": 0.005572675515768088,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2448,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108534336090088,
+     "intact": true,
+     "peer_GiB": 965.5088095664978,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      1036702712832,
+      1036707190272
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.10857367515564,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017146677248,
+   "deferred_fills": 2473,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.005401611328125,
+   "wait_p99": 0.010453224182128906,
+   "wait_max": 0.024834394454956055,
+   "transfer_p50": 0.002466440200805664,
+   "transfer_max": 0.020440101623535156
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 10.736607789993286,
+   "ms_per_token": 3.1908868501583734,
+   "ms_per_token_stdev": 0.0016449544788278928,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2372,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108534336090088,
+     "intact": true,
+     "peer_GiB": 1931.0176191329956,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      2073405425664,
+      2073414380544
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.10857367515564,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017146677248,
+   "deferred_fills": 3300,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.005248308181762695,
+   "wait_p99": 0.009542465209960938,
+   "wait_max": 0.022341012954711914,
+   "transfer_p50": 0.002138853073120117,
+   "transfer_max": 0.02054429054260254
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "flat",
+   "delivery": "event",
+   "transport": "peer",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 7.507346868515015,
+   "ms_per_token": 3.363509765929646,
+   "ms_per_token_stdev": 0.007168126563979405,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2448,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 965.5067245960236,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      1036704951552,
+      1036704951552
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017144480768,
+   "deferred_fills": 2747,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.006282329559326172,
+   "wait_p99": 0.010429620742797852,
+   "wait_max": 0.026067256927490234,
+   "transfer_p50": 0.0026133060455322266,
+   "transfer_max": 0.02281498908996582
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "flat",
+   "delivery": "event",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 7.507346868515015,
+   "ms_per_token": 3.3426906706558337,
+   "ms_per_token_stdev": 0.002379158064712008,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2232,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 1931.0134491920471,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      2073409903104,
+      2073409903104
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017144480768,
+   "deferred_fills": 3300,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.006073951721191406,
+   "wait_p99": 0.00922083854675293,
+   "wait_max": 0.009437322616577148,
+   "transfer_p50": 0.0026214122772216797,
+   "transfer_max": 0.005362033843994141
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "param",
+   "delivery": "sync",
+   "transport": "peer",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 10.576143741607666,
+   "ms_per_token": 3.3858356893890433,
+   "ms_per_token_stdev": 0.006839337568793073,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108534336090088,
+     "intact": true,
+     "peer_GiB": 965.5088095664978,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      1036702712832,
+      1036707190272
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.10857367515564,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017146677248,
+   "deferred_fills": 0,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.001363992691040039,
+   "wait_p99": 0.0022096633911132812,
+   "wait_max": 0.002905130386352539,
+   "transfer_p50": 0.001300811767578125,
+   "transfer_max": 0.0027191638946533203
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "param",
+   "delivery": "sync",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 10.576143741607666,
+   "ms_per_token": 3.2944215668572316,
+   "ms_per_token_stdev": 0.0007110551853219582,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108534336090088,
+     "intact": true,
+     "peer_GiB": 1931.0176191329956,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      2073405425664,
+      2073414380544
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.10857367515564,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017146677248,
+   "deferred_fills": 0,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 1.430511474609375e-05,
+   "wait_p99": 0.002158641815185547,
+   "wait_max": 0.002223968505859375,
+   "transfer_p50": 0.001308441162109375,
+   "transfer_max": 0.0038080215454101562
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "flat",
+   "delivery": "sync",
+   "transport": "peer",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 7.189871788024902,
+   "ms_per_token": 3.567347303032875,
+   "ms_per_token_stdev": 0.008435789547022515,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 965.5067245960236,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      1036704951552,
+      1036704951552
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017144480768,
+   "deferred_fills": 0,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.0018870830535888672,
+   "wait_p99": 0.002386331558227539,
+   "wait_max": 0.0031349658966064453,
+   "transfer_p50": 0.0018312931060791016,
+   "transfer_max": 0.002943277359008789
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "flat",
+   "delivery": "sync",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 7.189871788024902,
+   "ms_per_token": 3.4715703999002776,
+   "ms_per_token_stdev": 0.0032318668297899793,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 1931.0134491920471,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      2073409903104,
+      2073409903104
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 11.066421508789062,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017144480768,
+   "deferred_fills": 0,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 1.430511474609375e-05,
+   "wait_p99": 0.0018262863159179688,
+   "wait_max": 0.0018553733825683594,
+   "transfer_p50": 0.0018432140350341797,
+   "transfer_max": 0.002774477005004883
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "peer",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 13.885470151901245,
+   "ms_per_token": 3.447257292767366,
+   "ms_per_token_stdev": 0.0007926284819119567,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2446,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 1448.2611293792725,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      518351356416,
+      518355833856,
+      518351356416,
+      518351356416
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525717819392,
+   "deferred_fills": 2446,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.005731821060180664,
+   "wait_p99": 0.01222848892211914,
+   "wait_max": 0.01251673698425293,
+   "transfer_p50": 0.0028934478759765625,
+   "transfer_max": 0.006456851959228516
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 13.885470151901245,
+   "ms_per_token": 3.4385428039564023,
+   "ms_per_token_stdev": 0.0021437960059887944,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2395,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 2896.522258758545,
+     "fills": 7208,
+     "prefetch_used": 3280,
+     "bytes_from": [
+      1036702712832,
+      1036711667712,
+      1036702712832,
+      1036702712832
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525717819392,
+   "deferred_fills": 3299,
+   "coalesced": 3216,
+   "prefetch_used": 3216,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.0058901309967041016,
+   "wait_p99": 0.012516260147094727,
+   "wait_max": 0.012864351272583008,
+   "transfer_p50": 0.002785921096801758,
+   "transfer_max": 0.006830692291259766
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "flat",
+   "delivery": "event",
+   "transport": "peer",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 9.6256422996521,
+   "ms_per_token": 3.526929455498854,
+   "ms_per_token_stdev": 0.0029707790234432523,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2448,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 1448.2600868940353,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      518352475776,
+      518352475776,
+      518352475776,
+      518352475776
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525716721152,
+   "deferred_fills": 2835,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.007135152816772461,
+   "wait_p99": 0.010523319244384766,
+   "wait_max": 0.011284351348876953,
+   "transfer_p50": 0.0030150413513183594,
+   "transfer_max": 0.007512569427490234
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "flat",
+   "delivery": "event",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 9.6256422996521,
+   "ms_per_token": 3.509612340066168,
+   "ms_per_token_stdev": 0.0007350306425301075,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2304,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 2896.5201737880707,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      1036704951552,
+      1036704951552,
+      1036704951552,
+      1036704951552
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525716721152,
+   "deferred_fills": 3300,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.006998300552368164,
+   "wait_p99": 0.009226560592651367,
+   "wait_max": 0.009555578231811523,
+   "transfer_p50": 0.0028839111328125,
+   "transfer_max": 0.005612850189208984
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "sync",
+   "transport": "peer",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 13.642481565475464,
+   "ms_per_token": 3.738816310134199,
+   "ms_per_token_stdev": 0.005899634875188198,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 1448.2611293792725,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      518351356416,
+      518355833856,
+      518351356416,
+      518351356416
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525717819392,
+   "deferred_fills": 0,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.0019137859344482422,
+   "wait_p99": 0.003215312957763672,
+   "wait_max": 0.0047931671142578125,
+   "transfer_p50": 0.0018050670623779297,
+   "transfer_max": 0.004507303237915039
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "sync",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 13.642481565475464,
+   "ms_per_token": 3.703850166251262,
+   "ms_per_token_stdev": 0.005690692006832236,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 2896.522258758545,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      1036702712832,
+      1036711667712,
+      1036702712832,
+      1036702712832
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525717819392,
+   "deferred_fills": 0,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 2.0503997802734375e-05,
+   "wait_p99": 0.0031654834747314453,
+   "wait_max": 0.0034246444702148438,
+   "transfer_p50": 0.004112720489501953,
+   "transfer_max": 0.00479888916015625
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "flat",
+   "delivery": "sync",
+   "transport": "peer",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 8.828455209732056,
+   "ms_per_token": 3.7553110677334995,
+   "ms_per_token_stdev": 0.010269814805451494,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 1448.2600868940353,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      518352475776,
+      518352475776,
+      518352475776,
+      518352475776
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525716721152,
+   "deferred_fills": 0,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.0023055076599121094,
+   "wait_p99": 0.002379894256591797,
+   "wait_max": 0.0030670166015625,
+   "transfer_p50": 0.002249002456665039,
+   "transfer_max": 0.0029942989349365234
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "flat",
+   "delivery": "sync",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 8.828455209732056,
+   "ms_per_token": 3.6231717612180443,
+   "ms_per_token_stdev": 0.0015678730744088734,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 2896.5201737880707,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      1036704951552,
+      1036704951552,
+      1036704951552,
+      1036704951552
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525716721152,
+   "deferred_fills": 0,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 1.4066696166992188e-05,
+   "wait_p99": 0.001834869384765625,
+   "wait_max": 0.0018694400787353516,
+   "transfer_p50": 0.002254009246826172,
+   "transfer_max": 0.0029592514038085938
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "nvshmem",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 10.899007081985474,
+   "ms_per_token": 3.1023105709917016,
+   "ms_per_token_stdev": 0.0014649608490411687,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2448,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108534336090088,
+     "intact": true,
+     "peer_GiB": 965.5088095664978,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      1036702712832,
+      1036707190272
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.10857367515564,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017146677248,
+   "deferred_fills": 2915,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.00725245475769043,
+   "wait_p99": 0.011125326156616211,
+   "wait_max": 0.023324966430664062,
+   "transfer_p50": 0.003996610641479492,
+   "transfer_max": 0.0217134952545166
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "nvshmem",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 10.899007081985474,
+   "ms_per_token": 3.0887176593144736,
+   "ms_per_token_stdev": 0.0010936562780525462,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2448,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108534336090088,
+     "intact": true,
+     "peer_GiB": 1931.0176191329956,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      2073405425664,
+      2073414380544
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.10857367515564,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017146677248,
+   "deferred_fills": 3300,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.007172822952270508,
+   "wait_p99": 0.009828805923461914,
+   "wait_max": 0.010110855102539062,
+   "transfer_p50": 0.004022359848022461,
+   "transfer_max": 0.006755828857421875
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "flat",
+   "delivery": "event",
+   "transport": "nvshmem",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 8.063165426254272,
+   "ms_per_token": 2.9983161431219845,
+   "ms_per_token_stdev": 0.0007616864999816469,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2448,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 965.5067245960236,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      1036704951552,
+      1036704951552
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017144480768,
+   "deferred_fills": 2764,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.005669832229614258,
+   "wait_p99": 0.01038217544555664,
+   "wait_max": 0.01069498062133789,
+   "transfer_p50": 0.0028586387634277344,
+   "transfer_max": 0.005461215972900391
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "flat",
+   "delivery": "event",
+   "transport": "nvshmem",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 8.063165426254272,
+   "ms_per_token": 2.963922245221006,
+   "ms_per_token_stdev": 0.001097687118202337,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2231,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 1931.0134491920471,
+     "fills": 7208,
+     "prefetch_used": 3285,
+     "bytes_from": [
+      2073409903104,
+      2073409903104
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017144480768,
+   "deferred_fills": 3291,
+   "coalesced": 3221,
+   "prefetch_used": 3221,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.00567173957824707,
+   "wait_p99": 0.008359909057617188,
+   "wait_max": 0.008556604385375977,
+   "transfer_p50": 0.0028197765350341797,
+   "transfer_max": 0.005055665969848633
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "param",
+   "delivery": "sync",
+   "transport": "nvshmem",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 11.718727827072144,
+   "ms_per_token": 3.5468838695022793,
+   "ms_per_token_stdev": 0.00583585355523047,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108534336090088,
+     "intact": true,
+     "peer_GiB": 965.5088095664978,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      1036702712832,
+      1036707190272
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.10857367515564,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017146677248,
+   "deferred_fills": 0,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.0016262531280517578,
+   "wait_p99": 0.0027513504028320312,
+   "wait_max": 0.0037567615509033203,
+   "transfer_p50": 0.0015192031860351562,
+   "transfer_max": 0.003586292266845703
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "param",
+   "delivery": "sync",
+   "transport": "nvshmem",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 11.718727827072144,
+   "ms_per_token": 3.2767349233229957,
+   "ms_per_token_stdev": 0.0014363252353416917,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108534336090088,
+     "intact": true,
+     "peer_GiB": 1931.0176191329956,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      2073405425664,
+      2073414380544
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.10857367515564,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017146677248,
+   "deferred_fills": 0,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 1.9073486328125e-05,
+   "wait_p99": 0.0027534961700439453,
+   "wait_max": 0.0028243064880371094,
+   "transfer_p50": 0.0031752586364746094,
+   "transfer_max": 0.003873586654663086
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "flat",
+   "delivery": "sync",
+   "transport": "nvshmem",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 7.695304870605469,
+   "ms_per_token": 3.574052049467961,
+   "ms_per_token_stdev": 0.034373413757113995,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 965.5067245960236,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      1036704951552,
+      1036704951552
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017144480768,
+   "deferred_fills": 0,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.0018596649169921875,
+   "wait_p99": 0.0023658275604248047,
+   "wait_max": 0.0026051998138427734,
+   "transfer_p50": 0.0018076896667480469,
+   "transfer_max": 0.0024862289428710938
+  },
+  {
+   "placement": "sharded_stream x2",
+   "layout": "flat",
+   "delivery": "sync",
+   "transport": "nvshmem",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 7.695304870605469,
+   "ms_per_token": 3.0497570729090104,
+   "ms_per_token_stdev": 0.006359594129858755,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 1931.0134491920471,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      2073409903104,
+      2073409903104
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 9.108554005622864,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1017144480768,
+   "deferred_fills": 0,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 1.430511474609375e-05,
+   "wait_p99": 0.001817941665649414,
+   "wait_max": 0.0018601417541503906,
+   "transfer_p50": 0.0025904178619384766,
+   "transfer_max": 0.00422358512878418
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "nvshmem",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 14.673377513885498,
+   "ms_per_token": 3.023961248497168,
+   "ms_per_token_stdev": 0.0019128631570600252,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2448,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 1448.2611293792725,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      518351356416,
+      518355833856,
+      518351356416,
+      518351356416
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525717819392,
+   "deferred_fills": 2894,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.006680488586425781,
+   "wait_p99": 0.012033224105834961,
+   "wait_max": 0.017922639846801758,
+   "transfer_p50": 0.003802061080932617,
+   "transfer_max": 0.016234874725341797
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "nvshmem",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 14.673377513885498,
+   "ms_per_token": 3.0319311966498694,
+   "ms_per_token_stdev": 0.0009409834196445442,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2446,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 2896.522258758545,
+     "fills": 7208,
+     "prefetch_used": 3241,
+     "bytes_from": [
+      1036702712832,
+      1036711667712,
+      1036702712832,
+      1036702712832
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525717819392,
+   "deferred_fills": 3289,
+   "coalesced": 3178,
+   "prefetch_used": 3178,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.006719112396240234,
+   "wait_p99": 0.010431766510009766,
+   "wait_max": 0.020115375518798828,
+   "transfer_p50": 0.003846883773803711,
+   "transfer_max": 0.018446683883666992
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "flat",
+   "delivery": "event",
+   "transport": "nvshmem",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 9.325111865997314,
+   "ms_per_token": 2.9820986092090607,
+   "ms_per_token_stdev": 0.0009946712701588399,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2448,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 1448.2600868940353,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      518352475776,
+      518352475776,
+      518352475776,
+      518352475776
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525716721152,
+   "deferred_fills": 2836,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.0063588619232177734,
+   "wait_p99": 0.010562896728515625,
+   "wait_max": 0.016544818878173828,
+   "transfer_p50": 0.003423929214477539,
+   "transfer_max": 0.014871358871459961
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "flat",
+   "delivery": "event",
+   "transport": "nvshmem",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 9.325111865997314,
+   "ms_per_token": 2.937612020307117,
+   "ms_per_token_stdev": 0.001992568501589856,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 0,
+   "ready_pending": 2302,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 2896.5201737880707,
+     "fills": 7208,
+     "prefetch_used": 3319,
+     "bytes_from": [
+      1036704951552,
+      1036704951552,
+      1036704951552,
+      1036704951552
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525716721152,
+   "deferred_fills": 3296,
+   "coalesced": 3255,
+   "prefetch_used": 3255,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.006120204925537109,
+   "wait_p99": 0.008052587509155273,
+   "wait_max": 0.008809566497802734,
+   "transfer_p50": 0.0033445358276367188,
+   "transfer_max": 0.004953622817993164
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "sync",
+   "transport": "nvshmem",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 14.601713418960571,
+   "ms_per_token": 3.8276113983657627,
+   "ms_per_token_stdev": 0.01758994748861534,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 1448.2611293792725,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      518351356416,
+      518355833856,
+      518351356416,
+      518351356416
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525717819392,
+   "deferred_fills": 0,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.0020580291748046875,
+   "wait_p99": 0.003473520278930664,
+   "wait_max": 0.005156040191650391,
+   "transfer_p50": 0.0019757747650146484,
+   "transfer_max": 0.004924297332763672
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "sync",
+   "transport": "nvshmem",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 14.601713418960571,
+   "ms_per_token": 3.2077673822641373,
+   "ms_per_token_stdev": 0.004845253597964558,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 2896.522258758545,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      1036702712832,
+      1036711667712,
+      1036702712832,
+      1036702712832
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525717819392,
+   "deferred_fills": 0,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 1.9550323486328125e-05,
+   "wait_p99": 0.003488302230834961,
+   "wait_max": 0.0036394596099853516,
+   "transfer_p50": 0.002955913543701172,
+   "transfer_max": 0.005275249481201172
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "flat",
+   "delivery": "sync",
+   "transport": "nvshmem",
+   "prefetch_depth": 0,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 9.319087266921997,
+   "ms_per_token": 3.8025580967466035,
+   "ms_per_token_stdev": 0.013486442861896956,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 1448.2600868940353,
+     "fills": 3604,
+     "prefetch_used": 0,
+     "bytes_from": [
+      518352475776,
+      518352475776,
+      518352475776,
+      518352475776
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 1,
+     "transfers": 3604
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525716721152,
+   "deferred_fills": 0,
+   "coalesced": 0,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.0022974014282226562,
+   "wait_p99": 0.0024271011352539062,
+   "wait_max": 0.004527091979980469,
+   "transfer_p50": 0.002216339111328125,
+   "transfer_max": 0.004446983337402344
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "flat",
+   "delivery": "sync",
+   "transport": "nvshmem",
+   "prefetch_depth": 1,
+   "workers_per_device": 1,
+   "schedule": "aligned",
+   "load_seconds": 9.319087266921997,
+   "ms_per_token": 3.024940120263232,
+   "ms_per_token_stdev": 0.009348242416937503,
+   "loss": 3.373932361602783,
+   "max_abs_dlogit_vs_reference": 0.000396728515625,
+   "argmax_agreement": 1.0,
+   "worker_peak_bytes": 3979479552,
+   "worker_reserved_bytes": 5379194880,
+   "worker_process_bytes": null,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "generated": " requires a different set of weights. The checkpoint is not a model, but a frozen model. The checkpoint is not a",
+   "resident_mapping_intact": null,
+   "identical_to_resident": true,
+   "max_abs_dlogit_vs_resident": 0.0,
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 2896.5201737880707,
+     "fills": 7208,
+     "prefetch_used": 3392,
+     "bytes_from": [
+      1036704951552,
+      1036704951552,
+      1036704951552,
+      1036704951552
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 7208
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 0.0,
+     "fills": 0,
+     "prefetch_used": 0,
+     "bytes_from": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 0,
+     "transfers": 0
+    }
+   ],
+   "owner_device_syncs": 3536,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 3536,
+   "peer_bytes": 1525716721152,
+   "deferred_fills": 0,
+   "coalesced": 3328,
+   "prefetch_used": 3328,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 1.8596649169921875e-05,
+   "wait_p99": 0.0018510818481445312,
+   "wait_max": 0.0020477771759033203,
+   "transfer_p50": 0.002597332000732422,
+   "transfer_max": 0.0043642520904541016
+  }
+ ],
+ "concurrent": [
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "schedule": "aligned",
+   "idle_owners": 0,
+   "workers_per_device": 2,
+   "workers": 8,
+   "passes": 3,
+   "tokens_per_second": 1068.1915290966624,
+   "tokens_per_second_stdev": 81.1213158648716,
+   "worker_tokens_per_second": [
+    144.57765362494115,
+    144.60608342280173,
+    140.05220664284903,
+    140.04238852899658,
+    136.3696207278491,
+    136.05203443740965,
+    135.9157804770753,
+    135.42374225577348
+   ],
+   "fairness_min_over_max": 0.9365010036252709,
+   "tokens_completed": [
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608
+   ],
+   "max_abs_dlogit_vs_resident": 0.000133514404296875,
+   "argmax_identical_to_resident": true,
+   "worker_device_syncs": 0,
+   "ready_pending": 19554,
+   "worker_peak_bytes": 3194561024,
+   "worker_reserved_bytes": 3277848576,
+   "worker_process_bytes": 14023655424,
+   "gpu_used_bytes": {
+    "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a": 39022755840,
+    "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9": 39022755840,
+    "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c": 39022755840,
+    "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb": 39022755840,
+    "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a": 1772093440,
+    "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f": 1772093440,
+    "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075": 1772093440,
+    "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559": 1772093440
+   },
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 1372.5080125331879,
+     "fills": 3416,
+     "prefetch_used": 10,
+     "bytes_from": [
+      491238411520,
+      491242585088,
+      491238411520,
+      491238260224
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 3416
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 1222.9511556625366,
+     "fills": 3045,
+     "prefetch_used": 7,
+     "bytes_from": [
+      437711414016,
+      437714971648,
+      437711161856,
+      437711228672
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 3045
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 1039.5870683193207,
+     "fills": 2588,
+     "prefetch_used": 7,
+     "bytes_from": [
+      372081601280,
+      372084761088,
+      372081550848,
+      372081752576
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 2588
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 1100.7229290008545,
+     "fills": 2740,
+     "prefetch_used": 5,
+     "bytes_from": [
+      393962966784,
+      393966345984,
+      393962932736,
+      393962966784
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 2740
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 11256,
+   "peer_bytes": 4856343617024,
+   "deferred_fills": 10151,
+   "coalesced": 8328,
+   "prefetch_used": 29,
+   "prefetch_cancelled": 10,
+   "starvation_holds": 0,
+   "wait_p50": 0.016523361206054688,
+   "wait_p99": 0.02616405487060547,
+   "wait_max": 0.040875911712646484,
+   "transfer_p50": 0.00592041015625,
+   "transfer_max": 0.025170087814331055
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "schedule": "staggered",
+   "idle_owners": 0,
+   "workers_per_device": 2,
+   "workers": 8,
+   "passes": 3,
+   "tokens_per_second": 665.8260440086592,
+   "tokens_per_second_stdev": 117.71639558710307,
+   "worker_tokens_per_second": [
+    199.66325152699258,
+    167.90895478414373,
+    127.72229367632147,
+    118.51160258118672,
+    108.11351305524452,
+    102.92606496190977,
+    100.77944325856964,
+    92.29321958920988
+   ],
+   "fairness_min_over_max": 0.4622443984226748,
+   "tokens_completed": [
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608
+   ],
+   "max_abs_dlogit_vs_resident": 0.000789642333984375,
+   "argmax_identical_to_resident": true,
+   "worker_device_syncs": 0,
+   "ready_pending": 24409,
+   "worker_peak_bytes": 3248017408,
+   "worker_reserved_bytes": 3374317568,
+   "worker_process_bytes": 14120124416,
+   "gpu_used_bytes": {
+    "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a": 38995492864,
+    "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9": 39091961856,
+    "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c": 39052115968,
+    "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb": 38955646976,
+    "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a": 1772093440,
+    "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f": 1772093440,
+    "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075": 1772093440,
+    "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559": 1772093440
+   },
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 3407.1042675971985,
+     "fills": 8479,
+     "prefetch_used": 10,
+     "bytes_from": [
+      1219446728704,
+      1219457044736,
+      1219446728704,
+      1219446577408
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 8479
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 3023.8464648723602,
+     "fills": 7527,
+     "prefetch_used": 9,
+     "bytes_from": [
+      1082276957952,
+      1082285948160,
+      1082276722176,
+      1082276738560
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 7527
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 3155.9801239967346,
+     "fills": 7853,
+     "prefetch_used": 14,
+     "bytes_from": [
+      1129566091520,
+      1129575621376,
+      1129566039808,
+      1129566141952
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 7853
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 3655.6625587940216,
+     "fills": 9096,
+     "prefetch_used": 21,
+     "bytes_from": [
+      1308408908800,
+      1308420169216,
+      1308408705792,
+      1308408841984
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 9096
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 20427,
+   "peer_bytes": 8815144365056,
+   "deferred_fills": 18229,
+   "coalesced": 4053,
+   "prefetch_used": 25,
+   "prefetch_cancelled": 24,
+   "starvation_holds": 0,
+   "wait_p50": 0.01664590835571289,
+   "wait_p99": 0.08071660995483398,
+   "wait_max": 0.22732186317443848,
+   "transfer_p50": 0.005098104476928711,
+   "transfer_max": 0.12653136253356934
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "schedule": "staggered",
+   "idle_owners": 3,
+   "workers_per_device": 1,
+   "workers": 1,
+   "passes": 3,
+   "tokens_per_second": 281.2722901496941,
+   "tokens_per_second_stdev": 0.1254612413472864,
+   "worker_tokens_per_second": [
+    281.2722528321723
+   ],
+   "fairness_min_over_max": 1.0,
+   "tokens_completed": [
+    4608
+   ],
+   "max_abs_dlogit_vs_resident": 0.000133514404296875,
+   "argmax_identical_to_resident": true,
+   "worker_device_syncs": 0,
+   "ready_pending": 2396,
+   "worker_peak_bytes": 3194561024,
+   "worker_reserved_bytes": 3277848576,
+   "worker_process_bytes": 14023655424,
+   "gpu_used_bytes": {
+    "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a": 24992808960,
+    "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9": 10963910656,
+    "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c": 10963910656,
+    "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb": 10963910656,
+    "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a": 1772093440,
+    "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f": 1772093440,
+    "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075": 1772093440,
+    "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559": 1772093440
+   },
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 4418.154489994049,
+     "fills": 10995,
+     "prefetch_used": 2307,
+     "bytes_from": [
+      1581314656768,
+      1581328098560,
+      1581314656768,
+      1581314505472
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 5,
+     "transfers": 10995
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 3023.8464648723602,
+     "fills": 7527,
+     "prefetch_used": 9,
+     "bytes_from": [
+      1082276957952,
+      1082285948160,
+      1082276722176,
+      1082276738560
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 7527
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 3155.9801239967346,
+     "fills": 7853,
+     "prefetch_used": 14,
+     "bytes_from": [
+      1129566091520,
+      1129575621376,
+      1129566039808,
+      1129566141952
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 7853
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 3655.6625587940216,
+     "fills": 9096,
+     "prefetch_used": 21,
+     "bytes_from": [
+      1308408908800,
+      1308420169216,
+      1308408705792,
+      1308408841984
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 9096
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 2448,
+   "peer_bytes": 1056266182656,
+   "deferred_fills": 2301,
+   "coalesced": 2234,
+   "prefetch_used": 2234,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.006178379058837891,
+   "wait_p99": 0.012903928756713867,
+   "wait_max": 0.013224601745605469,
+   "transfer_p50": 0.002645254135131836,
+   "transfer_max": 0.006838321685791016
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "nvshmem",
+   "prefetch_depth": 1,
+   "schedule": "aligned",
+   "idle_owners": 0,
+   "workers_per_device": 2,
+   "workers": 8,
+   "passes": 3,
+   "tokens_per_second": 1203.1096650090458,
+   "tokens_per_second_stdev": 59.56167812163475,
+   "worker_tokens_per_second": [
+    164.11580517164492,
+    164.12270920232064,
+    160.45284843270682,
+    160.3701969921931,
+    158.17325923754825,
+    157.7044103758257,
+    152.5052788375199,
+    152.1214496844173
+   ],
+   "fairness_min_over_max": 0.9268763014196354,
+   "tokens_completed": [
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608
+   ],
+   "max_abs_dlogit_vs_resident": 0.000133514404296875,
+   "argmax_identical_to_resident": true,
+   "worker_device_syncs": 0,
+   "ready_pending": 19551,
+   "worker_peak_bytes": 3194561024,
+   "worker_reserved_bytes": 3277848576,
+   "worker_process_bytes": 14023655424,
+   "gpu_used_bytes": {
+    "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a": 41665167360,
+    "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9": 40336621568,
+    "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c": 40336621568,
+    "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb": 40336621568,
+    "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a": 4194304,
+    "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f": 4194304,
+    "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075": 4194304,
+    "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559": 4194304
+   },
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 1128.9507911205292,
+     "fills": 2809,
+     "prefetch_used": 21,
+     "bytes_from": [
+      404066529280,
+      404069648128,
+      404065958144,
+      404066075392
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 2809
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 1693.0204498767853,
+     "fills": 4213,
+     "prefetch_used": 3,
+     "bytes_from": [
+      605955588352,
+      605960775680,
+      605955588352,
+      605955689216
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 4213
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 1056.2736840248108,
+     "fills": 2628,
+     "prefetch_used": 7,
+     "bytes_from": [
+      378054158592,
+      378057116672,
+      378053906432,
+      378053956864
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 2628
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 1039.6271481513977,
+     "fills": 2587,
+     "prefetch_used": 6,
+     "bytes_from": [
+      372096002304,
+      372099111680,
+      372096036352,
+      372096052736
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 2,
+     "transfers": 2587
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 11700,
+   "peer_bytes": 5048632581376,
+   "deferred_fills": 10623,
+   "coalesced": 7884,
+   "prefetch_used": 36,
+   "prefetch_cancelled": 3,
+   "starvation_holds": 0,
+   "wait_p50": 0.01605510711669922,
+   "wait_p99": 0.024685382843017578,
+   "wait_max": 0.033646583557128906,
+   "transfer_p50": 0.008241653442382812,
+   "transfer_max": 0.022258520126342773
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "nvshmem",
+   "prefetch_depth": 1,
+   "schedule": "staggered",
+   "idle_owners": 0,
+   "workers_per_device": 2,
+   "workers": 8,
+   "passes": 3,
+   "tokens_per_second": 845.1929123533433,
+   "tokens_per_second_stdev": 277.98411559054597,
+   "worker_tokens_per_second": [
+    218.5621405874993,
+    185.67269353947484,
+    145.52661981679026,
+    139.12018216716393,
+    133.3987743963731,
+    124.96168738271679,
+    122.44818917753514,
+    104.18452568433462
+   ],
+   "fairness_min_over_max": 0.4766814847451831,
+   "tokens_completed": [
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608
+   ],
+   "max_abs_dlogit_vs_resident": 0.000789642333984375,
+   "argmax_identical_to_resident": true,
+   "worker_device_syncs": 0,
+   "ready_pending": 24418,
+   "worker_peak_bytes": 3248017408,
+   "worker_reserved_bytes": 3374317568,
+   "worker_process_bytes": 14120124416,
+   "gpu_used_bytes": {
+    "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a": 41637904384,
+    "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9": 40405827584,
+    "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c": 40365981696,
+    "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb": 40269512704,
+    "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a": 4194304,
+    "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f": 4194304,
+    "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075": 4194304,
+    "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559": 4194304
+   },
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 3143.179273366928,
+     "fills": 7821,
+     "prefetch_used": 27,
+     "bytes_from": [
+      1124984897536,
+      1124994276096,
+      1124984275968,
+      1124984494080
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 4,
+     "transfers": 7821
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 3587.430191040039,
+     "fills": 8926,
+     "prefetch_used": 16,
+     "bytes_from": [
+      1283991300352,
+      1284002157312,
+      1283991083520,
+      1283991452928
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 4,
+     "transfers": 8926
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 3173.9663667678833,
+     "fills": 7899,
+     "prefetch_used": 33,
+     "bytes_from": [
+      1136003582208,
+      1136013053440,
+      1136003110656,
+      1136003800320
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 4,
+     "transfers": 7899
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 3906.8191289901733,
+     "fills": 9717,
+     "prefetch_used": 16,
+     "bytes_from": [
+      1398301006080,
+      1398313085440,
+      1398301006080,
+      1398301040128
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 4,
+     "transfers": 9717
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 21409,
+   "peer_bytes": 9239646713600,
+   "deferred_fills": 18938,
+   "coalesced": 3071,
+   "prefetch_used": 53,
+   "prefetch_cancelled": 36,
+   "starvation_holds": 0,
+   "wait_p50": 0.0158231258392334,
+   "wait_p99": 0.02734827995300293,
+   "wait_max": 0.23201823234558105,
+   "transfer_p50": 0.0054073333740234375,
+   "transfer_max": 0.11506247520446777
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "param",
+   "delivery": "event",
+   "transport": "nvshmem",
+   "prefetch_depth": 1,
+   "schedule": "staggered",
+   "idle_owners": 3,
+   "workers_per_device": 1,
+   "workers": 1,
+   "passes": 3,
+   "tokens_per_second": 308.16923346666266,
+   "tokens_per_second_stdev": 0.37753138287843635,
+   "worker_tokens_per_second": [
+    308.16892534032536
+   ],
+   "fairness_min_over_max": 1.0,
+   "tokens_completed": [
+    4608
+   ],
+   "max_abs_dlogit_vs_resident": 0.000133514404296875,
+   "argmax_identical_to_resident": true,
+   "worker_device_syncs": 0,
+   "ready_pending": 2445,
+   "worker_peak_bytes": 3194561024,
+   "worker_reserved_bytes": 3277848576,
+   "worker_process_bytes": 14023655424,
+   "gpu_used_bytes": {
+    "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a": 27635220480,
+    "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9": 12277776384,
+    "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c": 12277776384,
+    "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb": 12277776384,
+    "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a": 4194304,
+    "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f": 4194304,
+    "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075": 4194304,
+    "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559": 4194304
+   },
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 4154.229495763779,
+     "fills": 10337,
+     "prefetch_used": 2323,
+     "bytes_from": [
+      1486852825600,
+      1486865329920,
+      1486852204032,
+      1486852422144
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 5,
+     "transfers": 10337
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554306507110596,
+     "intact": true,
+     "peer_GiB": 3587.430191040039,
+     "fills": 8926,
+     "prefetch_used": 16,
+     "bytes_from": [
+      1283991300352,
+      1284002157312,
+      1283991083520,
+      1283991452928
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 4,
+     "transfers": 8926
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 3173.9663667678833,
+     "fills": 7899,
+     "prefetch_used": 33,
+     "bytes_from": [
+      1136003582208,
+      1136013053440,
+      1136003110656,
+      1136003800320
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 4,
+     "transfers": 7899
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554267168045044,
+     "intact": true,
+     "peer_GiB": 3906.8191289901733,
+     "fills": 9717,
+     "prefetch_used": 16,
+     "bytes_from": [
+      1398301006080,
+      1398313085440,
+      1398301006080,
+      1398301040128
+     ],
+     "allocated_GiB": 1.9570465087890625,
+     "sessions_total": 4,
+     "transfers": 9717
+    }
+   ],
+   "owner_device_syncs": 0,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 2448,
+   "peer_bytes": 1056266182656,
+   "deferred_fills": 2301,
+   "coalesced": 2233,
+   "prefetch_used": 2233,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 0.007103443145751953,
+   "wait_p99": 0.01240086555480957,
+   "wait_max": 0.012917757034301758,
+   "transfer_p50": 0.0037038326263427734,
+   "transfer_max": 0.007893085479736328
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "flat",
+   "delivery": "sync",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "schedule": "aligned",
+   "idle_owners": 0,
+   "workers_per_device": 2,
+   "workers": 8,
+   "passes": 3,
+   "tokens_per_second": 1004.2654718134129,
+   "tokens_per_second_stdev": 90.05469433101105,
+   "worker_tokens_per_second": [
+    133.09990141820737,
+    133.09869425795085,
+    132.38051535484917,
+    132.37938558469943,
+    128.76863806229116,
+    128.4939233529357,
+    125.47626049629653,
+    125.36199476396371
+   ],
+   "fairness_min_over_max": 0.9418639189676729,
+   "tokens_completed": [
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608
+   ],
+   "max_abs_dlogit_vs_resident": 0.000133514404296875,
+   "argmax_identical_to_resident": true,
+   "worker_device_syncs": 19584,
+   "ready_pending": 0,
+   "worker_peak_bytes": 3194561024,
+   "worker_reserved_bytes": 3277848576,
+   "worker_process_bytes": 14023655424,
+   "gpu_used_bytes": {
+    "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a": 38106300416,
+    "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9": 38089523200,
+    "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c": 38089523200,
+    "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb": 38089523200,
+    "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a": 1772093440,
+    "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f": 1772093440,
+    "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075": 1772093440,
+    "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559": 1772093440
+   },
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 1693.7847797870636,
+     "fills": 4214,
+     "prefetch_used": 1,
+     "bytes_from": [
+      605817682432,
+      606374594304,
+      606374594304,
+      605938370304
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 4214
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 1072.7386370301247,
+     "fills": 2674,
+     "prefetch_used": 0,
+     "bytes_from": [
+      382547216064,
+      385762386112,
+      386317896704,
+      382979228032
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 2674
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 1036.8779764175415,
+     "fills": 2582,
+     "prefetch_used": 0,
+     "bytes_from": [
+      370041359872,
+      371648944896,
+      371648944896,
+      371648944896
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 2582
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 1036.8779764175415,
+     "fills": 2582,
+     "prefetch_used": 0,
+     "bytes_from": [
+      370041359872,
+      371648944896,
+      371648944896,
+      371648944896
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 2,
+     "transfers": 2582
+    }
+   ],
+   "owner_device_syncs": 11516,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 11516,
+   "peer_bytes": 4967743728704,
+   "deferred_fills": 0,
+   "coalesced": 8068,
+   "prefetch_used": 0,
+   "prefetch_cancelled": 8,
+   "starvation_holds": 0,
+   "wait_p50": 0.0026531219482421875,
+   "wait_p99": 0.006819486618041992,
+   "wait_max": 0.13483142852783203,
+   "transfer_p50": 0.002560138702392578,
+   "transfer_max": 0.13463282585144043
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "flat",
+   "delivery": "sync",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "schedule": "staggered",
+   "idle_owners": 0,
+   "workers_per_device": 2,
+   "workers": 8,
+   "passes": 3,
+   "tokens_per_second": 837.9873112217704,
+   "tokens_per_second_stdev": 217.2874203691322,
+   "worker_tokens_per_second": [
+    192.0326364670662,
+    182.97951437496684,
+    154.03317865263924,
+    136.63398038843667,
+    125.64150761830182,
+    115.55506776759195,
+    107.83387581629651,
+    102.95993917190748
+   ],
+   "fairness_min_over_max": 0.536158546099872,
+   "tokens_completed": [
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608,
+    4608
+   ],
+   "max_abs_dlogit_vs_resident": 0.000789642333984375,
+   "argmax_identical_to_resident": true,
+   "worker_device_syncs": 24480,
+   "ready_pending": 0,
+   "worker_peak_bytes": 3248017408,
+   "worker_reserved_bytes": 3374317568,
+   "worker_process_bytes": 14120124416,
+   "gpu_used_bytes": {
+    "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a": 38079037440,
+    "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9": 38158729216,
+    "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c": 38118883328,
+    "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb": 38022414336,
+    "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a": 1772093440,
+    "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f": 1772093440,
+    "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075": 1772093440,
+    "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559": 1772093440
+   },
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 3729.5466000437737,
+     "fills": 9277,
+     "prefetch_used": 1,
+     "bytes_from": [
+      1332774483520,
+      1335002131008,
+      1335002131008,
+      1334565907008
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 9277
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 2548.843042910099,
+     "fills": 6347,
+     "prefetch_used": 2,
+     "bytes_from": [
+      911236830912,
+      913895097280,
+      914450607872,
+      911111939200
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 6347
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 3595.1053476929665,
+     "fills": 8968,
+     "prefetch_used": 16,
+     "bytes_from": [
+      1283755421248,
+      1292224182080,
+      1299656082112,
+      1284235370176
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 8968
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 3197.216152727604,
+     "fills": 7961,
+     "prefetch_used": 4,
+     "bytes_from": [
+      1146519384000,
+      1146508181952,
+      1139957137600,
+      1146950011072
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 7961
+    }
+   ],
+   "owner_device_syncs": 19763,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 19763,
+   "peer_bytes": 8518509440192,
+   "deferred_fills": 0,
+   "coalesced": 4717,
+   "prefetch_used": 22,
+   "prefetch_cancelled": 69,
+   "starvation_holds": 0,
+   "wait_p50": 0.002567768096923828,
+   "wait_p99": 0.007627248764038086,
+   "wait_max": 0.05654478073120117,
+   "transfer_p50": 0.0024483203887939453,
+   "transfer_max": 0.04497027397155762
+  },
+  {
+   "placement": "sharded_stream x4",
+   "layout": "flat",
+   "delivery": "sync",
+   "transport": "peer",
+   "prefetch_depth": 1,
+   "schedule": "staggered",
+   "idle_owners": 3,
+   "workers_per_device": 1,
+   "workers": 1,
+   "passes": 3,
+   "tokens_per_second": 268.8894324121948,
+   "tokens_per_second_stdev": 0.16191050595689255,
+   "worker_tokens_per_second": [
+    268.8893673941832
+   ],
+   "fairness_min_over_max": 1.0,
+   "tokens_completed": [
+    4608
+   ],
+   "max_abs_dlogit_vs_resident": 0.0,
+   "argmax_identical_to_resident": true,
+   "worker_device_syncs": 2448,
+   "ready_pending": 0,
+   "worker_peak_bytes": 3194561024,
+   "worker_reserved_bytes": 3277848576,
+   "worker_process_bytes": 14023655424,
+   "gpu_used_bytes": {
+    "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a": 24076353536,
+    "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9": 10030678016,
+    "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c": 10030678016,
+    "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb": 10030678016,
+    "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a": 1772093440,
+    "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f": 1772093440,
+    "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075": 1772093440,
+    "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559": 1772093440
+   },
+   "owners": [
+    {
+     "device": "cuda:0",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 4740.5960946679115,
+     "fills": 11793,
+     "prefetch_used": 2369,
+     "bytes_from": [
+      1694643193024,
+      1696870840512,
+      1696870840512,
+      1696434616512
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 5,
+     "transfers": 11793
+    },
+    {
+     "device": "cuda:1",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 2548.843042910099,
+     "fills": 6347,
+     "prefetch_used": 2,
+     "bytes_from": [
+      911236830912,
+      913895097280,
+      914450607872,
+      911111939200
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 6347
+    },
+    {
+     "device": "cuda:2",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 3595.1053476929665,
+     "fills": 8968,
+     "prefetch_used": 16,
+     "bytes_from": [
+      1283755421248,
+      1292224182080,
+      1299656082112,
+      1284235370176
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 8968
+    },
+    {
+     "device": "cuda:3",
+     "source_GiB": 4.554277002811432,
+     "intact": true,
+     "peer_GiB": 3197.216152727604,
+     "fills": 7961,
+     "prefetch_used": 4,
+     "bytes_from": [
+      1146519384000,
+      1146508181952,
+      1139957137600,
+      1146950011072
+     ],
+     "allocated_GiB": 6.5117340087890625,
+     "sessions_total": 4,
+     "transfers": 7961
+    }
+   ],
+   "owner_device_syncs": 2448,
+   "quarantined_slots": 0,
+   "owner_allocation_growth": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transfers": 2448,
+   "peer_bytes": 1056265422336,
+   "deferred_fills": 0,
+   "coalesced": 2304,
+   "prefetch_used": 2304,
+   "prefetch_cancelled": 0,
+   "starvation_holds": 0,
+   "wait_p50": 1.9788742065429688e-05,
+   "wait_p99": 0.0018999576568603516,
+   "wait_max": 0.0019512176513671875,
+   "transfer_p50": 0.00228118896484375,
+   "transfer_max": 0.004343986511230469
+  }
+ ],
+ "layouts": {
+  "sharded_stream x2 param": {
+   "kind": "param",
+   "schema": 1,
+   "identity": "92579e47ac6349be51854d51f52d4847d201a8e92eb9116902db99a3ab4d2998",
+   "owners": 2,
+   "params": {
+    "min_shard_bytes": 65536,
+    "shard_dim": 0
+   },
+   "owner_bytes": [
+    9780214272,
+    9780256512
+   ],
+   "payload_bytes": [
+    9780214272,
+    9780256512
+   ],
+   "padding_bytes": 0,
+   "split_tensors": 197,
+   "whole_tensors": 210,
+   "max_copies_per_unit": 14,
+   "mean_copies_per_unit": 12.029411764705882,
+   "min_sources_per_unit": 2,
+   "max_sources_per_unit": 2
+  },
+  "sharded_stream x2 flat": {
+   "kind": "flat",
+   "schema": 1,
+   "identity": "3b2f58eb92b76fa02d9ab0a0339f6d792792e93cdb4b0d935668399a0bb1f763",
+   "owners": 2,
+   "params": {},
+   "owner_bytes": [
+    9780235392,
+    9780235392
+   ],
+   "payload_bytes": [
+    9780235392,
+    9780235392
+   ],
+   "padding_bytes": 0,
+   "split_tensors": 1,
+   "whole_tensors": 406,
+   "max_copies_per_unit": 2,
+   "mean_copies_per_unit": 1.0588235294117647,
+   "min_sources_per_unit": 1,
+   "max_sources_per_unit": 2
+  },
+  "sharded_stream x4 param": {
+   "kind": "param",
+   "schema": 1,
+   "identity": "09f592b67f54ff3a5d69ce0d46445c0ce351e230313eaa341be6affe184e79a2",
+   "owners": 4,
+   "params": {
+    "min_shard_bytes": 65536,
+    "shard_dim": 0
+   },
+   "owner_bytes": [
+    4890107136,
+    4890149376,
+    4890107136,
+    4890107136
+   ],
+   "payload_bytes": [
+    4890107136,
+    4890149376,
+    4890107136,
+    4890107136
+   ],
+   "padding_bytes": 0,
+   "split_tensors": 197,
+   "whole_tensors": 210,
+   "max_copies_per_unit": 29,
+   "mean_copies_per_unit": 25.205882352941178,
+   "min_sources_per_unit": 4,
+   "max_sources_per_unit": 4
+  },
+  "sharded_stream x4 flat": {
+   "kind": "flat",
+   "schema": 1,
+   "identity": "49eb885ec325294e0b43e8dda59b17da2a6693d547b68f70fa89ae830340b055",
+   "owners": 4,
+   "params": {},
+   "owner_bytes": [
+    4890117696,
+    4890117696,
+    4890117696,
+    4890117696
+   ],
+   "payload_bytes": [
+    4890117696,
+    4890117696,
+    4890117696,
+    4890117696
+   ],
+   "padding_bytes": 0,
+   "split_tensors": 3,
+   "whole_tensors": 404,
+   "max_copies_per_unit": 2,
+   "mean_copies_per_unit": 1.1176470588235294,
+   "min_sources_per_unit": 1,
+   "max_sources_per_unit": 2
+  }
+ },
+ "reference_path": "library fp32 forward on cuda:6 and cuda:7 (layers split between them)",
+ "reference": {
+  "loss": 3.373932361602783,
+  "seconds": 20.35007619857788,
+  "first_call_max_abs_diff_to_second": 0.0
+ },
+ "manifest": {
+  "identity": "6e672b440ff123dd0b2de8f761019fb6e814353fa74171d3c9f22d4e01492d8d",
+  "seconds": 64.54851126670837,
+  "bytes": 19560470784,
+  "bytes_by_dtype": {
+   "float16": 19560470784
+  },
+  "tensors": 407,
+  "aliases": 0,
+  "units": 34,
+  "largest_unit_bytes": 1050681344
+ },
+ "slots_concurrent": 2,
+ "worker_measurement": {
+  "worker_process_bytes": 15990784000,
+  "worker_reserved_bytes": 5244977152
+ },
+ "capacity": {
+  "device_free_bytes": 41960341504,
+  "worker_bytes": 16259219456,
+  "worker_bytes_source": "nvidia-smi: a fresh single-worker process on its own GPU, plus 256 MiB",
+  "checkpoint_bytes": 19560470784,
+  "rule": "a configuration runs when its estimate is below 96 % of the free memory; otherwise it is listed under skipped. A configuration that still runs out of memory is recorded under out_of_memory and the run continues"
+ },
+ "skipped": [
+  "private_copies x2: 2 copies and workers need about 69.6 GiB, 39.1 GiB are free on cuda:0",
+  "shared_resident x2: one copy and 2 workers need about 50.0 GiB, 39.1 GiB are free on cuda:0"
+ ],
+ "attempted_beyond_estimate": [
+  "sharded_stream x4 param/event [peer] x2: estimate 39.7 GiB, 39.1 GiB free",
+  "sharded_stream x4 param/event [nvshmem] x2: estimate 39.7 GiB, 39.1 GiB free",
+  "sharded_stream x4 flat/sync [peer] x2: estimate 39.7 GiB, 39.1 GiB free"
+ ],
+ "rejected": []
+}

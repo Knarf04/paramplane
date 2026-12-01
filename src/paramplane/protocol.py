@@ -14,7 +14,7 @@ from multiprocessing.connection import Connection, answer_challenge, deliver_cha
 
 from .errors import BY_NAME, OwnerLost, ParamPlaneError, ProtocolError
 
-VERSION = 1
+VERSION = 2                      # 2: source layouts, event delivery (ready / completion events, acknowledgements)
 MAX_SOCKET_PATH = 100
 
 

@@ -28,6 +28,7 @@ class Service:
         self.manifest, self.source, self.plan, self.options = manifest, source, plan, dict(options or {})
         self.procs: list[mp.Process] = []
         self.lost: list[str] = []
+        self.exitcodes: list[int | None] = []                            # of the owner processes, after they ended
         self._stopping = True
         self.endpoint: str | None = None
         self.cohort: dict | None = None
@@ -36,10 +37,11 @@ class Service:
     def from_checkpoint(cls, checkpoint, placement: Placement | None = None, storage: str = "checkpoint", units=None, ties=(), meta=None,
                         manifest: Manifest | None = None, devices=None, modes=("shared_resident", "replicated", "sharded_stream"),
                         worker_bytes_per_device: int = 0, overhead_bytes: int = 0, buffer_bytes_per_device: int | None = None,
-                        check_capacity: bool = True, options: dict | None = None) -> "Service":
+                        check_capacity: bool = True, options: dict | None = None, layout: str = "param", delivery: str = "event") -> "Service":
         """checkpoint: a directory / file(s) of safetensors, or a mapping name -> tensor. Give either an explicit `placement` (strict) or
         `devices` with an ordered list of allowed `modes` (the first that fits is chosen and reported in `service.plan.reasons`).
-        units: {unit: tensor names} or a function of the checkpoint's names (required for sharded_stream)."""
+        units: {unit: tensor names} or a function of the checkpoint's names (required for sharded_stream).
+        layout / delivery: what the automatic planner uses when it selects sharded_stream (an explicit placement carries its own)."""
         precision.check(storage=storage)
         source = checkpoint_source(checkpoint)
         if manifest is None:
@@ -51,7 +53,7 @@ class Service:
                 raise ParamPlaneError("private_reference is not a service: use paramplane.private_reference() in the worker")
             plan = resolve(manifest, placement, worker_bytes_per_device, overhead_bytes, check_capacity)
         elif devices is not None:
-            plan = auto(manifest, devices, worker_bytes_per_device, overhead_bytes, modes, buffer_bytes_per_device)
+            plan = auto(manifest, devices, worker_bytes_per_device, overhead_bytes, modes, buffer_bytes_per_device, layout, delivery)
         else:
             raise ParamPlaneError("give a placement, or devices for the automatic planner")
         return cls(manifest, source, plan, options)
@@ -75,9 +77,12 @@ class Service:
         ctx = mp.get_context("spawn")
         pipes = []
         for d in plan.devices:
-            cfg = {"mode": plan.placement.mode, "rank": d.rank, "n_owners": n, "device": d.device, "ranges": [x.source_range for x in plan.devices],
+            cfg = {"mode": plan.placement.mode, "rank": d.rank, "n_owners": n, "device": d.device,
                    "slots": d.slots, "slot_bytes": d.slot_bytes, "endpoint": endpoint, "cohort": cohort_id, "key": key,
                    "peer_devices": [x.device for x in plan.devices], "options": self.options}
+            if plan.placement.mode == "sharded_stream":
+                cfg.update(layout={"kind": plan.placement.layout, "params": plan.placement.layout_params(), "identity": plan.layout["identity"]},
+                           delivery=plan.placement.delivery, transport=plan.placement.backend)
             parent, child = ctx.Pipe(duplex=False)
             from .owner import run_owner
             p = ctx.Process(target=run_owner, args=(self.manifest.to_json(), self.source, cfg, child), name=f"paramplane-owner-{d.rank}")
@@ -108,6 +113,7 @@ class Service:
             self._kill()
             raise
         self.cohort = {"protocol": protocol.VERSION, "cohort": cohort_id, "endpoint": endpoint, "mode": plan.placement.mode, "backend": plan.placement.backend,
+                       "layout": plan.layout, "delivery": plan.placement.delivery if plan.placement.mode == "sharded_stream" else None,
                        "checkpoint": self.manifest.identity, "checkpoint_bytes": self.manifest.total_bytes, "plan": plan.report(), "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
                        "owners": [{"rank": s["rank"], "pid": s["pid"], "device": s["device"], "device_identity": s["device_identity"], "incarnation": s["incarnation"],
                                    "socket": protocol.owner_socket(endpoint, s["rank"], n), "source_range": s["source_range"]} for s in statuses]}
@@ -168,6 +174,8 @@ class Service:
                 p.kill()
                 p.join(timeout=10)
         import glob
+        if self.procs:
+            self.exitcodes = [p.exitcode for p in self.procs]
         for p in self.procs:                                             # host-memory allocations of an owner that died without cleaning up
             for path in glob.glob(f"/dev/shm/paramplane-{p.pid}-*"):
                 try:
@@ -177,8 +185,10 @@ class Service:
         if self.endpoint is not None:
             n = len(self.procs)
             for path in [protocol.cohort_file(self.endpoint), protocol.key_file(self.endpoint)] + [protocol.owner_socket(self.endpoint, r, n) for r in range(n)]:
-                if os.path.exists(path):
+                try:                                                     # the supervisor thread and stop() may both get here
                     os.remove(path)
+                except FileNotFoundError:
+                    pass
         self.procs = []
 
     def __enter__(self):
@@ -206,14 +216,28 @@ def _key(endpoint: str) -> bytes:
         return f.read()
 
 
-def status(endpoint: str, verify: bool = False, full: bool = False) -> dict:
-    """Status of every owner of a cohort; with verify each owner recomputes its checksums. Needs no CUDA in this process."""
+def trace(endpoint: str, clear: bool = True) -> list[dict]:
+    """The owners' recorded transfer and acquire intervals (owners started with options={"trace": True}), each tagged with its rank."""
+    cohort = read_cohort(endpoint)
+    out = []
+    for o in cohort["owners"]:
+        ch = protocol.Channel(o["socket"], _key(endpoint), cohort["cohort"], timeout=120.0)
+        try:
+            out += [{**e, "owner": o["rank"]} for e in ch.ask("trace", clear=clear)["trace"]]
+        finally:
+            ch.close()
+    return out
+
+
+def status(endpoint: str, verify: bool = False, full: bool = False, reset: bool = False) -> dict:
+    """Status of every owner of a cohort; with verify each owner recomputes its checksums. reset: the owners start a new window of
+    latency samples after answering. Needs no CUDA in this process."""
     cohort = read_cohort(endpoint)
     out = {"cohort": cohort, "owners": []}
     for o in cohort["owners"]:
         ch = protocol.Channel(o["socket"], _key(endpoint), cohort["cohort"], timeout=600.0)
         try:
-            st = ch.ask("status")["status"]
+            st = ch.ask("status", reset=reset)["status"]
             if verify:
                 st["verify"] = {k: v for k, v in ch.ask("verify", full=full).items() if k != "ok"}
             out["owners"].append(st)

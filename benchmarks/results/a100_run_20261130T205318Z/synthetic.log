@@ -1,0 +1,1086 @@
+{"placement": "private_copies", "layout": null, "delivery": null, "transport": null, "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "workers": 1, "repeats": 5, "wall_seconds": 0.058083534240722656, "products_per_second": 2157.264997540885, "products_per_second_stdev": 392.0802223758199, "seconds_per_unit": 0.0004803359508514404, "seconds_per_unit_stdev": 0.00011544862529294924, "fairness_min_over_max": 1.0, "bad_tensors": 0, "peak_worker_bytes": 13436059648, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253}
+{"placement": "private_copies", "layout": null, "delivery": null, "transport": null, "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "workers": 2, "repeats": 5, "wall_seconds": 0.12350630760192871, "products_per_second": 1971.8380771054904, "products_per_second_stdev": 208.70079048294232, "seconds_per_unit": 0.0010236620903015137, "seconds_per_unit_stdev": 0.00012522563450165713, "fairness_min_over_max": 0.9979176482221486, "bad_tensors": 0, "peak_worker_bytes": 13436059648, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253}
+{"placement": "shared_resident", "layout": null, "delivery": null, "transport": null, "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 6.089452743530273, "workers": 1, "repeats": 5, "wall_seconds": 0.059204816818237305, "products_per_second": 2136.8461156503467, "products_per_second_stdev": 425.82325254781085, "seconds_per_unit": 0.000489191214243571, "seconds_per_unit_stdev": 0.0001330554837106688, "fairness_min_over_max": 1.0, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 0, "acquire_seconds_per_unit": 0.0, "acquire_p99": 0.0, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 1, "owners_intact": true, "source_bytes_per_owner": [12886474752], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 0, "bytes_transferred": 0, "transfers": 0, "copies": 0, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": null, "wait_p99": null, "wait_max": null, "wait_mean": null, "transfer_p50": null, "transfer_max": null, "transfer_seconds_total": 0.0, "materialization_GiB_per_s": null}
+{"placement": "shared_resident", "layout": null, "delivery": null, "transport": null, "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 6.089452743530273, "workers": 2, "repeats": 5, "wall_seconds": 0.12150907516479492, "products_per_second": 1901.978036006753, "products_per_second_stdev": 360.4692917790165, "seconds_per_unit": 0.0009811302026112875, "seconds_per_unit_stdev": 0.0002905586378680879, "fairness_min_over_max": 0.955567787834207, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 0, "acquire_seconds_per_unit": 0.0, "acquire_p99": 0.0, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 1, "owners_intact": true, "source_bytes_per_owner": [12886474752], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 0, "bytes_transferred": 0, "transfers": 0, "copies": 0, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": null, "wait_p99": null, "wait_max": null, "wait_mean": null, "transfer_p50": null, "transfer_max": null, "transfer_seconds_total": 0.0, "materialization_GiB_per_s": null}
+{"placement": "replicated", "layout": null, "delivery": null, "transport": null, "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 11.460230588912964, "workers": 8, "repeats": 5, "wall_seconds": 0.0624239444732666, "products_per_second": 16744.76206269353, "products_per_second_stdev": 4020.0813203603666, "seconds_per_unit": 0.0004930364588896434, "seconds_per_unit_stdev": 0.00014014577915839272, "fairness_min_over_max": 0.9495867800676214, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 0, "acquire_seconds_per_unit": 0.0, "acquire_p99": 0.0, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [12886474752, 12886474752, 12886474752, 12886474752, 12886474752, 12886474752, 12886474752, 12886474752], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 0, "bytes_transferred": 0, "transfers": 0, "copies": 0, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": null, "wait_p99": null, "wait_max": null, "wait_mean": null, "transfer_p50": null, "transfer_max": null, "transfer_seconds_total": 0.0, "materialization_GiB_per_s": null}
+{"placement": "replicated", "layout": null, "delivery": null, "transport": null, "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 11.460230588912964, "workers": 16, "repeats": 5, "wall_seconds": 0.12627959251403809, "products_per_second": 14752.69336304326, "products_per_second_stdev": 2845.830968811115, "seconds_per_unit": 0.0010007789979378382, "seconds_per_unit_stdev": 0.00024344505177227444, "fairness_min_over_max": 0.8811384237063583, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 0, "acquire_seconds_per_unit": 0.0, "acquire_p99": 0.0, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [12886474752, 12886474752, 12886474752, 12886474752, 12886474752, 12886474752, 12886474752, 12886474752], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 0, "bytes_transferred": 0, "transfers": 0, "copies": 0, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": null, "wait_p99": null, "wait_max": null, "wait_mean": null, "transfer_p50": null, "transfer_max": null, "transfer_seconds_total": 0.0, "materialization_GiB_per_s": null}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 6.857887029647827, "workers": 2, "repeats": 5, "wall_seconds": 0.22060775756835938, "products_per_second": 1096.7593078428563, "products_per_second_stdev": 89.46558047720092, "seconds_per_unit": 0.0017521540323893231, "seconds_per_unit_stdev": 0.00015019906691307648, "fairness_min_over_max": 0.910554336935034, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 240, "acquire_seconds_per_unit": 0.001174341638882955, "acquire_p99": 0.005506038665771484, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 960, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 93, "starvation_holds": 0, "wait_p50": 0.004842042922973633, "wait_p99": 0.007688999176025391, "wait_max": 0.007726907730102539, "wait_mean": 0.004531679550806682, "transfer_p50": 0.0045778751373291016, "transfer_max": 0.006217002868652344, "transfer_seconds_total": 0.8897542953491211, "materialization_GiB_per_s": 134.88515769447199}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 6.857887029647827, "workers": 2, "repeats": 5, "wall_seconds": 0.21663880348205566, "products_per_second": 1086.3814099091237, "products_per_second_stdev": 77.74236579199892, "seconds_per_unit": 0.001769524812698364, "seconds_per_unit_stdev": 0.00016490761459786674, "fairness_min_over_max": 0.964470481582903, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 234, "acquire_seconds_per_unit": 0.0011338214079538982, "acquire_p99": 0.0036516189575195312, "prefetch_sent": 240, "prefetch_dropped": 39, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 64163905536, "bytes_transferred": 128327811072, "transfers": 239, "copies": 956, "coalesced": 202, "prefetch_used": 202, "prefetch_cancelled": 1, "cancelled_fills": 0, "deferred_fills": 134, "starvation_holds": 0, "wait_p50": 0.0045490264892578125, "wait_p99": 0.0080718994140625, "wait_max": 0.008257865905761719, "wait_mean": 0.004472573598225911, "transfer_p50": 0.004527091979980469, "transfer_max": 0.007177591323852539, "transfer_seconds_total": 0.9517710208892822, "materialization_GiB_per_s": 125.5707357959648}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 6.857887029647827, "workers": 4, "repeats": 5, "wall_seconds": 0.2960362434387207, "products_per_second": 1589.391703752135, "products_per_second_stdev": 144.49711632384535, "seconds_per_unit": 0.0023692975441614787, "seconds_per_unit_stdev": 0.00023489162475074732, "fairness_min_over_max": 0.9271665108340694, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 463, "acquire_seconds_per_unit": 0.001654839515686035, "acquire_p99": 0.006922721862792969, "prefetch_sent": 480, "prefetch_dropped": 58, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 69264801792, "bytes_transferred": 138529603584, "transfers": 258, "copies": 1032, "coalesced": 441, "prefetch_used": 421, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 149, "starvation_holds": 0, "wait_p50": 0.005487680435180664, "wait_p99": 0.011981725692749023, "wait_max": 0.01272892951965332, "wait_mean": 0.005261823038260142, "transfer_p50": 0.005099058151245117, "transfer_max": 0.008733510971069336, "transfer_seconds_total": 1.1300020217895508, "materialization_GiB_per_s": 114.17302321813024}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 6.857887029647827, "workers": 4, "repeats": 5, "wall_seconds": 0.4819502830505371, "products_per_second": 1451.7463143499026, "products_per_second_stdev": 79.88862401050389, "seconds_per_unit": 0.003924541672070821, "seconds_per_unit_stdev": 0.00027860975293867113, "fairness_min_over_max": 0.9632412768168028, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 469, "acquire_seconds_per_unit": 0.0031846741835276286, "acquire_p99": 0.009670019149780273, "prefetch_sent": 480, "prefetch_dropped": 206, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 128596279296, "bytes_transferred": 257192558592, "transfers": 479, "copies": 1916, "coalesced": 275, "prefetch_used": 275, "prefetch_cancelled": 3, "cancelled_fills": 0, "deferred_fills": 391, "starvation_holds": 0, "wait_p50": 0.0076024532318115234, "wait_p99": 0.01428532600402832, "wait_max": 0.015899658203125, "wait_mean": 0.007151227196057637, "transfer_p50": 0.004957437515258789, "transfer_max": 0.008452415466308594, "transfer_seconds_total": 2.1659815311431885, "materialization_GiB_per_s": 110.58692440162315}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "event", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 4.716958522796631, "workers": 2, "repeats": 5, "wall_seconds": 0.25010132789611816, "products_per_second": 963.1567330676036, "products_per_second_stdev": 87.22469141455046, "seconds_per_unit": 0.002058759331703186, "seconds_per_unit_stdev": 0.00017590255998810694, "fairness_min_over_max": 0.979956950292205, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 240, "acquire_seconds_per_unit": 0.0014729330937067668, "acquire_p99": 0.009538650512695312, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 93, "starvation_holds": 0, "wait_p50": 0.0048770904541015625, "wait_p99": 0.013964414596557617, "wait_max": 0.01400899887084961, "wait_mean": 0.005463337898254395, "transfer_p50": 0.003763437271118164, "transfer_max": 0.011587381362915039, "transfer_seconds_total": 1.0167856216430664, "materialization_GiB_per_s": 118.03338470066414}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 4.716958522796631, "workers": 2, "repeats": 5, "wall_seconds": 0.24324750900268555, "products_per_second": 980.9627871954831, "products_per_second_stdev": 75.28371077857209, "seconds_per_unit": 0.0020151525735855103, "seconds_per_unit_stdev": 0.00016904469296307205, "fairness_min_over_max": 0.9914403717189646, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 230, "acquire_seconds_per_unit": 0.0014137019713719686, "acquire_p99": 0.011452436447143555, "prefetch_sent": 240, "prefetch_dropped": 38, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 202, "prefetch_used": 202, "prefetch_cancelled": 2, "cancelled_fills": 0, "deferred_fills": 120, "starvation_holds": 0, "wait_p50": 0.00494074821472168, "wait_p99": 0.014889717102050781, "wait_max": 0.017539262771606445, "wait_mean": 0.00523062547047933, "transfer_p50": 0.004241943359375, "transfer_max": 0.013765811920166016, "transfer_seconds_total": 1.0389330387115479, "materialization_GiB_per_s": 115.517212337706}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "sync", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 7.24845290184021, "workers": 2, "repeats": 5, "wall_seconds": 0.3457515239715576, "products_per_second": 698.164214181675, "products_per_second_stdev": 49.82342288661088, "seconds_per_unit": 0.00267449418703715, "seconds_per_unit_stdev": 0.0001995741107271666, "fairness_min_over_max": 0.8592994531013141, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 240, "ready_pending": 0, "acquire_seconds_per_unit": 0.001769538720448812, "acquire_p99": 0.0022051334381103516, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 960, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.001855611801147461, "wait_p99": 0.0020668506622314453, "wait_max": 0.002083301544189453, "wait_mean": 0.0016656160354614259, "transfer_p50": 0.0017979145050048828, "transfer_max": 0.0019996166229248047, "transfer_seconds_total": 0.3852729797363281, "materialization_GiB_per_s": 311.505490262087}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 7.24845290184021, "workers": 2, "repeats": 5, "wall_seconds": 0.32612061500549316, "products_per_second": 741.209697348221, "products_per_second_stdev": 61.58265555259277, "seconds_per_unit": 0.0025802751382191973, "seconds_per_unit_stdev": 0.0002392728950791855, "fairness_min_over_max": 0.9012410744022455, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 240, "ready_pending": 0, "acquire_seconds_per_unit": 0.0002590109904607137, "acquire_p99": 0.001764535903930664, "prefetch_sent": 240, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 960, "coalesced": 240, "prefetch_used": 240, "prefetch_cancelled": 2, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 1.33514404296875e-05, "wait_p99": 0.0016090869903564453, "wait_max": 0.0018486976623535156, "wait_mean": 0.00013915697733561197, "transfer_p50": 0.0018651485443115234, "transfer_max": 0.0028657913208007812, "transfer_seconds_total": 0.41577935218811035, "materialization_GiB_per_s": 288.6498519128049}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 4.826383829116821, "workers": 2, "repeats": 5, "wall_seconds": 0.3525564670562744, "products_per_second": 683.1203962764647, "products_per_second_stdev": 46.3147466975554, "seconds_per_unit": 0.0029327938954035442, "seconds_per_unit_stdev": 0.00022197680175115307, "fairness_min_over_max": 0.9997243158189207, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 240, "ready_pending": 0, "acquire_seconds_per_unit": 0.002004978060722351, "acquire_p99": 0.0035839080810546875, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0023071765899658203, "wait_p99": 0.003425121307373047, "wait_max": 0.0034568309783935547, "wait_mean": 0.0018992364406585694, "transfer_p50": 0.0022530555725097656, "transfer_max": 0.0033559799194335938, "transfer_seconds_total": 0.44163942337036133, "materialization_GiB_per_s": 271.74804169793293}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 4.826383829116821, "workers": 2, "repeats": 5, "wall_seconds": 0.3058645725250244, "products_per_second": 785.3359578974745, "products_per_second_stdev": 58.13139339771943, "seconds_per_unit": 0.0025389979283014933, "seconds_per_unit_stdev": 0.00020205494372456097, "fairness_min_over_max": 0.9949942472481239, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 240, "ready_pending": 0, "acquire_seconds_per_unit": 0.00046058495839436847, "acquire_p99": 0.0026662349700927734, "prefetch_sent": 240, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 240, "prefetch_used": 240, "prefetch_cancelled": 2, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 1.4543533325195312e-05, "wait_p99": 0.0025429725646972656, "wait_max": 0.0025827884674072266, "wait_mean": 0.00034662981828053794, "transfer_p50": 0.0020804405212402344, "transfer_max": 0.003473520278930664, "transfer_seconds_total": 0.46913933753967285, "materialization_GiB_per_s": 255.81877031863894}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 4.826383829116821, "workers": 4, "repeats": 5, "wall_seconds": 0.34134411811828613, "products_per_second": 1411.701951121895, "products_per_second_stdev": 118.66641160987224, "seconds_per_unit": 0.0028005853295326234, "seconds_per_unit_stdev": 0.0002342216621380434, "fairness_min_over_max": 0.9746264820071877, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.0007633998990058899, "acquire_p99": 0.003143787384033203, "prefetch_sent": 480, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 480, "prefetch_used": 480, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0006265640258789062, "wait_p99": 0.0029289722442626953, "wait_max": 0.0029592514038085938, "wait_mean": 0.0006270398696263631, "transfer_p50": 0.0022954940795898438, "transfer_max": 0.004160881042480469, "transfer_seconds_total": 0.5993759632110596, "materialization_GiB_per_s": 200.23266831479356}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 4.826383829116821, "workers": 4, "repeats": 5, "wall_seconds": 0.42804861068725586, "products_per_second": 1735.1435159536368, "products_per_second_stdev": 413.803426479462, "seconds_per_unit": 0.0034071231881777444, "seconds_per_unit_stdev": 0.000874585727216295, "fairness_min_over_max": 0.9120310442564777, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.0008612831433614096, "acquire_p99": 0.004630088806152344, "prefetch_sent": 480, "prefetch_dropped": 44, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 318, "quarantined_slots": 0, "peer_bytes": 85909831680, "bytes_transferred": 170745790464, "transfers": 318, "copies": 318, "coalesced": 436, "prefetch_used": 436, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0007989406585693359, "wait_p99": 0.0043544769287109375, "wait_max": 0.005667686462402344, "wait_mean": 0.0007335732380549112, "transfer_p50": 0.002439737319946289, "transfer_max": 0.004827022552490234, "transfer_seconds_total": 0.751023530960083, "materialization_GiB_per_s": 211.73691984910576}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 8.740131616592407, "workers": 4, "repeats": 5, "wall_seconds": 0.3257114887237549, "products_per_second": 1442.3495016181737, "products_per_second_stdev": 74.66245825844715, "seconds_per_unit": 0.0026052395502726236, "seconds_per_unit_stdev": 0.00017831898342902196, "fairness_min_over_max": 0.9242644919117384, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 480, "acquire_seconds_per_unit": 0.0019157494107882181, "acquire_p99": 0.010765552520751953, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 3840, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 214, "starvation_holds": 0, "wait_p50": 0.008370399475097656, "wait_p99": 0.01505279541015625, "wait_max": 0.016451597213745117, "wait_mean": 0.007787332932154337, "transfer_p50": 0.006864070892333984, "transfer_max": 0.014408111572265625, "transfer_seconds_total": 3.085982084274292, "materialization_GiB_per_s": 77.7805218306852}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 8.740131616592407, "workers": 4, "repeats": 5, "wall_seconds": 0.3241293430328369, "products_per_second": 1410.7239244496684, "products_per_second_stdev": 122.29492420907124, "seconds_per_unit": 0.002616173028945923, "seconds_per_unit_stdev": 0.0002887785288476927, "fairness_min_over_max": 0.9447184043058039, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 465, "acquire_seconds_per_unit": 0.0018841455380121867, "acquire_p99": 0.010710954666137695, "prefetch_sent": 480, "prefetch_dropped": 127, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 3840, "coalesced": 353, "prefetch_used": 353, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 225, "starvation_holds": 0, "wait_p50": 0.008745193481445312, "wait_p99": 0.01525568962097168, "wait_max": 0.015550374984741211, "wait_mean": 0.007818533976872762, "transfer_p50": 0.0069429874420166016, "transfer_max": 0.014496326446533203, "transfer_seconds_total": 3.253608465194702, "materialization_GiB_per_s": 73.77325804340019}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 8.740131616592407, "workers": 8, "repeats": 5, "wall_seconds": 0.48001599311828613, "products_per_second": 1678.6415861497433, "products_per_second_stdev": 360.3640148376703, "seconds_per_unit": 0.003450709084669749, "seconds_per_unit_stdev": 0.0008654973768258725, "fairness_min_over_max": 0.7861161640925469, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 938, "acquire_seconds_per_unit": 0.00265127569437027, "acquire_p99": 0.012522220611572266, "prefetch_sent": 960, "prefetch_dropped": 219, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 258937602048, "bytes_transferred": 345250136064, "transfers": 643, "copies": 5144, "coalesced": 775, "prefetch_used": 742, "prefetch_cancelled": 7, "cancelled_fills": 0, "deferred_fills": 411, "starvation_holds": 0, "wait_p50": 0.008744955062866211, "wait_p99": 0.020493268966674805, "wait_max": 0.022489309310913086, "wait_mean": 0.008496930450201036, "transfer_p50": 0.006933927536010742, "transfer_max": 0.014955282211303711, "transfer_seconds_total": 4.430482625961304, "materialization_GiB_per_s": 72.57431588182851}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 8.740131616592407, "workers": 8, "repeats": 5, "wall_seconds": 0.6079556941986084, "products_per_second": 2130.07571124719, "products_per_second_stdev": 367.60414688293906, "seconds_per_unit": 0.004582042247056961, "seconds_per_unit_stdev": 0.0009199462305172244, "fairness_min_over_max": 0.8180479560603746, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 940, "acquire_seconds_per_unit": 0.0036471684773763022, "acquire_p99": 0.014580249786376953, "prefetch_sent": 960, "prefetch_dropped": 379, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 339880771584, "bytes_transferred": 453174362112, "transfers": 844, "copies": 6752, "coalesced": 596, "prefetch_used": 584, "prefetch_cancelled": 5, "cancelled_fills": 0, "deferred_fills": 660, "starvation_holds": 0, "wait_p50": 0.009599924087524414, "wait_p99": 0.020291805267333984, "wait_max": 0.0273134708404541, "wait_mean": 0.009684376418590546, "transfer_p50": 0.00680232048034668, "transfer_max": 0.014786958694458008, "transfer_seconds_total": 5.775029420852661, "materialization_GiB_per_s": 73.08214087151104}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "event", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.971218824386597, "workers": 4, "repeats": 5, "wall_seconds": 0.4194145202636719, "products_per_second": 1081.5815858454873, "products_per_second_stdev": 162.43300065287892, "seconds_per_unit": 0.0031877910097440083, "seconds_per_unit_stdev": 0.0005702722353845172, "fairness_min_over_max": 0.7926024545024543, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 480, "acquire_seconds_per_unit": 0.002373906970024109, "acquire_p99": 0.02129077911376953, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 480, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 170, "starvation_holds": 0, "wait_p50": 0.01065206527709961, "wait_p99": 0.03015303611755371, "wait_max": 0.03491520881652832, "wait_mean": 0.009007020791371664, "transfer_p50": 0.006381511688232422, "transfer_max": 0.029124975204467773, "transfer_seconds_total": 3.3228445053100586, "materialization_GiB_per_s": 72.23609064204543}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.971218824386597, "workers": 4, "repeats": 5, "wall_seconds": 0.38764119148254395, "products_per_second": 1098.8075326534847, "products_per_second_stdev": 166.07638978009513, "seconds_per_unit": 0.0030602489908536277, "seconds_per_unit_stdev": 0.0007424623700403052, "fairness_min_over_max": 0.918257821260027, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 466, "acquire_seconds_per_unit": 0.0022673070430755614, "acquire_p99": 0.02660346031188965, "prefetch_sent": 480, "prefetch_dropped": 98, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 193834057728, "bytes_transferred": 258266431488, "transfers": 481, "copies": 481, "coalesced": 381, "prefetch_used": 381, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 212, "starvation_holds": 0, "wait_p50": 0.006970882415771484, "wait_p99": 0.03264021873474121, "wait_max": 0.0344388484954834, "wait_mean": 0.0086659570535024, "transfer_p50": 0.005695819854736328, "transfer_max": 0.029880285263061523, "transfer_seconds_total": 3.3664073944091797, "materialization_GiB_per_s": 71.44986620146439}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "sync", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 8.78501009941101, "workers": 4, "repeats": 5, "wall_seconds": 0.4045555591583252, "products_per_second": 1190.1139895008669, "products_per_second_stdev": 67.61731012385611, "seconds_per_unit": 0.0032950455943743387, "seconds_per_unit_stdev": 0.00018767651079771054, "fairness_min_over_max": 0.9474220737096791, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.0023614784081776937, "acquire_p99": 0.0034821033477783203, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 480, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 3840, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0022149085998535156, "wait_p99": 0.0033791065216064453, "wait_max": 0.0033979415893554688, "wait_mean": 0.0022517497340838115, "transfer_p50": 0.0021619796752929688, "transfer_max": 0.003326416015625, "transfer_seconds_total": 1.0519418716430664, "materialization_GiB_per_s": 228.17733882965365}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 8.78501009941101, "workers": 4, "repeats": 5, "wall_seconds": 0.3889327049255371, "products_per_second": 1224.0814869142973, "products_per_second_stdev": 58.112624583044656, "seconds_per_unit": 0.003153074284394582, "seconds_per_unit_stdev": 0.00019425190698090528, "fairness_min_over_max": 0.963299855064717, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.002006074289480845, "acquire_p99": 0.003473997116088867, "prefetch_sent": 480, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 480, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 3840, "coalesced": 480, "prefetch_used": 480, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.002049684524536133, "wait_p99": 0.003288745880126953, "wait_max": 0.0033702850341796875, "wait_mean": 0.0018693774938583374, "transfer_p50": 0.002973318099975586, "transfer_max": 0.004469156265258789, "transfer_seconds_total": 1.4222865104675293, "materialization_GiB_per_s": 168.76297082793704}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.730738878250122, "workers": 4, "repeats": 5, "wall_seconds": 0.5071234703063965, "products_per_second": 881.8253643785833, "products_per_second_stdev": 62.397722257824185, "seconds_per_unit": 0.003967305024464925, "seconds_per_unit_stdev": 0.0007013701688660986, "fairness_min_over_max": 0.8789574858062497, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.0030536338686943053, "acquire_p99": 0.0077478885650634766, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 480, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 480, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0030956268310546875, "wait_p99": 0.007638216018676758, "wait_max": 0.008443832397460938, "wait_mean": 0.002941871682802836, "transfer_p50": 0.0030469894409179688, "transfer_max": 0.008389472961425781, "transfer_seconds_total": 1.3821816444396973, "materialization_GiB_per_s": 173.65973411714785}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.730738878250122, "workers": 4, "repeats": 5, "wall_seconds": 0.40596580505371094, "products_per_second": 1009.2165460792736, "products_per_second_stdev": 64.57565900392908, "seconds_per_unit": 0.0033390248815218606, "seconds_per_unit_stdev": 0.0006913373794127792, "fairness_min_over_max": 0.9798882228156958, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.0016365140676498414, "acquire_p99": 0.0071125030517578125, "prefetch_sent": 480, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 480, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 480, "coalesced": 480, "prefetch_used": 480, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0014255046844482422, "wait_p99": 0.006976604461669922, "wait_max": 0.008230924606323242, "wait_mean": 0.0014992689092954, "transfer_p50": 0.002519369125366211, "transfer_max": 0.011264801025390625, "transfer_seconds_total": 1.4358863830566406, "materialization_GiB_per_s": 167.16454707512307}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 5.730738878250122, "workers": 8, "repeats": 5, "wall_seconds": 0.4880087375640869, "products_per_second": 1766.9978880056321, "products_per_second_stdev": 227.4517935084901, "seconds_per_unit": 0.0037361512581507365, "seconds_per_unit_stdev": 0.0007102168730424028, "fairness_min_over_max": 0.8539648209260341, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.0017440905173619588, "acquire_p99": 0.007682323455810547, "prefetch_sent": 960, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 480, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 480, "coalesced": 960, "prefetch_used": 960, "prefetch_cancelled": 8, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0009355545043945312, "wait_p99": 0.0075511932373046875, "wait_max": 0.009505510330200195, "wait_mean": 0.001605062186717987, "transfer_p50": 0.002675771713256836, "transfer_max": 0.010403156280517578, "transfer_seconds_total": 1.6742985248565674, "materialization_GiB_per_s": 143.3611111229777}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 5.730738878250122, "workers": 8, "repeats": 5, "wall_seconds": 0.7359557151794434, "products_per_second": 1987.588591142085, "products_per_second_stdev": 594.9808173687987, "seconds_per_unit": 0.005000463376442592, "seconds_per_unit_stdev": 0.0016813816859443517, "fairness_min_over_max": 0.6787345301405213, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.0024790088335673015, "acquire_p99": 0.012097835540771484, "prefetch_sent": 960, "prefetch_dropped": 156, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 769, "quarantined_slots": 0, "peer_bytes": 308738457600, "bytes_transferred": 412904128512, "transfers": 769, "copies": 769, "coalesced": 805, "prefetch_used": 805, "prefetch_cancelled": 7, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0028340816497802734, "wait_p99": 0.01149892807006836, "wait_max": 0.013730287551879883, "wait_mean": 0.0023073822259902952, "transfer_p50": 0.002637624740600586, "transfer_max": 0.010564804077148438, "transfer_seconds_total": 2.3353583812713623, "materialization_GiB_per_s": 164.6629224529599}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 19.611567974090576, "workers": 8, "repeats": 5, "wall_seconds": 0.41904568672180176, "products_per_second": 2169.147351233772, "products_per_second_stdev": 91.18140897843091, "seconds_per_unit": 0.0033991607526938123, "seconds_per_unit_stdev": 0.00025818334218014304, "fairness_min_over_max": 0.9403801501715205, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 960, "acquire_seconds_per_unit": 0.0026559231181939444, "acquire_p99": 0.015606403350830078, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 15360, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 451, "starvation_holds": 0, "wait_p50": 0.011108875274658203, "wait_p99": 0.01917433738708496, "wait_max": 0.021764278411865234, "wait_mean": 0.010333094000816345, "transfer_p50": 0.009401082992553711, "transfer_max": 0.017338037490844727, "transfer_seconds_total": 8.201144456863403, "materialization_GiB_per_s": 58.535561259166315}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 19.611567974090576, "workers": 8, "repeats": 5, "wall_seconds": 0.43462157249450684, "products_per_second": 2136.416923966474, "products_per_second_stdev": 178.220119882298, "seconds_per_unit": 0.003363211701313655, "seconds_per_unit_stdev": 0.00030037011138788107, "fairness_min_over_max": 0.8940784243438523, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 941, "acquire_seconds_per_unit": 0.0025324520965417227, "acquire_p99": 0.01527714729309082, "prefetch_sent": 960, "prefetch_dropped": 265, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 450556796928, "bytes_transferred": 514922053632, "transfers": 959, "copies": 15344, "coalesced": 696, "prefetch_used": 696, "prefetch_cancelled": 6, "cancelled_fills": 0, "deferred_fills": 471, "starvation_holds": 0, "wait_p50": 0.011013031005859375, "wait_p99": 0.02046036720275879, "wait_max": 0.021111011505126953, "wait_mean": 0.010050241649150849, "transfer_p50": 0.009612083435058594, "transfer_max": 0.01911306381225586, "transfer_seconds_total": 8.439083814620972, "materialization_GiB_per_s": 56.82589997316935}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 19.611567974090576, "workers": 16, "repeats": 5, "wall_seconds": 0.5891478061676025, "products_per_second": 3109.87804649044, "products_per_second_stdev": 858.9472935187046, "seconds_per_unit": 0.0038493826985359194, "seconds_per_unit_stdev": 0.00043915744809102633, "fairness_min_over_max": 0.7412525776624759, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 1879, "acquire_seconds_per_unit": 0.0028973733385403953, "acquire_p99": 0.014273881912231445, "prefetch_sent": 1920, "prefetch_dropped": 407, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 502706749440, "bytes_transferred": 574521999360, "transfers": 1070, "copies": 17120, "coalesced": 1665, "prefetch_used": 1518, "prefetch_cancelled": 10, "cancelled_fills": 0, "deferred_fills": 728, "starvation_holds": 0, "wait_p50": 0.011864662170410156, "wait_p99": 0.02328038215637207, "wait_max": 0.024077415466308594, "wait_mean": 0.011075163880983988, "transfer_p50": 0.01038050651550293, "transfer_max": 0.017014026641845703, "transfer_seconds_total": 10.236156702041626, "materialization_GiB_per_s": 52.272090315935415}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 19.611567974090576, "workers": 16, "repeats": 5, "wall_seconds": 0.780550479888916, "products_per_second": 3128.3415259162816, "products_per_second_stdev": 351.63272601899547, "seconds_per_unit": 0.0059948738664388655, "seconds_per_unit_stdev": 0.0011337722688565493, "fairness_min_over_max": 0.8187415802684642, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 1893, "acquire_seconds_per_unit": 0.0049652198950449625, "acquire_p99": 0.017304658889770508, "prefetch_sent": 1920, "prefetch_dropped": 936, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 821714116608, "bytes_transferred": 939101847552, "transfers": 1749, "copies": 27984, "coalesced": 1021, "prefetch_used": 989, "prefetch_cancelled": 10, "cancelled_fills": 0, "deferred_fills": 1428, "starvation_holds": 0, "wait_p50": 0.013846874237060547, "wait_p99": 0.02646660804748535, "wait_max": 0.028898954391479492, "wait_mean": 0.01381073532005151, "transfer_p50": 0.010817766189575195, "transfer_max": 0.017075538635253906, "transfer_seconds_total": 17.595534801483154, "materialization_GiB_per_s": 49.70617604726395}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 7, "load_seconds": 19.611567974090576, "workers": 2, "repeats": 5, "wall_seconds": 0.468796968460083, "products_per_second": 748.9988862564651, "products_per_second_stdev": 113.77668737474035, "seconds_per_unit": 0.0037624984979629517, "seconds_per_unit_stdev": 0.0006233667876989302, "fairness_min_over_max": 0.9280761770949465, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 233, "acquire_seconds_per_unit": 0.0029458304246266684, "acquire_p99": 0.007779836654663086, "prefetch_sent": 240, "prefetch_dropped": 109, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 106179182592, "bytes_transferred": 121347637248, "transfers": 226, "copies": 3616, "coalesced": 130, "prefetch_used": 130, "prefetch_cancelled": 2, "cancelled_fills": 0, "deferred_fills": 157, "starvation_holds": 0, "wait_p50": 0.0077152252197265625, "wait_p99": 0.012598514556884766, "wait_max": 0.012939214706420898, "wait_mean": 0.007379563649495443, "transfer_p50": 0.005853891372680664, "transfer_max": 0.007906198501586914, "transfer_seconds_total": 1.2694714069366455, "materialization_GiB_per_s": 89.02429257388748}
+{"placement": "sharded_stream x8 (traced)", "layout": "param", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 19.611567974090576, "workers": 8, "repeats": 5, "wall_seconds": 0.6175289154052734, "products_per_second": 2192.7661722798625, "products_per_second_stdev": 139.73810382306863, "seconds_per_unit": 0.00336501548687617, "seconds_per_unit_stdev": 0.0002816868682723344, "fairness_min_over_max": 0.9241178818284316, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 939, "acquire_seconds_per_unit": 0.0024672500789165498, "acquire_p99": 0.01374053955078125, "prefetch_sent": 960, "prefetch_dropped": 284, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 450086977536, "bytes_transferred": 514385117184, "transfers": 958, "copies": 15328, "coalesced": 678, "prefetch_used": 678, "prefetch_cancelled": 5, "cancelled_fills": 0, "deferred_fills": 465, "starvation_holds": 0, "wait_p50": 0.010853767395019531, "wait_p99": 0.018749475479125977, "wait_max": 0.020015716552734375, "wait_mean": 0.009890545159578323, "transfer_p50": 0.009468317031860352, "transfer_max": 0.016191959381103516, "transfer_seconds_total": 8.345312118530273, "materialization_GiB_per_s": 57.40450026020793}
+{"trace": {"file": "/u/hshen14/paramplane-runs/a100/run_20261130T205318Z/synthetic_trace.json", "placement": "sharded_stream x8", "layout": "param", "delivery": "event", "transport": "peer", "transfers": 1157, "transfer_seconds": 9.522477865219116, "transfer_seconds_overlapping_compute": 9.401843786239624, "overlap_fraction": 0.9873316503659085, "note": "overlap of transfer intervals (owner, submit to observed completion) with compute intervals (worker, observed by polling completion events); an overlap is not by itself a throughput gain"}}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "event", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 15.294914960861206, "workers": 8, "repeats": 5, "wall_seconds": 0.4759101867675781, "products_per_second": 1858.8045531932648, "products_per_second_stdev": 541.1440912581486, "seconds_per_unit": 0.003666500002145767, "seconds_per_unit_stdev": 0.0012646129189846959, "fairness_min_over_max": 0.7474106128864384, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 959, "acquire_seconds_per_unit": 0.0028628567854563393, "acquire_p99": 0.026041269302368164, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 960, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 345, "starvation_holds": 0, "wait_p50": 0.010201454162597656, "wait_p99": 0.04157066345214844, "wait_max": 0.055059194564819336, "wait_mean": 0.010773131996393204, "transfer_p50": 0.00799250602722168, "transfer_max": 0.03900146484375, "transfer_seconds_total": 7.949561595916748, "materialization_GiB_per_s": 60.38805888321938}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "event", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 15.294914960861206, "workers": 8, "repeats": 5, "wall_seconds": 0.49619030952453613, "products_per_second": 1822.384955124376, "products_per_second_stdev": 368.16957932172676, "seconds_per_unit": 0.003966923803091049, "seconds_per_unit_stdev": 0.001194221454866902, "fairness_min_over_max": 0.8863211720006662, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 933, "acquire_seconds_per_unit": 0.003142626831928889, "acquire_p99": 0.030158042907714844, "prefetch_sent": 960, "prefetch_dropped": 216, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 451563552768, "bytes_transferred": 515995926528, "transfers": 961, "copies": 961, "coalesced": 743, "prefetch_used": 743, "prefetch_cancelled": 7, "cancelled_fills": 0, "deferred_fills": 376, "starvation_holds": 0, "wait_p50": 0.012074470520019531, "wait_p99": 0.045801639556884766, "wait_max": 0.04997706413269043, "wait_mean": 0.012066510071357091, "transfer_p50": 0.009195327758789062, "transfer_max": 0.03904247283935547, "transfer_seconds_total": 9.304271221160889, "materialization_GiB_per_s": 51.64925262412946}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "sync", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 20.773996353149414, "workers": 8, "repeats": 5, "wall_seconds": 0.5299630165100098, "products_per_second": 1767.5253387902874, "products_per_second_stdev": 144.05054822353557, "seconds_per_unit": 0.004303572575251262, "seconds_per_unit_stdev": 0.00031815110598946506, "fairness_min_over_max": 0.9539432537959388, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.0033425189554691314, "acquire_p99": 0.0058743953704833984, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 960, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 15360, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0031960010528564453, "wait_p99": 0.005412578582763672, "wait_max": 0.009345531463623047, "wait_mean": 0.0032101087272167206, "transfer_p50": 0.0031228065490722656, "transfer_max": 0.008844852447509766, "transfer_seconds_total": 2.991544723510742, "materialization_GiB_per_s": 160.4718090881907}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 20.773996353149414, "workers": 8, "repeats": 5, "wall_seconds": 0.4815986156463623, "products_per_second": 1954.3137267891539, "products_per_second_stdev": 108.44357673072143, "seconds_per_unit": 0.003908754388491312, "seconds_per_unit_stdev": 0.0002636887569589696, "fairness_min_over_max": 0.967224855803759, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.002824430167675018, "acquire_p99": 0.0048656463623046875, "prefetch_sent": 960, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 960, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 15360, "coalesced": 960, "prefetch_used": 960, "prefetch_cancelled": 8, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0028181076049804688, "wait_p99": 0.004686117172241211, "wait_max": 0.006207704544067383, "wait_mean": 0.002666280170281728, "transfer_p50": 0.003801107406616211, "transfer_max": 0.007005453109741211, "transfer_seconds_total": 3.5489683151245117, "materialization_GiB_per_s": 135.2670835927589}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 15.33997917175293, "workers": 8, "repeats": 5, "wall_seconds": 0.5911650657653809, "products_per_second": 1572.5714787471816, "products_per_second_stdev": 242.10313835275818, "seconds_per_unit": 0.004338942219813665, "seconds_per_unit_stdev": 0.0009032674493687559, "fairness_min_over_max": 0.7222963342426083, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.0034039566914240518, "acquire_p99": 0.014079093933105469, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 960, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 960, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.003338336944580078, "wait_p99": 0.013882160186767578, "wait_max": 0.017872333526611328, "wait_mean": 0.0032784543931484223, "transfer_p50": 0.003237009048461914, "transfer_max": 0.017694950103759766, "transfer_seconds_total": 3.064884662628174, "materialization_GiB_per_s": 156.63186272671814}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 15.33997917175293, "workers": 8, "repeats": 5, "wall_seconds": 0.5339100360870361, "products_per_second": 1461.2781678409583, "products_per_second_stdev": 212.45481460379773, "seconds_per_unit": 0.0038961822787920634, "seconds_per_unit_stdev": 0.0012704577101428996, "fairness_min_over_max": 0.7197886466945845, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.0026004766424496967, "acquire_p99": 0.012664318084716797, "prefetch_sent": 960, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 960, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 960, "coalesced": 960, "prefetch_used": 960, "prefetch_cancelled": 8, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0023419857025146484, "wait_p99": 0.012481689453125, "wait_max": 0.015166997909545898, "wait_mean": 0.0024432721237341564, "transfer_p50": 0.0033888816833496094, "transfer_max": 0.01612687110900879, "transfer_seconds_total": 3.500626564025879, "materialization_GiB_per_s": 137.1350485319722}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 15.33997917175293, "workers": 16, "repeats": 5, "wall_seconds": 0.7352504730224609, "products_per_second": 2237.047396379006, "products_per_second_stdev": 328.058078108034, "seconds_per_unit": 0.004925002406040827, "seconds_per_unit_stdev": 0.001257886580686086, "fairness_min_over_max": 0.6277834009742107, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 1920, "ready_pending": 0, "acquire_seconds_per_unit": 0.0028873174140850704, "acquire_p99": 0.014902114868164062, "prefetch_sent": 1920, "prefetch_dropped": 113, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 1164, "quarantined_slots": 0, "peer_bytes": 545527431168, "bytes_transferred": 624994025472, "transfers": 1164, "copies": 1164, "coalesced": 1808, "prefetch_used": 1808, "prefetch_cancelled": 15, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0029752254486083984, "wait_p99": 0.013671636581420898, "wait_max": 0.015908241271972656, "wait_mean": 0.002700247491399447, "transfer_p50": 0.004651784896850586, "transfer_max": 0.016555070877075195, "transfer_seconds_total": 4.498524904251099, "materialization_GiB_per_s": 129.39153551685772}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 15.33997917175293, "workers": 16, "repeats": 5, "wall_seconds": 0.9298357963562012, "products_per_second": 2750.044806667468, "products_per_second_stdev": 231.46778406163855, "seconds_per_unit": 0.006912720824281375, "seconds_per_unit_stdev": 0.0016098541026630497, "fairness_min_over_max": 0.7193845591656232, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 1920, "ready_pending": 0, "acquire_seconds_per_unit": 0.004260650277137757, "acquire_p99": 0.01533055305480957, "prefetch_sent": 1920, "prefetch_dropped": 345, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 1762, "quarantined_slots": 0, "peer_bytes": 827419066368, "bytes_transferred": 946082021376, "transfers": 1762, "copies": 1762, "coalesced": 1575, "prefetch_used": 1575, "prefetch_cancelled": 16, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.004777193069458008, "wait_p99": 0.01462864875793457, "wait_max": 0.019145965576171875, "wait_mean": 0.004070390636722247, "transfer_p50": 0.0036928653717041016, "transfer_max": 0.0159456729888916, "transfer_seconds_total": 6.56519627571106, "materialization_GiB_per_s": 134.20886549958965}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "sync", "transport": "peer", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 7, "load_seconds": 15.33997917175293, "workers": 2, "repeats": 5, "wall_seconds": 0.5298657417297363, "products_per_second": 662.7818921589155, "products_per_second_stdev": 20.709419041808218, "seconds_per_unit": 0.004343951741854349, "seconds_per_unit_stdev": 0.0003048920130974052, "fairness_min_over_max": 0.9691923940866114, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 240, "ready_pending": 0, "acquire_seconds_per_unit": 0.001869464914004008, "acquire_p99": 0.004575252532958984, "prefetch_sent": 240, "prefetch_dropped": 103, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 112756654080, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 137, "prefetch_used": 137, "prefetch_cancelled": 2, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0014688968658447266, "wait_p99": 0.004397392272949219, "wait_max": 0.0048885345458984375, "wait_mean": 0.0017194320758183797, "transfer_p50": 0.0021893978118896484, "transfer_max": 0.003759622573852539, "transfer_seconds_total": 0.5104269981384277, "materialization_GiB_per_s": 235.12598055197708}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 8.143864631652832, "workers": 2, "repeats": 5, "wall_seconds": 0.2220919132232666, "products_per_second": 1077.4322639329444, "products_per_second_stdev": 91.67756098225756, "seconds_per_unit": 0.001828823486963908, "seconds_per_unit_stdev": 0.000165754942677263, "fairness_min_over_max": 0.9810797315736688, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 240, "acquire_seconds_per_unit": 0.001219568649927775, "acquire_p99": 0.006364345550537109, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 960, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 87, "starvation_holds": 0, "wait_p50": 0.005262851715087891, "wait_p99": 0.00802302360534668, "wait_max": 0.008337020874023438, "wait_mean": 0.005072762568791708, "transfer_p50": 0.0042536258697509766, "transfer_max": 0.0077288150787353516, "transfer_seconds_total": 1.0200366973876953, "materialization_GiB_per_s": 117.65718698636668}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 8.143864631652832, "workers": 2, "repeats": 5, "wall_seconds": 0.2297356128692627, "products_per_second": 1045.0232179418542, "products_per_second_stdev": 81.0746672151812, "seconds_per_unit": 0.0018786142269770305, "seconds_per_unit_stdev": 0.00016938929096699593, "fairness_min_over_max": 0.9698636358428047, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 237, "acquire_seconds_per_unit": 0.0012422700723012288, "acquire_p99": 0.006599903106689453, "prefetch_sent": 240, "prefetch_dropped": 90, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 64163905536, "bytes_transferred": 128327811072, "transfers": 239, "copies": 956, "coalesced": 151, "prefetch_used": 151, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 96, "starvation_holds": 0, "wait_p50": 0.005442619323730469, "wait_p99": 0.008172273635864258, "wait_max": 0.008371353149414062, "wait_mean": 0.005131677786509196, "transfer_p50": 0.004910945892333984, "transfer_max": 0.0067615509033203125, "transfer_seconds_total": 1.070920705795288, "materialization_GiB_per_s": 111.5998474542424}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 8.143864631652832, "workers": 4, "repeats": 5, "wall_seconds": 0.30589985847473145, "products_per_second": 1532.9693938298046, "products_per_second_stdev": 376.903324151931, "seconds_per_unit": 0.0023526628812154133, "seconds_per_unit_stdev": 0.0005099661865071835, "fairness_min_over_max": 0.850504629021873, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 465, "acquire_seconds_per_unit": 0.001603613793849945, "acquire_p99": 0.008247852325439453, "prefetch_sent": 480, "prefetch_dropped": 74, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 77855784960, "bytes_transferred": 155711569920, "transfers": 290, "copies": 1160, "coalesced": 412, "prefetch_used": 405, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 202, "starvation_holds": 0, "wait_p50": 0.0059413909912109375, "wait_p99": 0.014447212219238281, "wait_max": 0.01536703109741211, "wait_mean": 0.005566063523292542, "transfer_p50": 0.00485682487487793, "transfer_max": 0.009138107299804688, "transfer_seconds_total": 1.4264395236968994, "materialization_GiB_per_s": 101.66410688023458}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 8.143864631652832, "workers": 4, "repeats": 5, "wall_seconds": 0.41232824325561523, "products_per_second": 1526.558463971494, "products_per_second_stdev": 151.26390435849456, "seconds_per_unit": 0.003306448459625244, "seconds_per_unit_stdev": 0.0005828678924231618, "fairness_min_over_max": 0.9014088422427964, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 473, "acquire_seconds_per_unit": 0.002498426536719004, "acquire_p99": 0.008643150329589844, "prefetch_sent": 480, "prefetch_dropped": 265, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 118662955008, "bytes_transferred": 237325910016, "transfers": 442, "copies": 1768, "coalesced": 220, "prefetch_used": 215, "prefetch_cancelled": 2, "cancelled_fills": 0, "deferred_fills": 384, "starvation_holds": 0, "wait_p50": 0.006968021392822266, "wait_p99": 0.014681577682495117, "wait_max": 0.015432596206665039, "wait_mean": 0.007158200939496358, "transfer_p50": 0.0055370330810546875, "transfer_max": 0.008912324905395508, "transfer_seconds_total": 2.3205180168151855, "materialization_GiB_per_s": 95.24898145044908}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.5883378982543945, "workers": 2, "repeats": 5, "wall_seconds": 0.26541948318481445, "products_per_second": 905.422595383154, "products_per_second_stdev": 73.82480481635011, "seconds_per_unit": 0.002196303009986878, "seconds_per_unit_stdev": 0.00019208869637155074, "fairness_min_over_max": 0.9915908703967109, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 240, "acquire_seconds_per_unit": 0.001507483919461568, "acquire_p99": 0.011097908020019531, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 80, "starvation_holds": 0, "wait_p50": 0.005462646484375, "wait_p99": 0.017354726791381836, "wait_max": 0.017401933670043945, "wait_mean": 0.005672848224639893, "transfer_p50": 0.004172563552856445, "transfer_max": 0.011960983276367188, "transfer_seconds_total": 1.0758686065673828, "materialization_GiB_per_s": 111.5513992181752}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.5883378982543945, "workers": 2, "repeats": 5, "wall_seconds": 0.25451183319091797, "products_per_second": 933.8121648415357, "products_per_second_stdev": 84.89149767955475, "seconds_per_unit": 0.002060877283414205, "seconds_per_unit_stdev": 0.00026420863557766313, "fairness_min_over_max": 0.946279402272625, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 231, "acquire_seconds_per_unit": 0.0013745804627736408, "acquire_p99": 0.010129690170288086, "prefetch_sent": 240, "prefetch_dropped": 41, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 199, "prefetch_used": 199, "prefetch_cancelled": 2, "cancelled_fills": 0, "deferred_fills": 109, "starvation_holds": 0, "wait_p50": 0.004937171936035156, "wait_p99": 0.015993118286132812, "wait_max": 0.017505168914794922, "wait_mean": 0.005214070280392964, "transfer_p50": 0.004656314849853516, "transfer_max": 0.014004945755004883, "transfer_seconds_total": 1.0749657154083252, "materialization_GiB_per_s": 111.6450940874077}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 7.9192681312561035, "workers": 2, "repeats": 5, "wall_seconds": 0.3270590305328369, "products_per_second": 738.2580125683791, "products_per_second_stdev": 52.12012144558088, "seconds_per_unit": 0.0026663402716318764, "seconds_per_unit_stdev": 0.00020533493814586643, "fairness_min_over_max": 0.9598841021641757, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 240, "ready_pending": 0, "acquire_seconds_per_unit": 0.0017624725898106892, "acquire_p99": 0.002557516098022461, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 960, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0016679763793945312, "wait_p99": 0.002398252487182617, "wait_max": 0.0026612281799316406, "wait_mean": 0.001656426986058553, "transfer_p50": 0.0015935897827148438, "transfer_max": 0.002269268035888672, "transfer_seconds_total": 0.38176822662353516, "materialization_GiB_per_s": 314.3652092237824}
+{"placement": "sharded_stream x2", "layout": "param", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 7.9192681312561035, "workers": 2, "repeats": 5, "wall_seconds": 0.23900580406188965, "products_per_second": 1015.6996437399255, "products_per_second_stdev": 104.31215965437994, "seconds_per_unit": 0.001982454458872477, "seconds_per_unit_stdev": 0.00023322519109245527, "fairness_min_over_max": 0.9987840654481279, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 240, "ready_pending": 0, "acquire_seconds_per_unit": 0.0007395148277282715, "acquire_p99": 0.001093149185180664, "prefetch_sent": 240, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 960, "coalesced": 240, "prefetch_used": 240, "prefetch_cancelled": 2, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0008378028869628906, "wait_p99": 0.0009760856628417969, "wait_max": 0.0009889602661132812, "wait_mean": 0.0006184359391530355, "transfer_p50": 0.0018146038055419922, "transfer_max": 0.002135753631591797, "transfer_seconds_total": 0.4322316646575928, "materialization_GiB_per_s": 277.6627865350257}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.43583869934082, "workers": 2, "repeats": 5, "wall_seconds": 0.348968505859375, "products_per_second": 694.0404419070086, "products_per_second_stdev": 57.581205925992556, "seconds_per_unit": 0.002866796652475993, "seconds_per_unit_stdev": 0.0002352522350592586, "fairness_min_over_max": 0.9777498922309663, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 240, "ready_pending": 0, "acquire_seconds_per_unit": 0.0019617984692255654, "acquire_p99": 0.0033614635467529297, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.002187967300415039, "wait_p99": 0.003245830535888672, "wait_max": 0.0033795833587646484, "wait_mean": 0.0018577863772710165, "transfer_p50": 0.002120494842529297, "transfer_max": 0.0033173561096191406, "transfer_seconds_total": 0.4315946102142334, "materialization_GiB_per_s": 278.07263018861045}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.43583869934082, "workers": 2, "repeats": 5, "wall_seconds": 0.29195189476013184, "products_per_second": 825.9932413957433, "products_per_second_stdev": 80.91579233121946, "seconds_per_unit": 0.002377227942148844, "seconds_per_unit_stdev": 0.0002476212220426859, "fairness_min_over_max": 0.9590008996847419, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 240, "ready_pending": 0, "acquire_seconds_per_unit": 0.0010024547576904298, "acquire_p99": 0.002782583236694336, "prefetch_sent": 240, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 240, "prefetch_used": 240, "prefetch_cancelled": 2, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0011143684387207031, "wait_p99": 0.002610445022583008, "wait_max": 0.0026314258575439453, "wait_mean": 0.0008597860733668009, "transfer_p50": 0.002169370651245117, "transfer_max": 0.003557920455932617, "transfer_seconds_total": 0.47256994247436523, "materialization_GiB_per_s": 253.96166292148436}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 5.43583869934082, "workers": 4, "repeats": 5, "wall_seconds": 0.3324434757232666, "products_per_second": 1455.8280563689145, "products_per_second_stdev": 141.22076240326598, "seconds_per_unit": 0.002700256804625193, "seconds_per_unit_stdev": 0.0002949517441701929, "fairness_min_over_max": 0.9582198086878592, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.0010766769448916117, "acquire_p99": 0.0030307769775390625, "prefetch_sent": 480, "prefetch_dropped": 0, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 64432373760, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 480, "prefetch_used": 480, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0008459091186523438, "wait_p99": 0.002715587615966797, "wait_max": 0.0028533935546875, "wait_mean": 0.0009094099203745524, "transfer_p50": 0.0023190975189208984, "transfer_max": 0.003543376922607422, "transfer_seconds_total": 0.5670297145843506, "materialization_GiB_per_s": 211.65495449471155}
+{"placement": "sharded_stream x2", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 5.43583869934082, "workers": 4, "repeats": 5, "wall_seconds": 0.5012602806091309, "products_per_second": 1372.1861006127158, "products_per_second_stdev": 186.86437505806552, "seconds_per_unit": 0.003859698275725047, "seconds_per_unit_stdev": 0.0007319665051535026, "fairness_min_over_max": 0.8315671377527701, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.0019653712709744773, "acquire_p99": 0.005868196487426758, "prefetch_sent": 480, "prefetch_dropped": 105, "owners": 2, "owners_intact": true, "source_bytes_per_owner": [6443237376, 6443237376], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0], "owner_device_syncs": 414, "quarantined_slots": 0, "peer_bytes": 109535035392, "bytes_transferred": 222291689472, "transfers": 414, "copies": 414, "coalesced": 375, "prefetch_used": 375, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0018765926361083984, "wait_p99": 0.005471706390380859, "wait_max": 0.005704164505004883, "wait_mean": 0.0017953559756278992, "transfer_p50": 0.002463817596435547, "transfer_max": 0.0037920475006103516, "transfer_seconds_total": 0.8896174430847168, "materialization_GiB_per_s": 232.71269034118166}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 8.566015243530273, "workers": 4, "repeats": 5, "wall_seconds": 0.36397457122802734, "products_per_second": 1264.9208454198588, "products_per_second_stdev": 72.38054997263512, "seconds_per_unit": 0.002989057699839274, "seconds_per_unit_stdev": 0.00024202775747835233, "fairness_min_over_max": 0.9636624327024313, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 480, "acquire_seconds_per_unit": 0.002271410822868347, "acquire_p99": 0.01214289665222168, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 3840, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 166, "starvation_holds": 0, "wait_p50": 0.010280847549438477, "wait_p99": 0.019387006759643555, "wait_max": 0.020610570907592773, "wait_mean": 0.010168790817260742, "transfer_p50": 0.008997201919555664, "transfer_max": 0.012845754623413086, "transfer_seconds_total": 3.9959588050842285, "materialization_GiB_per_s": 60.068010853765685}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 8.566015243530273, "workers": 4, "repeats": 5, "wall_seconds": 0.36673760414123535, "products_per_second": 1279.8326533061763, "products_per_second_stdev": 45.269430463641235, "seconds_per_unit": 0.00296881894270579, "seconds_per_unit_stdev": 0.0001977779270943038, "fairness_min_over_max": 0.9483072537520137, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 467, "acquire_seconds_per_unit": 0.0021487072110176085, "acquire_p99": 0.010469198226928711, "prefetch_sent": 480, "prefetch_dropped": 162, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 192089014272, "bytes_transferred": 256118685696, "transfers": 477, "copies": 3816, "coalesced": 321, "prefetch_used": 321, "prefetch_cancelled": 1, "cancelled_fills": 0, "deferred_fills": 193, "starvation_holds": 0, "wait_p50": 0.010469913482666016, "wait_p99": 0.019514799118041992, "wait_max": 0.020418882369995117, "wait_mean": 0.010190087556838989, "transfer_p50": 0.009532928466796875, "transfer_max": 0.013962507247924805, "transfer_seconds_total": 4.240356922149658, "materialization_GiB_per_s": 56.25213116461158}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 8.566015243530273, "workers": 8, "repeats": 5, "wall_seconds": 0.4579324722290039, "products_per_second": 1953.7227433780201, "products_per_second_stdev": 230.87182166391625, "seconds_per_unit": 0.0035470652083555857, "seconds_per_unit_stdev": 0.0004257548496927953, "fairness_min_over_max": 0.8865185744989337, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 938, "acquire_seconds_per_unit": 0.0026850240925947824, "acquire_p99": 0.01317596435546875, "prefetch_sent": 960, "prefetch_dropped": 339, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 218264666112, "bytes_transferred": 291019554816, "transfers": 542, "copies": 4336, "coalesced": 761, "prefetch_used": 624, "prefetch_cancelled": 3, "cancelled_fills": 0, "deferred_fills": 366, "starvation_holds": 0, "wait_p50": 0.011020898818969727, "wait_p99": 0.02417278289794922, "wait_max": 0.025620222091674805, "wait_mean": 0.010681207229693731, "transfer_p50": 0.00982046127319336, "transfer_max": 0.016856670379638672, "transfer_seconds_total": 4.960547685623169, "materialization_GiB_per_s": 54.63773321647627}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 8.566015243530273, "workers": 8, "repeats": 5, "wall_seconds": 0.6965651512145996, "products_per_second": 1773.197699977834, "products_per_second_stdev": 78.78649485295992, "seconds_per_unit": 0.005465149382750193, "seconds_per_unit_stdev": 0.0009639009061571646, "fairness_min_over_max": 0.8417685580086287, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 948, "acquire_seconds_per_unit": 0.004501745104789734, "acquire_p99": 0.016919612884521484, "prefetch_sent": 960, "prefetch_dropped": 502, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 358002376704, "bytes_transferred": 477336502272, "transfers": 889, "copies": 7112, "coalesced": 472, "prefetch_used": 456, "prefetch_cancelled": 5, "cancelled_fills": 0, "deferred_fills": 679, "starvation_holds": 0, "wait_p50": 0.013095855712890625, "wait_p99": 0.02668285369873047, "wait_max": 0.02909708023071289, "wait_mean": 0.013371878365675608, "transfer_p50": 0.010157585144042969, "transfer_max": 0.01723480224609375, "transfer_seconds_total": 8.640012502670288, "materialization_GiB_per_s": 51.45296492528362}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.8036887645721436, "workers": 4, "repeats": 5, "wall_seconds": 0.3836634159088135, "products_per_second": 1227.068187714476, "products_per_second_stdev": 169.2338794653603, "seconds_per_unit": 0.0030169978737831114, "seconds_per_unit_stdev": 0.0004954156318040888, "fairness_min_over_max": 0.8822580243686916, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 480, "acquire_seconds_per_unit": 0.0023240129152933757, "acquire_p99": 0.01827263832092285, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 480, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 145, "starvation_holds": 0, "wait_p50": 0.008927583694458008, "wait_p99": 0.027133703231811523, "wait_max": 0.03509879112243652, "wait_mean": 0.008554559449354807, "transfer_p50": 0.0055468082427978516, "transfer_max": 0.02554035186767578, "transfer_seconds_total": 3.1437363624572754, "materialization_GiB_per_s": 76.35159860777355}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.8036887645721436, "workers": 4, "repeats": 5, "wall_seconds": 0.42400074005126953, "products_per_second": 1090.7017970741085, "products_per_second_stdev": 210.48556909151102, "seconds_per_unit": 0.00325547456741333, "seconds_per_unit_stdev": 0.0006472369141793425, "fairness_min_over_max": 0.784325992659326, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 466, "acquire_seconds_per_unit": 0.0024415552616119385, "acquire_p99": 0.023395299911499023, "prefetch_sent": 480, "prefetch_dropped": 120, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 193834057728, "bytes_transferred": 258266431488, "transfers": 481, "copies": 481, "coalesced": 359, "prefetch_used": 359, "prefetch_cancelled": 3, "cancelled_fills": 0, "deferred_fills": 189, "starvation_holds": 0, "wait_p50": 0.008938789367675781, "wait_p99": 0.03291893005371094, "wait_max": 0.05027914047241211, "wait_mean": 0.00938383291165034, "transfer_p50": 0.007021903991699219, "transfer_max": 0.029191255569458008, "transfer_seconds_total": 3.6568267345428467, "materialization_GiB_per_s": 65.7754319169912}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 8.862913131713867, "workers": 4, "repeats": 5, "wall_seconds": 0.44986891746520996, "products_per_second": 1057.3751964878934, "products_per_second_stdev": 105.26931230808634, "seconds_per_unit": 0.0036609525481859843, "seconds_per_unit_stdev": 0.0003524624231993321, "fairness_min_over_max": 0.952677691601964, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.002706081171830495, "acquire_p99": 0.004346609115600586, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 480, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 3840, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0024962425231933594, "wait_p99": 0.003985404968261719, "wait_max": 0.004285335540771484, "wait_mean": 0.0025785749157269796, "transfer_p50": 0.002447843551635742, "transfer_max": 0.004171133041381836, "transfer_seconds_total": 1.189521074295044, "materialization_GiB_per_s": 201.78650219984596}
+{"placement": "sharded_stream x4", "layout": "param", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 8.862913131713867, "workers": 4, "repeats": 5, "wall_seconds": 0.38510918617248535, "products_per_second": 1241.8641990461115, "products_per_second_stdev": 110.97165674184512, "seconds_per_unit": 0.0031327043970425924, "seconds_per_unit_stdev": 0.00029909359334684914, "fairness_min_over_max": 0.9196733852129939, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.0020448590318361917, "acquire_p99": 0.004439115524291992, "prefetch_sent": 480, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 480, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 3840, "coalesced": 480, "prefetch_used": 480, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.001834869384765625, "wait_p99": 0.0042896270751953125, "wait_max": 0.004456996917724609, "wait_mean": 0.0018928011258443197, "transfer_p50": 0.0028574466705322266, "transfer_max": 0.005530118942260742, "transfer_seconds_total": 1.4014477729797363, "materialization_GiB_per_s": 171.27238096404653}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.610015869140625, "workers": 4, "repeats": 5, "wall_seconds": 0.5340554714202881, "products_per_second": 865.60435080544, "products_per_second_stdev": 87.55674391110382, "seconds_per_unit": 0.0042279983560244245, "seconds_per_unit_stdev": 0.000692619206177643, "fairness_min_over_max": 0.8597318441051458, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.0032951146364212035, "acquire_p99": 0.007782459259033203, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 480, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 480, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0031919479370117188, "wait_p99": 0.007673501968383789, "wait_max": 0.00823664665222168, "wait_mean": 0.0031792218486468, "transfer_p50": 0.0031478404998779297, "transfer_max": 0.008148908615112305, "transfer_seconds_total": 1.489999532699585, "materialization_GiB_per_s": 161.09353835844115}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 5.610015869140625, "workers": 4, "repeats": 5, "wall_seconds": 0.3880879878997803, "products_per_second": 1107.9586769088164, "products_per_second_stdev": 109.76592858259035, "seconds_per_unit": 0.0031740849216779074, "seconds_per_unit_stdev": 0.0005985564630887844, "fairness_min_over_max": 0.9574259441881465, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 480, "ready_pending": 0, "acquire_seconds_per_unit": 0.001981423795223236, "acquire_p99": 0.007470607757568359, "prefetch_sent": 480, "prefetch_dropped": 0, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 480, "quarantined_slots": 0, "peer_bytes": 193297121280, "bytes_transferred": 257729495040, "transfers": 480, "copies": 480, "coalesced": 480, "prefetch_used": 480, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0014607906341552734, "wait_p99": 0.006626605987548828, "wait_max": 0.008267641067504883, "wait_mean": 0.001851782202720642, "transfer_p50": 0.0024373531341552734, "transfer_max": 0.009177684783935547, "transfer_seconds_total": 1.3841397762298584, "materialization_GiB_per_s": 173.41405904018998}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 5.610015869140625, "workers": 8, "repeats": 5, "wall_seconds": 0.44808435440063477, "products_per_second": 1862.9733738182867, "products_per_second_stdev": 315.892593298069, "seconds_per_unit": 0.0035346753895282744, "seconds_per_unit_stdev": 0.0007821983636938878, "fairness_min_over_max": 0.8617180518439195, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.002066112061341604, "acquire_p99": 0.008350849151611328, "prefetch_sent": 960, "prefetch_dropped": 7, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 499, "quarantined_slots": 0, "peer_bytes": 200277295104, "bytes_transferred": 267931287552, "transfers": 499, "copies": 499, "coalesced": 953, "prefetch_used": 953, "prefetch_cancelled": 8, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0015957355499267578, "wait_p99": 0.007715702056884766, "wait_max": 0.009108543395996094, "wait_mean": 0.0018995394309361776, "transfer_p50": 0.002911806106567383, "transfer_max": 0.008759498596191406, "transfer_seconds_total": 1.59283447265625, "materialization_GiB_per_s": 156.65812162317508}
+{"placement": "sharded_stream x4", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 5.610015869140625, "workers": 8, "repeats": 5, "wall_seconds": 0.7609672546386719, "products_per_second": 1832.6061918708356, "products_per_second_stdev": 248.39851811745962, "seconds_per_unit": 0.005738568305969238, "seconds_per_unit_stdev": 0.0010263887029367741, "fairness_min_over_max": 0.7621813089372003, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.004063837230205536, "acquire_p99": 0.012243509292602539, "prefetch_sent": 960, "prefetch_dropped": 164, "owners": 4, "owners_intact": true, "source_bytes_per_owner": [3221618688, 3221618688, 3221618688, 3221618688], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0], "owner_device_syncs": 895, "quarantined_slots": 0, "peer_bytes": 358136610816, "bytes_transferred": 480558120960, "transfers": 895, "copies": 895, "coalesced": 795, "prefetch_used": 795, "prefetch_cancelled": 8, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.004049062728881836, "wait_p99": 0.011866092681884766, "wait_max": 0.012785196304321289, "wait_mean": 0.0038809639712174735, "transfer_p50": 0.002741098403930664, "transfer_max": 0.007999181747436523, "transfer_seconds_total": 2.719210624694824, "materialization_GiB_per_s": 164.58990796826288}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 11.212692022323608, "workers": 8, "repeats": 5, "wall_seconds": 0.46441221237182617, "products_per_second": 1990.1097654150362, "products_per_second_stdev": 101.79048163382016, "seconds_per_unit": 0.003753676513830821, "seconds_per_unit_stdev": 0.00023600492510772935, "fairness_min_over_max": 0.9472993652801933, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 960, "acquire_seconds_per_unit": 0.0029857777059078216, "acquire_p99": 0.015033483505249023, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 15360, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 339, "starvation_holds": 0, "wait_p50": 0.013892412185668945, "wait_p99": 0.02542591094970703, "wait_max": 0.02862405776977539, "wait_mean": 0.013528117289145786, "transfer_p50": 0.011856794357299805, "transfer_max": 0.0236203670501709, "transfer_seconds_total": 10.656205415725708, "materialization_GiB_per_s": 45.04967528512184}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 11.212692022323608, "workers": 8, "repeats": 5, "wall_seconds": 0.45685267448425293, "products_per_second": 2018.1100428136551, "products_per_second_stdev": 70.9821693068394, "seconds_per_unit": 0.003741739441951116, "seconds_per_unit_stdev": 0.00020963794682921978, "fairness_min_over_max": 0.9556428969551581, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 944, "acquire_seconds_per_unit": 0.0029245294630527497, "acquire_p99": 0.013811111450195312, "prefetch_sent": 960, "prefetch_dropped": 326, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 449617158144, "bytes_transferred": 513848180736, "transfers": 957, "copies": 15312, "coalesced": 637, "prefetch_used": 637, "prefetch_cancelled": 4, "cancelled_fills": 0, "deferred_fills": 471, "starvation_holds": 0, "wait_p50": 0.014270782470703125, "wait_p99": 0.025714635848999023, "wait_max": 0.026715517044067383, "wait_mean": 0.01400160218278567, "transfer_p50": 0.01228189468383789, "transfer_max": 0.021534204483032227, "transfer_seconds_total": 11.487532615661621, "materialization_GiB_per_s": 41.658938142389665}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 11.212692022323608, "workers": 16, "repeats": 5, "wall_seconds": 0.588629961013794, "products_per_second": 2908.477372232429, "products_per_second_stdev": 912.8688850554903, "seconds_per_unit": 0.004240630194544792, "seconds_per_unit_stdev": 0.0007699353374743086, "fairness_min_over_max": 0.8135884994223895, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 1880, "acquire_seconds_per_unit": 0.0033140054593483606, "acquire_p99": 0.018658161163330078, "prefetch_sent": 1920, "prefetch_dropped": 656, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 496129277952, "bytes_transferred": 567004889088, "transfers": 1056, "copies": 16896, "coalesced": 1537, "prefetch_used": 1268, "prefetch_cancelled": 10, "cancelled_fills": 0, "deferred_fills": 592, "starvation_holds": 0, "wait_p50": 0.01369023323059082, "wait_p99": 0.03383922576904297, "wait_max": 0.03566908836364746, "wait_mean": 0.013979977120955785, "transfer_p50": 0.012651681900024414, "transfer_max": 0.022451400756835938, "transfer_seconds_total": 12.648716449737549, "materialization_GiB_per_s": 41.74846161058159}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 11.212692022323608, "workers": 16, "repeats": 5, "wall_seconds": 0.9056117534637451, "products_per_second": 2720.9392868857603, "products_per_second_stdev": 117.29872040909791, "seconds_per_unit": 0.0070543806999921795, "seconds_per_unit_stdev": 0.0012049222007836987, "fairness_min_over_max": 0.7933091194007698, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 1895, "acquire_seconds_per_unit": 0.006032158186038335, "acquire_p99": 0.02203512191772461, "prefetch_sent": 1920, "prefetch_dropped": 1034, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 860239306752, "bytes_transferred": 983130636288, "transfers": 1831, "copies": 29296, "coalesced": 905, "prefetch_used": 885, "prefetch_cancelled": 11, "cancelled_fills": 0, "deferred_fills": 1336, "starvation_holds": 0, "wait_p50": 0.01774740219116211, "wait_p99": 0.03409743309020996, "wait_max": 0.03815793991088867, "wait_mean": 0.01771010508139928, "transfer_p50": 0.013068199157714844, "transfer_max": 0.024263858795166016, "transfer_seconds_total": 23.24203634262085, "materialization_GiB_per_s": 39.39464433639407}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 7, "load_seconds": 11.212692022323608, "workers": 2, "repeats": 5, "wall_seconds": 0.4728255271911621, "products_per_second": 746.437888996228, "products_per_second_stdev": 131.79187083337848, "seconds_per_unit": 0.00381713608900706, "seconds_per_unit_stdev": 0.0005910587372714826, "fairness_min_over_max": 0.9411475562219496, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 235, "acquire_seconds_per_unit": 0.002994792660077413, "acquire_p99": 0.009423971176147461, "prefetch_sent": 240, "prefetch_dropped": 128, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 107588640768, "bytes_transferred": 122958446592, "transfers": 229, "copies": 3664, "coalesced": 115, "prefetch_used": 112, "prefetch_cancelled": 1, "cancelled_fills": 0, "deferred_fills": 183, "starvation_holds": 0, "wait_p50": 0.007929801940917969, "wait_p99": 0.015209436416625977, "wait_max": 0.015527963638305664, "wait_mean": 0.008500043551127117, "transfer_p50": 0.00652623176574707, "transfer_max": 0.010060548782348633, "transfer_seconds_total": 1.474613904953003, "materialization_GiB_per_s": 77.65692203643698}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 7.7389442920684814, "workers": 8, "repeats": 5, "wall_seconds": 0.44850611686706543, "products_per_second": 1902.5968211847596, "products_per_second_stdev": 452.1597977840313, "seconds_per_unit": 0.0035237272580464682, "seconds_per_unit_stdev": 0.001091974837909908, "fairness_min_over_max": 0.8781838552832303, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 960, "acquire_seconds_per_unit": 0.0026977774997552235, "acquire_p99": 0.025851011276245117, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 960, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 306, "starvation_holds": 0, "wait_p50": 0.009433507919311523, "wait_p99": 0.05895256996154785, "wait_max": 0.06248807907104492, "wait_mean": 0.010559096187353133, "transfer_p50": 0.007254123687744141, "transfer_max": 0.051566362380981445, "transfer_seconds_total": 7.828605651855469, "materialization_GiB_per_s": 61.321085145759085}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "event", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 7.7389442920684814, "workers": 8, "repeats": 5, "wall_seconds": 0.482377290725708, "products_per_second": 1957.1608154247742, "products_per_second_stdev": 436.0752729240518, "seconds_per_unit": 0.003530267377694448, "seconds_per_unit_stdev": 0.0008325468742868414, "fairness_min_over_max": 0.7725402935047029, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 0, "ready_pending": 939, "acquire_seconds_per_unit": 0.0026618607342243196, "acquire_p99": 0.030218839645385742, "prefetch_sent": 960, "prefetch_dropped": 283, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 0, "quarantined_slots": 0, "peer_bytes": 449952743424, "bytes_transferred": 514922053632, "transfers": 959, "copies": 959, "coalesced": 678, "prefetch_used": 678, "prefetch_cancelled": 6, "cancelled_fills": 0, "deferred_fills": 356, "starvation_holds": 0, "wait_p50": 0.010759115219116211, "wait_p99": 0.04543876647949219, "wait_max": 0.051825761795043945, "wait_mean": 0.010697018106778464, "transfer_p50": 0.008295536041259766, "transfer_max": 0.04482245445251465, "transfer_seconds_total": 8.343118667602539, "materialization_GiB_per_s": 57.479529157008706}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 12.64664888381958, "workers": 8, "repeats": 5, "wall_seconds": 0.510016679763794, "products_per_second": 1851.1042646587155, "products_per_second_stdev": 108.71813274772762, "seconds_per_unit": 0.0041644764443238575, "seconds_per_unit_stdev": 0.00025954654003585803, "fairness_min_over_max": 0.9573455565322168, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.003239445388317108, "acquire_p99": 0.005756378173828125, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 960, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 15360, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.003129243850708008, "wait_p99": 0.005294084548950195, "wait_max": 0.006281852722167969, "wait_mean": 0.003127821038166682, "transfer_p50": 0.003055572509765625, "transfer_max": 0.006187915802001953, "transfer_seconds_total": 2.9377567768096924, "materialization_GiB_per_s": 163.40991791407862}
+{"placement": "sharded_stream x8", "layout": "param", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 12.64664888381958, "workers": 8, "repeats": 5, "wall_seconds": 0.4708998203277588, "products_per_second": 1959.844299199314, "products_per_second_stdev": 116.8167603984782, "seconds_per_unit": 0.0038051600257555645, "seconds_per_unit_stdev": 0.00026285196384354245, "fairness_min_over_max": 0.9464426357292863, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.0027594946324825285, "acquire_p99": 0.0059163570404052734, "prefetch_sent": 960, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 960, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 15360, "coalesced": 960, "prefetch_used": 960, "prefetch_cancelled": 8, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.002645254135131836, "wait_p99": 0.005781650543212891, "wait_max": 0.005811214447021484, "wait_mean": 0.0026167623698711397, "transfer_p50": 0.003615140914916992, "transfer_max": 0.006827592849731445, "transfer_seconds_total": 3.4747812747955322, "materialization_GiB_per_s": 138.1550537388136}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 0, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 7.853627443313599, "workers": 8, "repeats": 5, "wall_seconds": 0.6364614963531494, "products_per_second": 1368.4493203719026, "products_per_second_stdev": 210.7481529384082, "seconds_per_unit": 0.004546905805667242, "seconds_per_unit_stdev": 0.0011129312842139858, "fairness_min_over_max": 0.750705942068295, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.003612574686606725, "acquire_p99": 0.01337885856628418, "prefetch_sent": 0, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 960, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 960, "coalesced": 0, "prefetch_used": 0, "prefetch_cancelled": 0, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0037810802459716797, "wait_p99": 0.013254880905151367, "wait_max": 0.016049861907958984, "wait_mean": 0.003495745857556661, "transfer_p50": 0.0037279129028320312, "transfer_max": 0.015857458114624023, "transfer_seconds_total": 3.2855703830718994, "materialization_GiB_per_s": 146.11118855446983}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 1, "idle_owners": 0, "load_seconds": 7.853627443313599, "workers": 8, "repeats": 5, "wall_seconds": 0.5212206840515137, "products_per_second": 1458.6885670545605, "products_per_second_stdev": 127.249037212668, "seconds_per_unit": 0.0038355646034081777, "seconds_per_unit_stdev": 0.0010458420604386232, "fairness_min_over_max": 0.6999679309507556, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 960, "ready_pending": 0, "acquire_seconds_per_unit": 0.0027255043387413025, "acquire_p99": 0.012582778930664062, "prefetch_sent": 960, "prefetch_dropped": 0, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 960, "quarantined_slots": 0, "peer_bytes": 451026616320, "bytes_transferred": 515458990080, "transfers": 960, "copies": 960, "coalesced": 960, "prefetch_used": 960, "prefetch_cancelled": 8, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.002421140670776367, "wait_p99": 0.012381553649902344, "wait_max": 0.015302896499633789, "wait_mean": 0.002575056254863739, "transfer_p50": 0.003353118896484375, "transfer_max": 0.016188859939575195, "transfer_seconds_total": 3.481593608856201, "materialization_GiB_per_s": 137.88472971942076}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "aligned", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 7.853627443313599, "workers": 16, "repeats": 5, "wall_seconds": 0.6940498352050781, "products_per_second": 2695.85024465412, "products_per_second_stdev": 614.5564368658197, "seconds_per_unit": 0.004039019967118899, "seconds_per_unit_stdev": 0.0010918357025162695, "fairness_min_over_max": 0.5810306005811632, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 1920, "ready_pending": 0, "acquire_seconds_per_unit": 0.0026390362530946732, "acquire_p99": 0.01581120491027832, "prefetch_sent": 1920, "prefetch_dropped": 23, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 1055, "quarantined_slots": 0, "peer_bytes": 495592341504, "bytes_transferred": 566467952640, "transfers": 1055, "copies": 1055, "coalesced": 1898, "prefetch_used": 1897, "prefetch_cancelled": 16, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0032520294189453125, "wait_p99": 0.015609979629516602, "wait_max": 0.01773858070373535, "wait_mean": 0.002463805427153905, "transfer_p50": 0.002790212631225586, "transfer_max": 0.01800990104675293, "transfer_seconds_total": 3.642381429672241, "materialization_GiB_per_s": 144.84051225171015}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 0, "load_seconds": 7.853627443313599, "workers": 16, "repeats": 5, "wall_seconds": 0.924083948135376, "products_per_second": 2838.3182933229014, "products_per_second_stdev": 120.27786121923774, "seconds_per_unit": 0.007351620246966679, "seconds_per_unit_stdev": 0.0008333784400136806, "fairness_min_over_max": 0.9112513628611081, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 1920, "ready_pending": 0, "acquire_seconds_per_unit": 0.0058551953484614686, "acquire_p99": 0.015901803970336914, "prefetch_sent": 1920, "prefetch_dropped": 210, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 1919, "quarantined_slots": 0, "peer_bytes": 902053232640, "bytes_transferred": 1030381043712, "transfers": 1919, "copies": 1919, "coalesced": 1711, "prefetch_used": 1711, "prefetch_cancelled": 15, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.005938291549682617, "wait_p99": 0.014263153076171875, "wait_max": 0.017821788787841797, "wait_mean": 0.0056760686139265696, "transfer_p50": 0.0033757686614990234, "transfer_max": 0.011220216751098633, "transfer_seconds_total": 7.0137879848480225, "materialization_GiB_per_s": 136.81866753570498}
+{"placement": "sharded_stream x8", "layout": "flat", "delivery": "sync", "transport": "nvshmem", "prefetch_depth": 1, "schedule": "staggered", "workers_per_device": 2, "idle_owners": 7, "load_seconds": 7.853627443313599, "workers": 2, "repeats": 5, "wall_seconds": 0.5098371505737305, "products_per_second": 704.8132831358595, "products_per_second_stdev": 48.37394223594907, "seconds_per_unit": 0.004228468736012776, "seconds_per_unit_stdev": 0.00033064334662336156, "fairness_min_over_max": 0.9925895515016807, "bad_tensors": 0, "peak_worker_bytes": 549584896, "fingerprints_agree": true, "output_fingerprint": 0.6090113520622253, "worker_device_syncs": 240, "ready_pending": 0, "acquire_seconds_per_unit": 0.002768555283546448, "acquire_p99": 0.005056619644165039, "prefetch_sent": 240, "prefetch_dropped": 25, "owners": 8, "owners_intact": true, "source_bytes_per_owner": [1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344, 1610809344], "slot_pool_bytes_per_owner": 0, "owner_allocation_growth": [0, 0, 0, 0, 0, 0, 0, 0], "owner_device_syncs": 240, "quarantined_slots": 0, "peer_bytes": 112756654080, "bytes_transferred": 128864747520, "transfers": 240, "copies": 240, "coalesced": 215, "prefetch_used": 215, "prefetch_cancelled": 2, "cancelled_fills": 0, "deferred_fills": 0, "starvation_holds": 0, "wait_p50": 0.0026824474334716797, "wait_p99": 0.004619598388671875, "wait_max": 0.009381294250488281, "wait_mean": 0.0025553713242212933, "transfer_p50": 0.0021317005157470703, "transfer_max": 0.008394241333007812, "transfer_seconds_total": 0.4885530471801758, "materialization_GiB_per_s": 245.65325941614532}
+{
+ "schema": 2,
+ "checkpoint_bytes": 12886474752,
+ "units": 24,
+ "unit_bytes": 536936448,
+ "manifest_seconds": 31.512842893600464,
+ "repeats": 5,
+ "slots": 4,
+ "shared_device": false,
+ "backends": [
+  "peer",
+  "nvshmem"
+ ],
+ "trace": {
+  "file": "/u/hshen14/paramplane-runs/a100/run_20261130T205318Z/synthetic_trace.json",
+  "placement": "sharded_stream x8",
+  "layout": "param",
+  "delivery": "event",
+  "transport": "peer",
+  "transfers": 1157,
+  "transfer_seconds": 9.522477865219116,
+  "transfer_seconds_overlapping_compute": 9.401843786239624,
+  "overlap_fraction": 0.9873316503659085,
+  "note": "overlap of transfer intervals (owner, submit to observed completion) with compute intervals (worker, observed by polling completion events); an overlap is not by itself a throughput gain"
+ },
+ "same_fingerprint_in_every_placement": true,
+ "comparisons": [
+  {
+   "comparison": "shared resident vs private copies, 1 workers on one GPU",
+   "first": "shared_resident depth 0 x1 aligned",
+   "second": "private_copies depth 0 x1 aligned",
+   "first_products_per_second": 2136.8461156503467,
+   "first_stdev": 425.82325254781085,
+   "second_products_per_second": 2157.264997540885,
+   "second_stdev": 392.0802223758199,
+   "ratio_first_over_second": 0.9905348290943328,
+   "first_wait_p99": null,
+   "second_wait_p99": null
+  },
+  {
+   "comparison": "shared resident vs private copies, 2 workers on one GPU",
+   "first": "shared_resident depth 0 x2 aligned",
+   "second": "private_copies depth 0 x2 aligned",
+   "first_products_per_second": 1901.978036006753,
+   "first_stdev": 360.4692917790165,
+   "second_products_per_second": 1971.8380771054904,
+   "second_stdev": 208.70079048294232,
+   "ratio_first_over_second": 0.9645711065680977,
+   "first_wait_p99": null,
+   "second_wait_p99": null
+  },
+  {
+   "comparison": "sharded_stream x2: streaming (param, event, depth 1) vs replicated",
+   "first": "sharded_stream x2 param/event depth 1 x1 aligned",
+   "second": "replicated depth 0 x1 aligned",
+   "first_products_per_second": 1086.3814099091237,
+   "first_stdev": 77.74236579199892,
+   "second_products_per_second": 16744.76206269353,
+   "second_stdev": 4020.0813203603666,
+   "ratio_first_over_second": 0.06487888008450868,
+   "first_wait_p99": 0.0080718994140625,
+   "second_wait_p99": null
+  },
+  {
+   "comparison": "sharded_stream x2: param vs flat layout (sync, depth 0)",
+   "first": "sharded_stream x2 param/sync depth 0 x1 aligned",
+   "second": "sharded_stream x2 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 698.164214181675,
+   "first_stdev": 49.82342288661088,
+   "second_products_per_second": 683.1203962764647,
+   "second_stdev": 46.3147466975554,
+   "ratio_first_over_second": 1.0220222057300745,
+   "first_wait_p99": 0.0020668506622314453,
+   "second_wait_p99": 0.003425121307373047
+  },
+  {
+   "comparison": "sharded_stream x2: param vs flat layout (sync, depth 1)",
+   "first": "sharded_stream x2 param/sync depth 1 x1 aligned",
+   "second": "sharded_stream x2 flat/sync depth 1 x1 aligned",
+   "first_products_per_second": 741.209697348221,
+   "first_stdev": 61.58265555259277,
+   "second_products_per_second": 785.3359578974745,
+   "second_stdev": 58.13139339771943,
+   "ratio_first_over_second": 0.9438122498969872,
+   "first_wait_p99": 0.0016090869903564453,
+   "second_wait_p99": 0.0025429725646972656
+  },
+  {
+   "comparison": "sharded_stream x2: param vs flat layout (event, depth 0)",
+   "first": "sharded_stream x2 param/event depth 0 x1 aligned",
+   "second": "sharded_stream x2 flat/event depth 0 x1 aligned",
+   "first_products_per_second": 1096.7593078428563,
+   "first_stdev": 89.46558047720092,
+   "second_products_per_second": 963.1567330676036,
+   "second_stdev": 87.22469141455046,
+   "ratio_first_over_second": 1.1387132230802515,
+   "first_wait_p99": 0.007688999176025391,
+   "second_wait_p99": 0.013964414596557617
+  },
+  {
+   "comparison": "sharded_stream x2: param vs flat layout (event, depth 1)",
+   "first": "sharded_stream x2 param/event depth 1 x1 aligned",
+   "second": "sharded_stream x2 flat/event depth 1 x1 aligned",
+   "first_products_per_second": 1086.3814099091237,
+   "first_stdev": 77.74236579199892,
+   "second_products_per_second": 980.9627871954831,
+   "second_stdev": 75.28371077857209,
+   "ratio_first_over_second": 1.1074644462457404,
+   "first_wait_p99": 0.0080718994140625,
+   "second_wait_p99": 0.014889717102050781
+  },
+  {
+   "comparison": "sharded_stream x2: event vs sync delivery (flat, depth 0)",
+   "first": "sharded_stream x2 flat/event depth 0 x1 aligned",
+   "second": "sharded_stream x2 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 963.1567330676036,
+   "first_stdev": 87.22469141455046,
+   "second_products_per_second": 683.1203962764647,
+   "second_stdev": 46.3147466975554,
+   "ratio_first_over_second": 1.409937015960223,
+   "first_wait_p99": 0.013964414596557617,
+   "second_wait_p99": 0.003425121307373047
+  },
+  {
+   "comparison": "sharded_stream x2: event vs sync delivery (flat, depth 1)",
+   "first": "sharded_stream x2 flat/event depth 1 x1 aligned",
+   "second": "sharded_stream x2 flat/sync depth 1 x1 aligned",
+   "first_products_per_second": 980.9627871954831,
+   "first_stdev": 75.28371077857209,
+   "second_products_per_second": 785.3359578974745,
+   "second_stdev": 58.13139339771943,
+   "ratio_first_over_second": 1.249099544380658,
+   "first_wait_p99": 0.014889717102050781,
+   "second_wait_p99": 0.0025429725646972656
+  },
+  {
+   "comparison": "sharded_stream x2: prefetch depth 1 vs 0 (flat, sync)",
+   "first": "sharded_stream x2 flat/sync depth 1 x1 aligned",
+   "second": "sharded_stream x2 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 785.3359578974745,
+   "first_stdev": 58.13139339771943,
+   "second_products_per_second": 683.1203962764647,
+   "second_stdev": 46.3147466975554,
+   "ratio_first_over_second": 1.1496303758139323,
+   "first_wait_p99": 0.0025429725646972656,
+   "second_wait_p99": 0.003425121307373047
+  },
+  {
+   "comparison": "sharded_stream x2: prefetch depth 1 vs 0 (flat, event)",
+   "first": "sharded_stream x2 flat/event depth 1 x1 aligned",
+   "second": "sharded_stream x2 flat/event depth 0 x1 aligned",
+   "first_products_per_second": 980.9627871954831,
+   "first_stdev": 75.28371077857209,
+   "second_products_per_second": 963.1567330676036,
+   "second_stdev": 87.22469141455046,
+   "ratio_first_over_second": 1.0184871823209585,
+   "first_wait_p99": 0.014889717102050781,
+   "second_wait_p99": 0.013964414596557617
+  },
+  {
+   "comparison": "sharded_stream x2: event vs sync delivery (param, depth 0)",
+   "first": "sharded_stream x2 param/event depth 0 x1 aligned",
+   "second": "sharded_stream x2 param/sync depth 0 x1 aligned",
+   "first_products_per_second": 1096.7593078428563,
+   "first_stdev": 89.46558047720092,
+   "second_products_per_second": 698.164214181675,
+   "second_stdev": 49.82342288661088,
+   "ratio_first_over_second": 1.570918826208213,
+   "first_wait_p99": 0.007688999176025391,
+   "second_wait_p99": 0.0020668506622314453
+  },
+  {
+   "comparison": "sharded_stream x2: event vs sync delivery (param, depth 1)",
+   "first": "sharded_stream x2 param/event depth 1 x1 aligned",
+   "second": "sharded_stream x2 param/sync depth 1 x1 aligned",
+   "first_products_per_second": 1086.3814099091237,
+   "first_stdev": 77.74236579199892,
+   "second_products_per_second": 741.209697348221,
+   "second_stdev": 61.58265555259277,
+   "ratio_first_over_second": 1.4656869895197024,
+   "first_wait_p99": 0.0080718994140625,
+   "second_wait_p99": 0.0016090869903564453
+  },
+  {
+   "comparison": "sharded_stream x2: prefetch depth 1 vs 0 (param, sync)",
+   "first": "sharded_stream x2 param/sync depth 1 x1 aligned",
+   "second": "sharded_stream x2 param/sync depth 0 x1 aligned",
+   "first_products_per_second": 741.209697348221,
+   "first_stdev": 61.58265555259277,
+   "second_products_per_second": 698.164214181675,
+   "second_stdev": 49.82342288661088,
+   "ratio_first_over_second": 1.061655241406207,
+   "first_wait_p99": 0.0016090869903564453,
+   "second_wait_p99": 0.0020668506622314453
+  },
+  {
+   "comparison": "sharded_stream x2: prefetch depth 1 vs 0 (param, event)",
+   "first": "sharded_stream x2 param/event depth 1 x1 aligned",
+   "second": "sharded_stream x2 param/event depth 0 x1 aligned",
+   "first_products_per_second": 1086.3814099091237,
+   "first_stdev": 77.74236579199892,
+   "second_products_per_second": 1096.7593078428563,
+   "second_stdev": 89.46558047720092,
+   "ratio_first_over_second": 0.9905376705175686,
+   "first_wait_p99": 0.0080718994140625,
+   "second_wait_p99": 0.007688999176025391
+  },
+  {
+   "comparison": "sharded_stream x2: aligned vs staggered, 2 workers per device (param, event)",
+   "first": "sharded_stream x2 param/event depth 1 x2 aligned",
+   "second": "sharded_stream x2 param/event depth 1 x2 staggered",
+   "first_products_per_second": 1589.391703752135,
+   "first_stdev": 144.49711632384535,
+   "second_products_per_second": 1451.7463143499026,
+   "second_stdev": 79.88862401050389,
+   "ratio_first_over_second": 1.09481366547424,
+   "first_wait_p99": 0.011981725692749023,
+   "second_wait_p99": 0.01428532600402832
+  },
+  {
+   "comparison": "sharded_stream x2: aligned vs staggered, 2 workers per device (flat, sync)",
+   "first": "sharded_stream x2 flat/sync depth 1 x2 aligned",
+   "second": "sharded_stream x2 flat/sync depth 1 x2 staggered",
+   "first_products_per_second": 1411.701951121895,
+   "first_stdev": 118.66641160987224,
+   "second_products_per_second": 1735.1435159536368,
+   "second_stdev": 413.803426479462,
+   "ratio_first_over_second": 0.8135937679748768,
+   "first_wait_p99": 0.0029289722442626953,
+   "second_wait_p99": 0.0043544769287109375
+  },
+  {
+   "comparison": "sharded_stream x2: new path (param, event) vs first version (flat, sync), 2 workers per device, staggered",
+   "first": "sharded_stream x2 param/event depth 1 x2 staggered",
+   "second": "sharded_stream x2 flat/sync depth 1 x2 staggered",
+   "first_products_per_second": 1451.7463143499026,
+   "first_stdev": 79.88862401050389,
+   "second_products_per_second": 1735.1435159536368,
+   "second_stdev": 413.803426479462,
+   "ratio_first_over_second": 0.8366721835986122,
+   "first_wait_p99": 0.01428532600402832,
+   "second_wait_p99": 0.0043544769287109375
+  },
+  {
+   "comparison": "sharded_stream x2: nvshmem vs peer transfers (param, event, depth 0)",
+   "first": "sharded_stream x2 param/event [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x2 param/event depth 0 x1 aligned",
+   "first_products_per_second": 1077.4322639329444,
+   "first_stdev": 91.67756098225756,
+   "second_products_per_second": 1096.7593078428563,
+   "second_stdev": 89.46558047720092,
+   "ratio_first_over_second": 0.9823780443241233,
+   "first_wait_p99": 0.00802302360534668,
+   "second_wait_p99": 0.007688999176025391
+  },
+  {
+   "comparison": "sharded_stream x2: nvshmem vs peer transfers (param, event, depth 1)",
+   "first": "sharded_stream x2 param/event [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x2 param/event depth 1 x1 aligned",
+   "first_products_per_second": 1045.0232179418542,
+   "first_stdev": 81.0746672151812,
+   "second_products_per_second": 1086.3814099091237,
+   "second_stdev": 77.74236579199892,
+   "ratio_first_over_second": 0.9619303206129705,
+   "first_wait_p99": 0.008172273635864258,
+   "second_wait_p99": 0.0080718994140625
+  },
+  {
+   "comparison": "sharded_stream x2: nvshmem vs peer transfers (flat, event, depth 0)",
+   "first": "sharded_stream x2 flat/event [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x2 flat/event depth 0 x1 aligned",
+   "first_products_per_second": 905.422595383154,
+   "first_stdev": 73.82480481635011,
+   "second_products_per_second": 963.1567330676036,
+   "second_stdev": 87.22469141455046,
+   "ratio_first_over_second": 0.9400573803802738,
+   "first_wait_p99": 0.017354726791381836,
+   "second_wait_p99": 0.013964414596557617
+  },
+  {
+   "comparison": "sharded_stream x2: nvshmem vs peer transfers (flat, event, depth 1)",
+   "first": "sharded_stream x2 flat/event [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x2 flat/event depth 1 x1 aligned",
+   "first_products_per_second": 933.8121648415357,
+   "first_stdev": 84.89149767955475,
+   "second_products_per_second": 980.9627871954831,
+   "second_stdev": 75.28371077857209,
+   "ratio_first_over_second": 0.9519343414761448,
+   "first_wait_p99": 0.015993118286132812,
+   "second_wait_p99": 0.014889717102050781
+  },
+  {
+   "comparison": "sharded_stream x2: nvshmem vs peer transfers (param, sync, depth 0)",
+   "first": "sharded_stream x2 param/sync [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x2 param/sync depth 0 x1 aligned",
+   "first_products_per_second": 738.2580125683791,
+   "first_stdev": 52.12012144558088,
+   "second_products_per_second": 698.164214181675,
+   "second_stdev": 49.82342288661088,
+   "ratio_first_over_second": 1.0574274612938996,
+   "first_wait_p99": 0.002398252487182617,
+   "second_wait_p99": 0.0020668506622314453
+  },
+  {
+   "comparison": "sharded_stream x2: nvshmem vs peer transfers (param, sync, depth 1)",
+   "first": "sharded_stream x2 param/sync [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x2 param/sync depth 1 x1 aligned",
+   "first_products_per_second": 1015.6996437399255,
+   "first_stdev": 104.31215965437994,
+   "second_products_per_second": 741.209697348221,
+   "second_stdev": 61.58265555259277,
+   "ratio_first_over_second": 1.3703269767971598,
+   "first_wait_p99": 0.0009760856628417969,
+   "second_wait_p99": 0.0016090869903564453
+  },
+  {
+   "comparison": "sharded_stream x2: nvshmem vs peer transfers (flat, sync, depth 0)",
+   "first": "sharded_stream x2 flat/sync [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x2 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 694.0404419070086,
+   "first_stdev": 57.581205925992556,
+   "second_products_per_second": 683.1203962764647,
+   "second_stdev": 46.3147466975554,
+   "ratio_first_over_second": 1.0159855359173384,
+   "first_wait_p99": 0.003245830535888672,
+   "second_wait_p99": 0.003425121307373047
+  },
+  {
+   "comparison": "sharded_stream x2: nvshmem vs peer transfers (flat, sync, depth 1)",
+   "first": "sharded_stream x2 flat/sync [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x2 flat/sync depth 1 x1 aligned",
+   "first_products_per_second": 825.9932413957433,
+   "first_stdev": 80.91579233121946,
+   "second_products_per_second": 785.3359578974745,
+   "second_stdev": 58.13139339771943,
+   "ratio_first_over_second": 1.0517705614895283,
+   "first_wait_p99": 0.002610445022583008,
+   "second_wait_p99": 0.0025429725646972656
+  },
+  {
+   "comparison": "sharded_stream x2: nvshmem vs peer transfers, 2 workers per device, aligned (param, event)",
+   "first": "sharded_stream x2 param/event [nvshmem] depth 1 x2 aligned",
+   "second": "sharded_stream x2 param/event depth 1 x2 aligned",
+   "first_products_per_second": 1532.9693938298046,
+   "first_stdev": 376.903324151931,
+   "second_products_per_second": 1589.391703752135,
+   "second_stdev": 144.49711632384535,
+   "ratio_first_over_second": 0.9645006892957021,
+   "first_wait_p99": 0.014447212219238281,
+   "second_wait_p99": 0.011981725692749023
+  },
+  {
+   "comparison": "sharded_stream x2: nvshmem vs peer transfers, 2 workers per device, staggered (param, event)",
+   "first": "sharded_stream x2 param/event [nvshmem] depth 1 x2 staggered",
+   "second": "sharded_stream x2 param/event depth 1 x2 staggered",
+   "first_products_per_second": 1526.558463971494,
+   "first_stdev": 151.26390435849456,
+   "second_products_per_second": 1451.7463143499026,
+   "second_stdev": 79.88862401050389,
+   "ratio_first_over_second": 1.051532522508998,
+   "first_wait_p99": 0.014681577682495117,
+   "second_wait_p99": 0.01428532600402832
+  },
+  {
+   "comparison": "sharded_stream x4: streaming (param, event, depth 1) vs replicated",
+   "first": "sharded_stream x4 param/event depth 1 x1 aligned",
+   "second": "replicated depth 0 x1 aligned",
+   "first_products_per_second": 1410.7239244496684,
+   "first_stdev": 122.29492420907124,
+   "second_products_per_second": 16744.76206269353,
+   "second_stdev": 4020.0813203603666,
+   "ratio_first_over_second": 0.08424866947453907,
+   "first_wait_p99": 0.01525568962097168,
+   "second_wait_p99": null
+  },
+  {
+   "comparison": "sharded_stream x4: param vs flat layout (sync, depth 0)",
+   "first": "sharded_stream x4 param/sync depth 0 x1 aligned",
+   "second": "sharded_stream x4 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 1190.1139895008669,
+   "first_stdev": 67.61731012385611,
+   "second_products_per_second": 881.8253643785833,
+   "second_stdev": 62.397722257824185,
+   "ratio_first_over_second": 1.349602809780293,
+   "first_wait_p99": 0.0033791065216064453,
+   "second_wait_p99": 0.007638216018676758
+  },
+  {
+   "comparison": "sharded_stream x4: param vs flat layout (sync, depth 1)",
+   "first": "sharded_stream x4 param/sync depth 1 x1 aligned",
+   "second": "sharded_stream x4 flat/sync depth 1 x1 aligned",
+   "first_products_per_second": 1224.0814869142973,
+   "first_stdev": 58.112624583044656,
+   "second_products_per_second": 1009.2165460792736,
+   "second_stdev": 64.57565900392908,
+   "ratio_first_over_second": 1.212902713168702,
+   "first_wait_p99": 0.003288745880126953,
+   "second_wait_p99": 0.006976604461669922
+  },
+  {
+   "comparison": "sharded_stream x4: param vs flat layout (event, depth 0)",
+   "first": "sharded_stream x4 param/event depth 0 x1 aligned",
+   "second": "sharded_stream x4 flat/event depth 0 x1 aligned",
+   "first_products_per_second": 1442.3495016181737,
+   "first_stdev": 74.66245825844715,
+   "second_products_per_second": 1081.5815858454873,
+   "second_stdev": 162.43300065287892,
+   "ratio_first_over_second": 1.3335558967478807,
+   "first_wait_p99": 0.01505279541015625,
+   "second_wait_p99": 0.03015303611755371
+  },
+  {
+   "comparison": "sharded_stream x4: param vs flat layout (event, depth 1)",
+   "first": "sharded_stream x4 param/event depth 1 x1 aligned",
+   "second": "sharded_stream x4 flat/event depth 1 x1 aligned",
+   "first_products_per_second": 1410.7239244496684,
+   "first_stdev": 122.29492420907124,
+   "second_products_per_second": 1098.8075326534847,
+   "second_stdev": 166.07638978009513,
+   "ratio_first_over_second": 1.2838680865637535,
+   "first_wait_p99": 0.01525568962097168,
+   "second_wait_p99": 0.03264021873474121
+  },
+  {
+   "comparison": "sharded_stream x4: event vs sync delivery (flat, depth 0)",
+   "first": "sharded_stream x4 flat/event depth 0 x1 aligned",
+   "second": "sharded_stream x4 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 1081.5815858454873,
+   "first_stdev": 162.43300065287892,
+   "second_products_per_second": 881.8253643785833,
+   "second_stdev": 62.397722257824185,
+   "ratio_first_over_second": 1.2265258287367033,
+   "first_wait_p99": 0.03015303611755371,
+   "second_wait_p99": 0.007638216018676758
+  },
+  {
+   "comparison": "sharded_stream x4: event vs sync delivery (flat, depth 1)",
+   "first": "sharded_stream x4 flat/event depth 1 x1 aligned",
+   "second": "sharded_stream x4 flat/sync depth 1 x1 aligned",
+   "first_products_per_second": 1098.8075326534847,
+   "first_stdev": 166.07638978009513,
+   "second_products_per_second": 1009.2165460792736,
+   "second_stdev": 64.57565900392908,
+   "ratio_first_over_second": 1.0887728078996177,
+   "first_wait_p99": 0.03264021873474121,
+   "second_wait_p99": 0.006976604461669922
+  },
+  {
+   "comparison": "sharded_stream x4: prefetch depth 1 vs 0 (flat, sync)",
+   "first": "sharded_stream x4 flat/sync depth 1 x1 aligned",
+   "second": "sharded_stream x4 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 1009.2165460792736,
+   "first_stdev": 64.57565900392908,
+   "second_products_per_second": 881.8253643785833,
+   "second_stdev": 62.397722257824185,
+   "ratio_first_over_second": 1.1444630499945554,
+   "first_wait_p99": 0.006976604461669922,
+   "second_wait_p99": 0.007638216018676758
+  },
+  {
+   "comparison": "sharded_stream x4: prefetch depth 1 vs 0 (flat, event)",
+   "first": "sharded_stream x4 flat/event depth 1 x1 aligned",
+   "second": "sharded_stream x4 flat/event depth 0 x1 aligned",
+   "first_products_per_second": 1098.8075326534847,
+   "first_stdev": 166.07638978009513,
+   "second_products_per_second": 1081.5815858454873,
+   "second_stdev": 162.43300065287892,
+   "ratio_first_over_second": 1.0159266272960181,
+   "first_wait_p99": 0.03264021873474121,
+   "second_wait_p99": 0.03015303611755371
+  },
+  {
+   "comparison": "sharded_stream x4: event vs sync delivery (param, depth 0)",
+   "first": "sharded_stream x4 param/event depth 0 x1 aligned",
+   "second": "sharded_stream x4 param/sync depth 0 x1 aligned",
+   "first_products_per_second": 1442.3495016181737,
+   "first_stdev": 74.66245825844715,
+   "second_products_per_second": 1190.1139895008669,
+   "second_stdev": 67.61731012385611,
+   "ratio_first_over_second": 1.2119423133771365,
+   "first_wait_p99": 0.01505279541015625,
+   "second_wait_p99": 0.0033791065216064453
+  },
+  {
+   "comparison": "sharded_stream x4: event vs sync delivery (param, depth 1)",
+   "first": "sharded_stream x4 param/event depth 1 x1 aligned",
+   "second": "sharded_stream x4 param/sync depth 1 x1 aligned",
+   "first_products_per_second": 1410.7239244496684,
+   "first_stdev": 122.29492420907124,
+   "second_products_per_second": 1224.0814869142973,
+   "second_stdev": 58.112624583044656,
+   "ratio_first_over_second": 1.152475500635064,
+   "first_wait_p99": 0.01525568962097168,
+   "second_wait_p99": 0.003288745880126953
+  },
+  {
+   "comparison": "sharded_stream x4: prefetch depth 1 vs 0 (param, sync)",
+   "first": "sharded_stream x4 param/sync depth 1 x1 aligned",
+   "second": "sharded_stream x4 param/sync depth 0 x1 aligned",
+   "first_products_per_second": 1224.0814869142973,
+   "first_stdev": 58.112624583044656,
+   "second_products_per_second": 1190.1139895008669,
+   "second_stdev": 67.61731012385611,
+   "ratio_first_over_second": 1.0285413815089062,
+   "first_wait_p99": 0.003288745880126953,
+   "second_wait_p99": 0.0033791065216064453
+  },
+  {
+   "comparison": "sharded_stream x4: prefetch depth 1 vs 0 (param, event)",
+   "first": "sharded_stream x4 param/event depth 1 x1 aligned",
+   "second": "sharded_stream x4 param/event depth 0 x1 aligned",
+   "first_products_per_second": 1410.7239244496684,
+   "first_stdev": 122.29492420907124,
+   "second_products_per_second": 1442.3495016181737,
+   "second_stdev": 74.66245825844715,
+   "ratio_first_over_second": 0.9780735687619232,
+   "first_wait_p99": 0.01525568962097168,
+   "second_wait_p99": 0.01505279541015625
+  },
+  {
+   "comparison": "sharded_stream x4: aligned vs staggered, 2 workers per device (param, event)",
+   "first": "sharded_stream x4 param/event depth 1 x2 aligned",
+   "second": "sharded_stream x4 param/event depth 1 x2 staggered",
+   "first_products_per_second": 1678.6415861497433,
+   "first_stdev": 360.3640148376703,
+   "second_products_per_second": 2130.07571124719,
+   "second_stdev": 367.60414688293906,
+   "ratio_first_over_second": 0.7880666294095595,
+   "first_wait_p99": 0.020493268966674805,
+   "second_wait_p99": 0.020291805267333984
+  },
+  {
+   "comparison": "sharded_stream x4: aligned vs staggered, 2 workers per device (flat, sync)",
+   "first": "sharded_stream x4 flat/sync depth 1 x2 aligned",
+   "second": "sharded_stream x4 flat/sync depth 1 x2 staggered",
+   "first_products_per_second": 1766.9978880056321,
+   "first_stdev": 227.4517935084901,
+   "second_products_per_second": 1987.588591142085,
+   "second_stdev": 594.9808173687987,
+   "ratio_first_over_second": 0.8890159139977254,
+   "first_wait_p99": 0.0075511932373046875,
+   "second_wait_p99": 0.01149892807006836
+  },
+  {
+   "comparison": "sharded_stream x4: new path (param, event) vs first version (flat, sync), 2 workers per device, staggered",
+   "first": "sharded_stream x4 param/event depth 1 x2 staggered",
+   "second": "sharded_stream x4 flat/sync depth 1 x2 staggered",
+   "first_products_per_second": 2130.07571124719,
+   "first_stdev": 367.60414688293906,
+   "second_products_per_second": 1987.588591142085,
+   "second_stdev": 594.9808173687987,
+   "ratio_first_over_second": 1.071688437305444,
+   "first_wait_p99": 0.020291805267333984,
+   "second_wait_p99": 0.01149892807006836
+  },
+  {
+   "comparison": "sharded_stream x4: nvshmem vs peer transfers (param, event, depth 0)",
+   "first": "sharded_stream x4 param/event [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x4 param/event depth 0 x1 aligned",
+   "first_products_per_second": 1264.9208454198588,
+   "first_stdev": 72.38054997263512,
+   "second_products_per_second": 1442.3495016181737,
+   "second_stdev": 74.66245825844715,
+   "ratio_first_over_second": 0.876986364262436,
+   "first_wait_p99": 0.019387006759643555,
+   "second_wait_p99": 0.01505279541015625
+  },
+  {
+   "comparison": "sharded_stream x4: nvshmem vs peer transfers (param, event, depth 1)",
+   "first": "sharded_stream x4 param/event [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x4 param/event depth 1 x1 aligned",
+   "first_products_per_second": 1279.8326533061763,
+   "first_stdev": 45.269430463641235,
+   "second_products_per_second": 1410.7239244496684,
+   "second_stdev": 122.29492420907124,
+   "ratio_first_over_second": 0.9072169480683093,
+   "first_wait_p99": 0.019514799118041992,
+   "second_wait_p99": 0.01525568962097168
+  },
+  {
+   "comparison": "sharded_stream x4: nvshmem vs peer transfers (flat, event, depth 0)",
+   "first": "sharded_stream x4 flat/event [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x4 flat/event depth 0 x1 aligned",
+   "first_products_per_second": 1227.068187714476,
+   "first_stdev": 169.2338794653603,
+   "second_products_per_second": 1081.5815858454873,
+   "second_stdev": 162.43300065287892,
+   "ratio_first_over_second": 1.1345128317391422,
+   "first_wait_p99": 0.027133703231811523,
+   "second_wait_p99": 0.03015303611755371
+  },
+  {
+   "comparison": "sharded_stream x4: nvshmem vs peer transfers (flat, event, depth 1)",
+   "first": "sharded_stream x4 flat/event [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x4 flat/event depth 1 x1 aligned",
+   "first_products_per_second": 1090.7017970741085,
+   "first_stdev": 210.48556909151102,
+   "second_products_per_second": 1098.8075326534847,
+   "second_stdev": 166.07638978009513,
+   "ratio_first_over_second": 0.992623152518984,
+   "first_wait_p99": 0.03291893005371094,
+   "second_wait_p99": 0.03264021873474121
+  },
+  {
+   "comparison": "sharded_stream x4: nvshmem vs peer transfers (param, sync, depth 0)",
+   "first": "sharded_stream x4 param/sync [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x4 param/sync depth 0 x1 aligned",
+   "first_products_per_second": 1057.3751964878934,
+   "first_stdev": 105.26931230808634,
+   "second_products_per_second": 1190.1139895008669,
+   "second_stdev": 67.61731012385611,
+   "ratio_first_over_second": 0.8884654796229695,
+   "first_wait_p99": 0.003985404968261719,
+   "second_wait_p99": 0.0033791065216064453
+  },
+  {
+   "comparison": "sharded_stream x4: nvshmem vs peer transfers (param, sync, depth 1)",
+   "first": "sharded_stream x4 param/sync [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x4 param/sync depth 1 x1 aligned",
+   "first_products_per_second": 1241.8641990461115,
+   "first_stdev": 110.97165674184512,
+   "second_products_per_second": 1224.0814869142973,
+   "second_stdev": 58.112624583044656,
+   "ratio_first_over_second": 1.0145273924341764,
+   "first_wait_p99": 0.0042896270751953125,
+   "second_wait_p99": 0.003288745880126953
+  },
+  {
+   "comparison": "sharded_stream x4: nvshmem vs peer transfers (flat, sync, depth 0)",
+   "first": "sharded_stream x4 flat/sync [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x4 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 865.60435080544,
+   "first_stdev": 87.55674391110382,
+   "second_products_per_second": 881.8253643785833,
+   "second_stdev": 62.397722257824185,
+   "ratio_first_over_second": 0.9816051859830839,
+   "first_wait_p99": 0.007673501968383789,
+   "second_wait_p99": 0.007638216018676758
+  },
+  {
+   "comparison": "sharded_stream x4: nvshmem vs peer transfers (flat, sync, depth 1)",
+   "first": "sharded_stream x4 flat/sync [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x4 flat/sync depth 1 x1 aligned",
+   "first_products_per_second": 1107.9586769088164,
+   "first_stdev": 109.76592858259035,
+   "second_products_per_second": 1009.2165460792736,
+   "second_stdev": 64.57565900392908,
+   "ratio_first_over_second": 1.0978403804546688,
+   "first_wait_p99": 0.006626605987548828,
+   "second_wait_p99": 0.006976604461669922
+  },
+  {
+   "comparison": "sharded_stream x4: nvshmem vs peer transfers, 2 workers per device, aligned (param, event)",
+   "first": "sharded_stream x4 param/event [nvshmem] depth 1 x2 aligned",
+   "second": "sharded_stream x4 param/event depth 1 x2 aligned",
+   "first_products_per_second": 1953.7227433780201,
+   "first_stdev": 230.87182166391625,
+   "second_products_per_second": 1678.6415861497433,
+   "second_stdev": 360.3640148376703,
+   "ratio_first_over_second": 1.163871287056115,
+   "first_wait_p99": 0.02417278289794922,
+   "second_wait_p99": 0.020493268966674805
+  },
+  {
+   "comparison": "sharded_stream x4: nvshmem vs peer transfers, 2 workers per device, staggered (param, event)",
+   "first": "sharded_stream x4 param/event [nvshmem] depth 1 x2 staggered",
+   "second": "sharded_stream x4 param/event depth 1 x2 staggered",
+   "first_products_per_second": 1773.197699977834,
+   "first_stdev": 78.78649485295992,
+   "second_products_per_second": 2130.07571124719,
+   "second_stdev": 367.60414688293906,
+   "ratio_first_over_second": 0.8324575932278018,
+   "first_wait_p99": 0.02668285369873047,
+   "second_wait_p99": 0.020291805267333984
+  },
+  {
+   "comparison": "sharded_stream x8: streaming (param, event, depth 1) vs replicated",
+   "first": "sharded_stream x8 param/event depth 1 x1 aligned",
+   "second": "replicated depth 0 x1 aligned",
+   "first_products_per_second": 2136.416923966474,
+   "first_stdev": 178.220119882298,
+   "second_products_per_second": 16744.76206269353,
+   "second_stdev": 4020.0813203603666,
+   "ratio_first_over_second": 0.12758717717024484,
+   "first_wait_p99": 0.02046036720275879,
+   "second_wait_p99": null
+  },
+  {
+   "comparison": "sharded_stream x8: param vs flat layout (sync, depth 0)",
+   "first": "sharded_stream x8 param/sync depth 0 x1 aligned",
+   "second": "sharded_stream x8 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 1767.5253387902874,
+   "first_stdev": 144.05054822353557,
+   "second_products_per_second": 1572.5714787471816,
+   "second_stdev": 242.10313835275818,
+   "ratio_first_over_second": 1.1239713823364135,
+   "first_wait_p99": 0.005412578582763672,
+   "second_wait_p99": 0.013882160186767578
+  },
+  {
+   "comparison": "sharded_stream x8: param vs flat layout (sync, depth 1)",
+   "first": "sharded_stream x8 param/sync depth 1 x1 aligned",
+   "second": "sharded_stream x8 flat/sync depth 1 x1 aligned",
+   "first_products_per_second": 1954.3137267891539,
+   "first_stdev": 108.44357673072143,
+   "second_products_per_second": 1461.2781678409583,
+   "second_stdev": 212.45481460379773,
+   "ratio_first_over_second": 1.3374002088025831,
+   "first_wait_p99": 0.004686117172241211,
+   "second_wait_p99": 0.012481689453125
+  },
+  {
+   "comparison": "sharded_stream x8: param vs flat layout (event, depth 0)",
+   "first": "sharded_stream x8 param/event depth 0 x1 aligned",
+   "second": "sharded_stream x8 flat/event depth 0 x1 aligned",
+   "first_products_per_second": 2169.147351233772,
+   "first_stdev": 91.18140897843091,
+   "second_products_per_second": 1858.8045531932648,
+   "second_stdev": 541.1440912581486,
+   "ratio_first_over_second": 1.166958272997215,
+   "first_wait_p99": 0.01917433738708496,
+   "second_wait_p99": 0.04157066345214844
+  },
+  {
+   "comparison": "sharded_stream x8: param vs flat layout (event, depth 1)",
+   "first": "sharded_stream x8 param/event depth 1 x1 aligned",
+   "second": "sharded_stream x8 flat/event depth 1 x1 aligned",
+   "first_products_per_second": 2136.416923966474,
+   "first_stdev": 178.220119882298,
+   "second_products_per_second": 1822.384955124376,
+   "second_stdev": 368.16957932172676,
+   "ratio_first_over_second": 1.172319228140613,
+   "first_wait_p99": 0.02046036720275879,
+   "second_wait_p99": 0.045801639556884766
+  },
+  {
+   "comparison": "sharded_stream x8: event vs sync delivery (flat, depth 0)",
+   "first": "sharded_stream x8 flat/event depth 0 x1 aligned",
+   "second": "sharded_stream x8 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 1858.8045531932648,
+   "first_stdev": 541.1440912581486,
+   "second_products_per_second": 1572.5714787471816,
+   "second_stdev": 242.10313835275818,
+   "ratio_first_over_second": 1.182015939061871,
+   "first_wait_p99": 0.04157066345214844,
+   "second_wait_p99": 0.013882160186767578
+  },
+  {
+   "comparison": "sharded_stream x8: event vs sync delivery (flat, depth 1)",
+   "first": "sharded_stream x8 flat/event depth 1 x1 aligned",
+   "second": "sharded_stream x8 flat/sync depth 1 x1 aligned",
+   "first_products_per_second": 1822.384955124376,
+   "first_stdev": 368.16957932172676,
+   "second_products_per_second": 1461.2781678409583,
+   "second_stdev": 212.45481460379773,
+   "ratio_first_over_second": 1.2471170754689052,
+   "first_wait_p99": 0.045801639556884766,
+   "second_wait_p99": 0.012481689453125
+  },
+  {
+   "comparison": "sharded_stream x8: prefetch depth 1 vs 0 (flat, sync)",
+   "first": "sharded_stream x8 flat/sync depth 1 x1 aligned",
+   "second": "sharded_stream x8 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 1461.2781678409583,
+   "first_stdev": 212.45481460379773,
+   "second_products_per_second": 1572.5714787471816,
+   "second_stdev": 242.10313835275818,
+   "ratio_first_over_second": 0.9292284564420009,
+   "first_wait_p99": 0.012481689453125,
+   "second_wait_p99": 0.013882160186767578
+  },
+  {
+   "comparison": "sharded_stream x8: prefetch depth 1 vs 0 (flat, event)",
+   "first": "sharded_stream x8 flat/event depth 1 x1 aligned",
+   "second": "sharded_stream x8 flat/event depth 0 x1 aligned",
+   "first_products_per_second": 1822.384955124376,
+   "first_stdev": 368.16957932172676,
+   "second_products_per_second": 1858.8045531932648,
+   "second_stdev": 541.1440912581486,
+   "ratio_first_over_second": 0.9804069782343048,
+   "first_wait_p99": 0.045801639556884766,
+   "second_wait_p99": 0.04157066345214844
+  },
+  {
+   "comparison": "sharded_stream x8: event vs sync delivery (param, depth 0)",
+   "first": "sharded_stream x8 param/event depth 0 x1 aligned",
+   "second": "sharded_stream x8 param/sync depth 0 x1 aligned",
+   "first_products_per_second": 2169.147351233772,
+   "first_stdev": 91.18140897843091,
+   "second_products_per_second": 1767.5253387902874,
+   "second_stdev": 144.05054822353557,
+   "ratio_first_over_second": 1.22722277504568,
+   "first_wait_p99": 0.01917433738708496,
+   "second_wait_p99": 0.005412578582763672
+  },
+  {
+   "comparison": "sharded_stream x8: event vs sync delivery (param, depth 1)",
+   "first": "sharded_stream x8 param/event depth 1 x1 aligned",
+   "second": "sharded_stream x8 param/sync depth 1 x1 aligned",
+   "first_products_per_second": 2136.416923966474,
+   "first_stdev": 178.220119882298,
+   "second_products_per_second": 1954.3137267891539,
+   "second_stdev": 108.44357673072143,
+   "ratio_first_over_second": 1.0931801249109103,
+   "first_wait_p99": 0.02046036720275879,
+   "second_wait_p99": 0.004686117172241211
+  },
+  {
+   "comparison": "sharded_stream x8: prefetch depth 1 vs 0 (param, sync)",
+   "first": "sharded_stream x8 param/sync depth 1 x1 aligned",
+   "second": "sharded_stream x8 param/sync depth 0 x1 aligned",
+   "first_products_per_second": 1954.3137267891539,
+   "first_stdev": 108.44357673072143,
+   "second_products_per_second": 1767.5253387902874,
+   "second_stdev": 144.05054822353557,
+   "ratio_first_over_second": 1.1056779124460565,
+   "first_wait_p99": 0.004686117172241211,
+   "second_wait_p99": 0.005412578582763672
+  },
+  {
+   "comparison": "sharded_stream x8: prefetch depth 1 vs 0 (param, event)",
+   "first": "sharded_stream x8 param/event depth 1 x1 aligned",
+   "second": "sharded_stream x8 param/event depth 0 x1 aligned",
+   "first_products_per_second": 2136.416923966474,
+   "first_stdev": 178.220119882298,
+   "second_products_per_second": 2169.147351233772,
+   "second_stdev": 91.18140897843091,
+   "ratio_first_over_second": 0.9849109249084984,
+   "first_wait_p99": 0.02046036720275879,
+   "second_wait_p99": 0.01917433738708496
+  },
+  {
+   "comparison": "sharded_stream x8: aligned vs staggered, 2 workers per device (param, event)",
+   "first": "sharded_stream x8 param/event depth 1 x2 aligned",
+   "second": "sharded_stream x8 param/event depth 1 x2 staggered",
+   "first_products_per_second": 3109.87804649044,
+   "first_stdev": 858.9472935187046,
+   "second_products_per_second": 3128.3415259162816,
+   "second_stdev": 351.63272601899547,
+   "ratio_first_over_second": 0.9940979975258827,
+   "first_wait_p99": 0.02328038215637207,
+   "second_wait_p99": 0.02646660804748535
+  },
+  {
+   "comparison": "sharded_stream x8: aligned vs staggered, 2 workers per device (flat, sync)",
+   "first": "sharded_stream x8 flat/sync depth 1 x2 aligned",
+   "second": "sharded_stream x8 flat/sync depth 1 x2 staggered",
+   "first_products_per_second": 2237.047396379006,
+   "first_stdev": 328.058078108034,
+   "second_products_per_second": 2750.044806667468,
+   "second_stdev": 231.46778406163855,
+   "ratio_first_over_second": 0.8134585265502937,
+   "first_wait_p99": 0.013671636581420898,
+   "second_wait_p99": 0.01462864875793457
+  },
+  {
+   "comparison": "sharded_stream x8: new path (param, event) vs first version (flat, sync), 2 workers per device, staggered",
+   "first": "sharded_stream x8 param/event depth 1 x2 staggered",
+   "second": "sharded_stream x8 flat/sync depth 1 x2 staggered",
+   "first_products_per_second": 3128.3415259162816,
+   "first_stdev": 351.63272601899547,
+   "second_products_per_second": 2750.044806667468,
+   "second_stdev": 231.46778406163855,
+   "ratio_first_over_second": 1.1375602020489395,
+   "first_wait_p99": 0.02646660804748535,
+   "second_wait_p99": 0.01462864875793457
+  },
+  {
+   "comparison": "sharded_stream x8: idle source owners, new path vs first version",
+   "first": "sharded_stream x8 param/event depth 1 x2 staggered idle 7",
+   "second": "sharded_stream x8 flat/sync depth 1 x2 staggered idle 7",
+   "first_products_per_second": 748.9988862564651,
+   "first_stdev": 113.77668737474035,
+   "second_products_per_second": 662.7818921589155,
+   "second_stdev": 20.709419041808218,
+   "ratio_first_over_second": 1.1300835087945904,
+   "first_wait_p99": 0.012598514556884766,
+   "second_wait_p99": 0.004397392272949219
+  },
+  {
+   "comparison": "sharded_stream x8: nvshmem vs peer transfers (param, event, depth 0)",
+   "first": "sharded_stream x8 param/event [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x8 param/event depth 0 x1 aligned",
+   "first_products_per_second": 1990.1097654150362,
+   "first_stdev": 101.79048163382016,
+   "second_products_per_second": 2169.147351233772,
+   "second_stdev": 91.18140897843091,
+   "ratio_first_over_second": 0.9174617686913236,
+   "first_wait_p99": 0.02542591094970703,
+   "second_wait_p99": 0.01917433738708496
+  },
+  {
+   "comparison": "sharded_stream x8: nvshmem vs peer transfers (param, event, depth 1)",
+   "first": "sharded_stream x8 param/event [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x8 param/event depth 1 x1 aligned",
+   "first_products_per_second": 2018.1100428136551,
+   "first_stdev": 70.9821693068394,
+   "second_products_per_second": 2136.416923966474,
+   "second_stdev": 178.220119882298,
+   "ratio_first_over_second": 0.9446236922083682,
+   "first_wait_p99": 0.025714635848999023,
+   "second_wait_p99": 0.02046036720275879
+  },
+  {
+   "comparison": "sharded_stream x8: nvshmem vs peer transfers (flat, event, depth 0)",
+   "first": "sharded_stream x8 flat/event [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x8 flat/event depth 0 x1 aligned",
+   "first_products_per_second": 1902.5968211847596,
+   "first_stdev": 452.1597977840313,
+   "second_products_per_second": 1858.8045531932648,
+   "second_stdev": 541.1440912581486,
+   "ratio_first_over_second": 1.0235593720255654,
+   "first_wait_p99": 0.05895256996154785,
+   "second_wait_p99": 0.04157066345214844
+  },
+  {
+   "comparison": "sharded_stream x8: nvshmem vs peer transfers (flat, event, depth 1)",
+   "first": "sharded_stream x8 flat/event [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x8 flat/event depth 1 x1 aligned",
+   "first_products_per_second": 1957.1608154247742,
+   "first_stdev": 436.0752729240518,
+   "second_products_per_second": 1822.384955124376,
+   "second_stdev": 368.16957932172676,
+   "ratio_first_over_second": 1.0739557577675458,
+   "first_wait_p99": 0.04543876647949219,
+   "second_wait_p99": 0.045801639556884766
+  },
+  {
+   "comparison": "sharded_stream x8: nvshmem vs peer transfers (param, sync, depth 0)",
+   "first": "sharded_stream x8 param/sync [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x8 param/sync depth 0 x1 aligned",
+   "first_products_per_second": 1851.1042646587155,
+   "first_stdev": 108.71813274772762,
+   "second_products_per_second": 1767.5253387902874,
+   "second_stdev": 144.05054822353557,
+   "ratio_first_over_second": 1.0472858431130783,
+   "first_wait_p99": 0.005294084548950195,
+   "second_wait_p99": 0.005412578582763672
+  },
+  {
+   "comparison": "sharded_stream x8: nvshmem vs peer transfers (param, sync, depth 1)",
+   "first": "sharded_stream x8 param/sync [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x8 param/sync depth 1 x1 aligned",
+   "first_products_per_second": 1959.844299199314,
+   "first_stdev": 116.8167603984782,
+   "second_products_per_second": 1954.3137267891539,
+   "second_stdev": 108.44357673072143,
+   "ratio_first_over_second": 1.0028299306986124,
+   "first_wait_p99": 0.005781650543212891,
+   "second_wait_p99": 0.004686117172241211
+  },
+  {
+   "comparison": "sharded_stream x8: nvshmem vs peer transfers (flat, sync, depth 0)",
+   "first": "sharded_stream x8 flat/sync [nvshmem] depth 0 x1 aligned",
+   "second": "sharded_stream x8 flat/sync depth 0 x1 aligned",
+   "first_products_per_second": 1368.4493203719026,
+   "first_stdev": 210.7481529384082,
+   "second_products_per_second": 1572.5714787471816,
+   "second_stdev": 242.10313835275818,
+   "ratio_first_over_second": 0.8701984862793666,
+   "first_wait_p99": 0.013254880905151367,
+   "second_wait_p99": 0.013882160186767578
+  },
+  {
+   "comparison": "sharded_stream x8: nvshmem vs peer transfers (flat, sync, depth 1)",
+   "first": "sharded_stream x8 flat/sync [nvshmem] depth 1 x1 aligned",
+   "second": "sharded_stream x8 flat/sync depth 1 x1 aligned",
+   "first_products_per_second": 1458.6885670545605,
+   "first_stdev": 127.249037212668,
+   "second_products_per_second": 1461.2781678409583,
+   "second_stdev": 212.45481460379773,
+   "ratio_first_over_second": 0.9982278522711224,
+   "first_wait_p99": 0.012381553649902344,
+   "second_wait_p99": 0.012481689453125
+  },
+  {
+   "comparison": "sharded_stream x8: nvshmem vs peer transfers, 2 workers per device, aligned (param, event)",
+   "first": "sharded_stream x8 param/event [nvshmem] depth 1 x2 aligned",
+   "second": "sharded_stream x8 param/event depth 1 x2 aligned",
+   "first_products_per_second": 2908.477372232429,
+   "first_stdev": 912.8688850554903,
+   "second_products_per_second": 3109.87804649044,
+   "second_stdev": 858.9472935187046,
+   "ratio_first_over_second": 0.9352384012339984,
+   "first_wait_p99": 0.03383922576904297,
+   "second_wait_p99": 0.02328038215637207
+  },
+  {
+   "comparison": "sharded_stream x8: nvshmem vs peer transfers, 2 workers per device, staggered (param, event)",
+   "first": "sharded_stream x8 param/event [nvshmem] depth 1 x2 staggered",
+   "second": "sharded_stream x8 param/event depth 1 x2 staggered",
+   "first_products_per_second": 2720.9392868857603,
+   "first_stdev": 117.29872040909791,
+   "second_products_per_second": 3128.3415259162816,
+   "second_stdev": 351.63272601899547,
+   "ratio_first_over_second": 0.869770536351144,
+   "first_wait_p99": 0.03409743309020996,
+   "second_wait_p99": 0.02646660804748535
+  }
+ ],
+ "rejected": []
+}

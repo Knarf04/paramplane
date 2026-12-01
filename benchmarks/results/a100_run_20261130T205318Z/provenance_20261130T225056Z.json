@@ -1,0 +1,79 @@
+{
+ "git_commit": null,
+ "git_dirty": null,
+ "package_source_sha256": "9dd56f43fb518166ad03fc1b8fc82a6cebd52bff9432122d7333ec6dce2e91c3",
+ "versions": {
+  "python": "3.12.13",
+  "torch": "2.13.0+cu130",
+  "triton": "3.7.1",
+  "transformers": "5.16.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.3.5"
+ },
+ "argv": [
+  "-c"
+ ],
+ "host": "gpuc05.delta.ncsa.illinois.edu",
+ "gpus": [
+  {
+   "index": 0,
+   "name": "NVIDIA A100-SXM4-40GB",
+   "uuid": "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a",
+   "total_bytes": 42405855232
+  },
+  {
+   "index": 1,
+   "name": "NVIDIA A100-SXM4-40GB",
+   "uuid": "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9",
+   "total_bytes": 42405855232
+  },
+  {
+   "index": 2,
+   "name": "NVIDIA A100-SXM4-40GB",
+   "uuid": "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c",
+   "total_bytes": 42405855232
+  },
+  {
+   "index": 3,
+   "name": "NVIDIA A100-SXM4-40GB",
+   "uuid": "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb",
+   "total_bytes": 42405855232
+  },
+  {
+   "index": 4,
+   "name": "NVIDIA A100-SXM4-40GB",
+   "uuid": "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a",
+   "total_bytes": 42405855232
+  },
+  {
+   "index": 5,
+   "name": "NVIDIA A100-SXM4-40GB",
+   "uuid": "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f",
+   "total_bytes": 42405855232
+  },
+  {
+   "index": 6,
+   "name": "NVIDIA A100-SXM4-40GB",
+   "uuid": "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075",
+   "total_bytes": 42405855232
+  },
+  {
+   "index": 7,
+   "name": "NVIDIA A100-SXM4-40GB",
+   "uuid": "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559",
+   "total_bytes": 42405855232
+  }
+ ],
+ "cuda_visible_devices": "0,1,2,3,4,5,6,7",
+ "numeric": {
+  "torch": "2.13.0+cu130",
+  "matmul_tf32": false,
+  "cudnn_tf32": true,
+  "cudnn_enabled": true,
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": false,
+  "float32_matmul_precision": "highest",
+  "autocast": false,
+  "triton_f32_default": null
+ }
+}

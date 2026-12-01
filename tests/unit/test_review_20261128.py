@@ -162,13 +162,17 @@ def test_r4_split_tensors_are_checked_whole(endpoint):
     old = {"x.w": torch.arange(4096, dtype=torch.float32)}
     new = {"x.w": torch.arange(4096, dtype=torch.float32) + 1000}
     man = build_manifest(old, units={"x": ["x.w"]})
-    for placement in (Placement.sharded_stream(["cpu:0", "cpu:1"], slots=2), Placement.shared_resident("cpu")):
+    split = [Placement.sharded_stream(["cpu:0", "cpu:1"], slots=2, layout=lay, delivery=d, min_shard_bytes=64) for lay, d in (("param", "event"), ("flat", "sync"))]
+    for placement in split + [Placement.shared_resident("cpu")]:               # in both layouts each owner holds half of the tensor
         with pytest.raises(BackendUnavailable) as e:
             Service.from_checkpoint(new, placement, manifest=man).start(endpoint)
         assert "checksum" in str(e.value) and not os.path.exists(endpoint + ".json")
-    with Service.from_checkpoint(old, Placement.sharded_stream(["cpu:0", "cpu:1"], slots=2), manifest=man).start(endpoint):
-        with Client.connect(endpoint, device="cpu:1", expected_checkpoint=man.identity) as c, c.use("x") as w:
-            assert not c.verify_unit(w)
+    for placement in split:
+        with Service.from_checkpoint(old, placement, manifest=man).start(endpoint) as svc:
+            assert svc.plan.layout["split_tensors"] == 1
+            with Client.connect(endpoint, device="cpu:1", expected_checkpoint=man.identity) as c, c.use("x") as w:
+                assert not c.verify_unit(w)
+            assert all(o["verify"]["intact"] for o in status(endpoint, verify=True, full=True)["owners"])
 
 
 # ---- R5: connecting, authenticating and answering are all bounded

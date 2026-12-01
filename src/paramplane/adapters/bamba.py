@@ -202,9 +202,8 @@ class Stepper:
         pos = torch.arange(self.pos, self.pos + k, device=m.device)
         n = len(m.kinds)
         for i, kind in enumerate(m.kinds):
-            with client.use(f"layer.{i}") as w:
-                if m.prefetch_depth:
-                    client.prefetch(f"layer.{i + 1}" if i + 1 < n else "head" if want is not None else "embed")
+            nxt = (f"layer.{i + 1}" if i + 1 < n else "head" if want is not None else "embed") if m.prefetch_depth else None
+            with client.use(f"layer.{i}", hint=nxt) as w:
                 p = f"model.layers.{i}."
                 u = m.rms(h, w[p + "input_layernorm.weight"].float(), m.eps)
                 h = h + (self._mamba(i, w, p + "mamba.", u) if kind == "mamba" else self._attn(i, w, p + "self_attn.", u, pos))

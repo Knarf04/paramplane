@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 
 import pytest
 import torch
@@ -13,11 +14,22 @@ from paramplane.adapters import bamba_stepping, module, prefix_units
 from paramplane.errors import CapacityExceeded, IdentityMismatch
 from paramplane.placement import auto
 
-from models import MIXED_UNITS, TIES, UNITS, TinyLM, mixed_tensors, tiny_bamba, tiny_lm
+from models import MIXED_UNITS, TIES, UNITS, TinyLM, big_tensors, mixed_tensors, stall, tiny_bamba, tiny_lm
 
 pytestmark = pytest.mark.cuda
 N = torch.cuda.device_count() if torch.cuda.is_available() else 0
 needs2 = pytest.mark.skipif(N < 2, reason="needs two GPUs")
+needs3 = pytest.mark.skipif(N < 3, reason="needs three GPUs")
+VARIANTS = [("param", "event"), ("flat", "event"), ("param", "sync"), ("flat", "sync")]
+
+
+def _has_nvshmem():
+    from paramplane.backends import transport_available
+    return transport_available("nvshmem") is None
+
+
+# every sharded test runs on both transfer backends; the NVSHMEM cases are skipped where its bindings are not installed
+BACKENDS = ["peer", pytest.param("nvshmem", marks=pytest.mark.skipif(not _has_nvshmem(), reason="needs the nvshmem4py bindings"))]
 
 
 def same(a, b):
@@ -81,11 +93,14 @@ def test_replicated_on_real_gpus(endpoint, tmp_path):
 
 
 @needs2
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("variant", VARIANTS, ids=lambda v: f"{v[0]}-{v[1]}")
 @pytest.mark.parametrize("n_owners", sorted({2, min(N, 3), N} - {0, 1}))
-def test_sharded_across_real_gpus(endpoint, n_owners):
+def test_sharded_across_real_gpus(endpoint, n_owners, variant, backend):
     t = mixed_tensors()
     devs = [f"cuda:{i}" for i in range(n_owners)]
-    with Service.from_checkpoint(t, Placement.sharded_stream(devs, slots=2), units=prefix_units(MIXED_UNITS)).start(endpoint) as svc:
+    pl = Placement.sharded_stream(devs, backend=backend, slots=2, layout=variant[0], delivery=variant[1], min_shard_bytes=64)      # 64: also these small tensors are split
+    with Service.from_checkpoint(t, pl, units=prefix_units(MIXED_UNITS)).start(endpoint) as svc:
         man = svc.manifest
         last = devs[-1]
         with Client.connect(endpoint, device=last) as c:                   # only the last owner has a worker: every other owner is idle
@@ -96,7 +111,10 @@ def test_sharded_across_real_gpus(endpoint, n_owners):
                         assert all(same(w[n], t[n]) for n in w)
                         c.prefetch(order[(i + 1) % len(order)])
         st = status(endpoint, verify=True, full=True)["owners"]
-        assert sum(o["source_bytes"] for o in st) == man.total_bytes and all(o["verify"]["intact"] for o in st)
+        payload = sum(s.nbytes for s in man.tensors.values())
+        assert payload <= sum(o["source_bytes"] for o in st) <= payload + 64 * n_owners * (len(man.tensors) + 1) and all(o["verify"]["intact"] for o in st)
+        assert all(o["layout"]["kind"] == variant[0] and o["delivery"] == variant[1] and o["transport"]["name"] == backend and o["transport"]["one_sided"] for o in st)
+        assert variant[0] == "flat" or all(b > 0 for b in st[-1]["bytes_from"][:min(n_owners, 3)])   # per-parameter shards: bytes came from several owners
         assert all(o["sessions_total"] == 0 and o["bytes_transferred"] == 0 for o in st[:-1])      # peers did nothing per request
         assert st[-1]["peer_bytes"] > 0 and st[-1]["pool"]["prefetch_used"] > 0                    # bytes came across devices
         errs = []
@@ -117,6 +135,7 @@ def test_sharded_across_real_gpus(endpoint, n_owners):
         assert not errs
         st = status(endpoint, verify=True)["owners"]
         assert all(o["verify"]["intact"] and o["pool"]["leases"] == 0 and o["peer_bytes"] > 0 for o in st)
+    assert svc.exitcodes == [0] * n_owners                                 # also the collective teardown of the transfer backend ended normally
 
 
 @needs2
@@ -158,6 +177,8 @@ def test_planner_on_real_devices():
     assert p.placement.mode == "replicated" and len({d.identity for d in p.devices}) == 2 and all(d.identity.startswith("GPU-") and d.free_bytes > 0 for d in p.devices)
     free = min(d.free_bytes for d in p.devices)
     p = auto(m, devs, modes=("sharded_stream",))
+    assert p.placement.mode == "sharded_stream" and p.layout["kind"] == "param" and sum(p.layout["payload_bytes"]) == sum(s.nbytes for s in m.tensors.values())
+    p = auto(m, devs, modes=("sharded_stream",), layout="flat", delivery="sync")
     assert p.placement.mode == "sharded_stream" and sum(d.source_bytes for d in p.devices) == m.total_bytes
     with pytest.raises(CapacityExceeded) as e:
         auto(m, devs, worker_bytes_per_device=free + 1)                    # the declared worker budget does not fit: no mode is invented
@@ -179,3 +200,130 @@ def test_clean_teardown_across_real_gpus(endpoint, tmp_path, capfd, n_owners):
         assert all(o["peer_bytes"] > 0 for o in status(endpoint)["owners"])
     err = capfd.readouterr().err
     assert "Producer process has been terminated" not in err, err[-600:]
+
+
+# ---------------------------------------------------------------------------------------------- event delivery across devices
+def big_service(endpoint, devs, slots=2, layout="param", delivery="event", backend="peer", **options):
+    pl = Placement.sharded_stream(devs, backend=backend, slots=slots, layout=layout, delivery=delivery)
+    return Service.from_checkpoint(big_tensors(), pl, units=prefix_units(["layers.*"]), options=options).start(endpoint)
+
+
+@needs2
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("layout", ["param", "flat"])
+def test_cross_device_transfer_is_published_first_and_read_after_it_completes(endpoint, layout, backend):
+    """The copies come from another GPU. The lease is handed out while they are stalled; the reader's work is ordered after them
+    on its own device; nothing synchronizes a device on the way."""
+    t = big_tensors()
+    with big_service(endpoint, ["cuda:0", "cuda:1"], layout=layout, backend=backend, stall_ops=60):
+        with Client.connect(endpoint, device="cuda:1") as c:
+            with c.use("layers.0") as w:
+                w["layers.0.w"].sum().item()                                   # start-up of the owner's libraries: not judged
+            syncs = status(endpoint)["owners"][1]["device_syncs"]
+            pending = c.stats["ready_pending"]
+            got = {}
+            for u in ("layers.3", "layers.1", "layers.4"):
+                with c.use(u) as w:
+                    got[u] = (w[u + ".w"].clone(), w[u + ".b"].clone())
+            assert c.stats["device_syncs"] == 0 and c.stats["ready_pending"] - pending >= 2
+            st = status(endpoint)["owners"]
+            assert st[1]["published_pending"] >= 2 and st[1]["device_syncs"] == syncs
+            torch.cuda.synchronize("cuda:1")
+            for u, (w_, b_) in got.items():
+                assert w_.device.index == 1 and same(w_, t[u + ".w"]) and same(b_, t[u + ".b"]), u
+            st = status(endpoint, verify=True, full=True)["owners"]
+            assert st[1]["bytes_from"][0] > 0 and st[1]["peer_bytes"] > 0 and st[0]["transfers"] == 0 and all(o["verify"]["intact"] for o in st)
+
+
+@needs2
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_cross_device_overwrite_follows_a_delayed_reader(endpoint, backend):
+    t = big_tensors()
+    with big_service(endpoint, ["cuda:0", "cuda:1"], slots=1, backend=backend):
+        with Client.connect(endpoint, device="cuda:1") as c:
+            side = torch.cuda.Stream(device="cuda:1")
+            got = []
+            for u in ("layers.0", "layers.1", "layers.2"):
+                with c.use(u, streams=[side]) as w:
+                    keep = stall(side, 40, "cuda:1")
+                    with torch.cuda.stream(side):
+                        got.append((u, w[u + ".w"].clone()))
+            with c.use("layers.5") as w:
+                last = w["layers.5.w"].clone()
+            assert c.stats["device_syncs"] == 0
+            torch.cuda.synchronize("cuda:1")
+            assert all(same(v, t[u + ".w"]) for u, v in got) and same(last, t["layers.5.w"])
+            st = status(endpoint)["owners"][1]
+            assert st["deferred_fills"] >= 2 and st["quarantined_slots"] == 0
+
+
+@needs3
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("delivery", ["event", "sync"])
+def test_independent_schedules_with_an_idle_source_owner(endpoint, delivery, backend):
+    """DESIGN.md §17.4: owner 0 and owner 1 serve workers that walk different unit sequences at different rates; owner 2 has no
+    worker and only supplies its shards. No owner acts for another owner's request and no request order is shared."""
+    t = big_tensors(layers=12)
+    pl = Placement.sharded_stream(["cuda:0", "cuda:1", "cuda:2"], backend=backend, slots=2, delivery=delivery)
+    with Service.from_checkpoint(t, pl, units=prefix_units(["layers.*"])).start(endpoint) as svc:
+        units = list(svc.manifest.units)
+        errs, seen = [], {0: [], 1: []}
+        go = threading.Barrier(2)
+
+        def worker(rank, order, pause):
+            try:
+                dev = f"cuda:{rank}"
+                with Client.connect(endpoint, device=dev) as c:
+                    for u in order[:2]:                                         # the first transfers of an owner pay for its start-up: not judged
+                        with c.use(u) as w:
+                            w[u + ".b"].sum().item()
+                    go.wait(timeout=60)                                         # both attached and warm: they run at the same time from here
+                    for k, u in enumerate(order):
+                        with c.use(u, hint=order[(k + 1) % len(order)]) as w:
+                            x = w[u + ".w"].clone()
+                        assert same(x, t[u + ".w"])                             # checked on the host: also paces this worker
+                        seen[rank].append((time.time(), u))
+                        time.sleep(pause)
+            except Exception as e:                                             # pragma: no cover
+                errs.append((rank, repr(e)))
+
+        a = threading.Thread(target=worker, args=(0, units * 3, 0.003))                        # faster, forwards
+        b = threading.Thread(target=worker, args=(1, list(reversed(units)) + units[::2], 0.01))   # slower, another sequence
+        a.start(); b.start(); a.join(); b.join()
+        assert not errs, errs
+        st = status(endpoint, verify=True, full=True)["owners"]
+        assert all(o["verify"]["intact"] for o in st) and st[2]["sessions_total"] == 0 and st[2]["transfers"] == 0      # the idle owner did nothing per request
+        assert st[0]["bytes_from"][2] > 0 and st[1]["bytes_from"][2] > 0 and st[0]["bytes_from"][1] > 0 and st[1]["bytes_from"][0] > 0
+        assert st[0]["transfers"] >= len(units) and st[1]["transfers"] >= len(units)
+        both = sorted([(ts, 0, u) for ts, u in seen[0]] + [(ts, 1, u) for ts, u in seen[1]])
+        assert any(x[1] != y[1] and x[2] != y[2] for x, y in zip(both, both[1:])), str({r: (len(v), round(v[0][0] - both[0][0], 3), round(v[-1][0] - both[0][0], 3)) for r, v in seen.items() if v})   # interleaved in time, on different units
+        assert st[0]["pool"]["leases"] == 0 and st[1]["pool"]["leases"] == 0 and all(o["quarantined_slots"] == 0 for o in st)
+
+
+@needs2
+@pytest.mark.skipif(not _has_nvshmem(), reason="needs the nvshmem4py bindings")
+def test_nvshmem_workers_models_and_clean_teardown(endpoint, tmp_path, capfd):
+    """Workers are ordinary processes outside the NVSHMEM job: they map slots through CUDA IPC as with the peer backend. A model
+    run on shards gathered by NVSHMEM gives the logits of a private copy; the owners leave the job together and exit normally."""
+    ref = tiny_lm()
+    ids = torch.randint(0, 37, (2, 11), generator=torch.Generator().manual_seed(3))
+    want = ref(ids)
+    n = min(N, 4)
+    devs = [f"cuda:{i}" for i in range(n)]
+    pl = Placement.sharded_stream(devs, backend="nvshmem", slots=2, min_shard_bytes=64)
+    with Service.from_checkpoint(ref.state_dict(), pl, units=prefix_units(UNITS), ties=TIES).start(endpoint) as svc:
+        assert svc.cohort["backend"] == "nvshmem" and len({d.source_bytes for d in svc.plan.devices}) == 1      # symmetric: the same allocation on every owner
+        outs = [str(tmp_path / f"n{i}.pt") for i in range(2 * n)]
+        procs = [spawn(endpoint, svc.manifest.identity, o, devs[i % n], passes=3) for i, o in enumerate(outs)]   # two workers per owner
+        assert [p.wait(timeout=300) for p in procs] == [0] * len(procs)
+        for i, o in enumerate(outs):
+            r = torch.load(o)
+            assert r["mode"] == "sharded_stream" and r["rank"] == i % n and float((r["logits"] - want).abs().max()) < 1e-5
+        st = status(endpoint, verify=True, full=True)["owners"]
+        assert all(o["verify"]["intact"] and o["pool"]["leases"] == 0 and o["peer_bytes"] > 0 and o["quarantined_slots"] == 0 and o["transport"]["name"] == "nvshmem" for o in st)
+    assert svc.exitcodes == [0] * n
+    err = capfd.readouterr().err
+    assert "Producer process has been terminated" not in err and "aborting" not in err and "cuda failed" not in err, err[-800:]
+    with pytest.raises(Exception):
+        resolveable = Placement.sharded_stream([devs[0], devs[0]], backend="nvshmem", allow_shared_device=True)
+        Service.from_checkpoint(ref.state_dict(), resolveable, units=prefix_units(UNITS), ties=TIES)        # one PE per physical GPU: refused, not attempted

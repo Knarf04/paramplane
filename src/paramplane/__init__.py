@@ -6,10 +6,11 @@ states and map or stream those weights. See DESIGN.md for the contracts and READ
 from .client import Client, private_reference
 from .errors import (BackendUnavailable, CapacityExceeded, IdentityMismatch, OwnerLost, ParamPlaneError, ProtocolError, StaleGeneration,
                      UnsupportedModel, UnsupportedPrecision)
+from .layout import Layout, build_layout
 from .manifest import Manifest, build_manifest
 from .placement import Placement
 from .service import Service, status, stop
 
-__version__ = "0.1.0"
-__all__ = ["Client", "Service", "Placement", "Manifest", "build_manifest", "private_reference", "status", "stop", "ParamPlaneError", "CapacityExceeded",
+__version__ = "0.2.0"
+__all__ = ["Client", "Service", "Placement", "Manifest", "build_manifest", "Layout", "build_layout", "private_reference", "status", "stop", "ParamPlaneError", "CapacityExceeded",
            "UnsupportedModel", "UnsupportedPrecision", "BackendUnavailable", "IdentityMismatch", "StaleGeneration", "OwnerLost", "ProtocolError"]

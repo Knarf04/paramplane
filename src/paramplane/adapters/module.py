@@ -194,14 +194,12 @@ class AttachedModule:
         def hook(mod, args):
             if unit in self._open:
                 raise UnsupportedModel(f"unit {unit!r} was entered again while in use: recursive use of a boundary is not supported")
-            ctx = self.client.use(unit)
+            ctx = self.client.use(unit, hint=nxt if self.prefetch_depth else None)   # the hint: the next boundary in declared order
             tensors = ctx.__enter__()
             self._open[unit] = (ctx, {t.untyped_storage().data_ptr() for t in tensors.values() if t.numel()})
             for n, t in tensors.items():
                 if n in self._is_param:
                     self._place(n, t)
-            if nxt is not None and self.prefetch_depth:
-                self.client.prefetch(nxt)                            # a hint: the next boundary in declared order
         return hook
 
     def _post(self, unit: str):
