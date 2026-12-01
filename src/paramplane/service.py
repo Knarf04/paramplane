@@ -78,7 +78,7 @@ class Service:
         pipes = []
         for d in plan.devices:
             cfg = {"mode": plan.placement.mode, "rank": d.rank, "n_owners": n, "device": d.device,
-                   "slots": d.slots, "slot_bytes": d.slot_bytes, "endpoint": endpoint, "cohort": cohort_id, "key": key,
+                   "slots": d.slots, "slot_bytes": d.slot_bytes, "staging_bytes": d.staging_bytes, "endpoint": endpoint, "cohort": cohort_id, "key": key,
                    "peer_devices": [x.device for x in plan.devices], "options": self.options}
             if plan.placement.mode == "sharded_stream":
                 cfg.update(layout={"kind": plan.placement.layout, "params": plan.placement.layout_params(), "identity": plan.layout["identity"]},

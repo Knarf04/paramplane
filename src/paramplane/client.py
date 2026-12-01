@@ -89,6 +89,10 @@ class Client:
         self.acquire_times: deque = deque(maxlen=200000)
         self.stats = {"acquires": 0, "acquire_seconds": 0.0, "prefetch_sent": 0, "prefetch_dropped": 0, "device_syncs": 0, "ready_pending": 0, "attached": time.time()}
         if self.streaming:
+            from .layout import build_layout
+            self._layout = build_layout(self.manifest, self.layout["kind"], len(cohort["owners"]), **{k: v for k, v in self.layout["params"].items() if k == "min_shard_bytes"})
+            if self._layout.identity != self.layout["identity"]:
+                raise IdentityMismatch("the source layout built here is not the owner's: the slot layout would not agree")
             self._slots = [self.backend.import_(h, self.device) for h in r["slots"]]
             self._arena = None
             if self.events and self.backend.name != "cpu":
@@ -239,7 +243,7 @@ class Client:
                         be.event_wait(ev, st, alive=self._owner_alive, timeout=(timeout if timeout is not None else 120.0) + 30.0)
             for lease in leases:
                 buf = self._slots[lease["slot"]]
-                out[lease["unit"]] = {p.name: view(buf, p.slot_offset, p.spec) for p in self.manifest.unit_layout(lease["unit"])}
+                out[lease["unit"]] = {p.name: view(buf, p.slot_offset, p.spec) for p in self._layout.slot_layout(lease["unit"])}
             yield out
         except GeneratorExit:                                        # the block was never left: the context object was dropped
             abandoned = True

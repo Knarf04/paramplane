@@ -113,6 +113,17 @@ class CudaIpcBackend:
             torch.cuda.set_stream(torch.cuda.default_stream(dst.device))
             torch.cuda.set_device(prev)
 
+    def split_copy(self, stage: torch.Tensor, dst: torch.Tensor, plan: dict, stream=None) -> None:
+        """The copy-out of a packed unit, enqueued on `stream`: one fused operation from the staging buffer's (owners, block) view
+        to every tensor's place in the slot (FSDP2's `split_with_sizes_copy`)."""
+        rows, S = plan["rows"], plan["row_bytes"]
+        outs = [dst[o:o + n].view(rows, -1) for o, n in plan["outs"]]
+        if stream is None:
+            torch.split_with_sizes_copy(stage[:rows * S].view(rows, S), plan["sizes"], dim=1, out=outs)
+            return
+        with torch.cuda.stream(stream):
+            torch.split_with_sizes_copy(stage[:rows * S].view(rows, S), plan["sizes"], dim=1, out=outs)
+
     def stall(self, stream, amount: float) -> None:
         """Test hook: enqueue `amount` large matrix products on a stream, delaying the work that follows on it."""
         n = int(amount)

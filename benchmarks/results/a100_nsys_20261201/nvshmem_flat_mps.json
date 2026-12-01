@@ -1,0 +1,78 @@
+{
+ "processes_seen": 6,
+ "worker_kernels_total": 35159,
+ "phases": {
+  "resident pass": {
+   "wall": 18.619942,
+   "kernels": 244,
+   "busy": 18.096734,
+   "span": 18.570622,
+   "idle": 0.4848,
+   "o_copies": 0,
+   "o_copy": 0.0,
+   "o_kern": 0,
+   "o_kern_t": 0.0,
+   "instances": 3
+  },
+  "pipelined pass": {
+   "wall": 20.619725,
+   "kernels": 244,
+   "busy": 18.316961,
+   "span": 18.728448,
+   "idle": 0.410591,
+   "o_copies": 3,
+   "o_copy": 4.135801,
+   "o_kern": 0,
+   "o_kern_t": 0.0,
+   "instances": 3
+  },
+  "serial compute 0": {
+   "wall": 4.786576,
+   "kernels": 61,
+   "busy": 4.525848,
+   "span": 4.726392,
+   "idle": 0.200544,
+   "o_copies": 0,
+   "o_copy": 0.0,
+   "o_kern": 0,
+   "o_kern_t": 0.0,
+   "instances": 3
+  },
+  "serial compute 1": {
+   "wall": 4.771719,
+   "kernels": 61,
+   "busy": 4.518905,
+   "span": 4.724471,
+   "idle": 0.198112,
+   "o_copies": 0,
+   "o_copy": 0.0,
+   "o_kern": 0,
+   "o_kern_t": 0.0,
+   "instances": 3
+  },
+  "serial compute 2": {
+   "wall": 4.754336,
+   "kernels": 61,
+   "busy": 4.5134,
+   "span": 4.707096,
+   "idle": 0.193696,
+   "o_copies": 0,
+   "o_copy": 0.0,
+   "o_kern": 0,
+   "o_kern_t": 0.0,
+   "instances": 3
+  },
+  "serial compute 3": {
+   "wall": 4.751029,
+   "kernels": 61,
+   "busy": 4.517272,
+   "span": 4.703416,
+   "idle": 0.188576,
+   "o_copies": 0,
+   "o_copy": 0.0,
+   "o_kern": 0,
+   "o_kern_t": 0.0,
+   "instances": 3
+  }
+ }
+}

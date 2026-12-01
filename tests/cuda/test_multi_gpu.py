@@ -20,7 +20,7 @@ pytestmark = pytest.mark.cuda
 N = torch.cuda.device_count() if torch.cuda.is_available() else 0
 needs2 = pytest.mark.skipif(N < 2, reason="needs two GPUs")
 needs3 = pytest.mark.skipif(N < 3, reason="needs three GPUs")
-VARIANTS = [("param", "event"), ("flat", "event"), ("param", "sync"), ("flat", "sync")]
+VARIANTS = [("param", "event"), ("flat", "event"), ("param", "sync"), ("flat", "sync"), ("packed", "event"), ("packed", "sync"), ("range", "event"), ("range", "sync")]
 
 
 def _has_nvshmem():
@@ -99,7 +99,7 @@ def test_replicated_on_real_gpus(endpoint, tmp_path):
 def test_sharded_across_real_gpus(endpoint, n_owners, variant, backend):
     t = mixed_tensors()
     devs = [f"cuda:{i}" for i in range(n_owners)]
-    pl = Placement.sharded_stream(devs, backend=backend, slots=2, layout=variant[0], delivery=variant[1], min_shard_bytes=64)      # 64: also these small tensors are split
+    pl = Placement.sharded_stream(devs, backend=backend, slots=2, layout=variant[0], delivery=variant[1], **({"min_shard_bytes": 64} if variant[0] == "param" else {}))      # 64: also these small tensors are split
     with Service.from_checkpoint(t, pl, units=prefix_units(MIXED_UNITS)).start(endpoint) as svc:
         man = svc.manifest
         last = devs[-1]
@@ -112,7 +112,8 @@ def test_sharded_across_real_gpus(endpoint, n_owners, variant, backend):
                         c.prefetch(order[(i + 1) % len(order)])
         st = status(endpoint, verify=True, full=True)["owners"]
         payload = sum(s.nbytes for s in man.tensors.values())
-        assert payload <= sum(o["source_bytes"] for o in st) <= payload + 64 * n_owners * (len(man.tensors) + 1) and all(o["verify"]["intact"] for o in st)
+        pad = sum(s.nbytes // (s.shape[0] if s.shape else 1) for s in man.tensors.values() if s.nbytes) * n_owners if variant[0] == "packed" else 0
+        assert payload <= sum(o["source_bytes"] for o in st) <= payload + pad + 64 * n_owners * (len(man.tensors) + 1) and all(o["verify"]["intact"] for o in st)
         assert all(o["layout"]["kind"] == variant[0] and o["delivery"] == variant[1] and o["transport"]["name"] == backend and o["transport"]["one_sided"] for o in st)
         assert variant[0] == "flat" or all(b > 0 for b in st[-1]["bytes_from"][:min(n_owners, 3)])   # per-parameter shards: bytes came from several owners
         assert all(o["sessions_total"] == 0 and o["bytes_transferred"] == 0 for o in st[:-1])      # peers did nothing per request
@@ -210,7 +211,7 @@ def big_service(endpoint, devs, slots=2, layout="param", delivery="event", backe
 
 @needs2
 @pytest.mark.parametrize("backend", BACKENDS)
-@pytest.mark.parametrize("layout", ["param", "flat"])
+@pytest.mark.parametrize("layout", ["param", "flat", "packed", "range"])
 def test_cross_device_transfer_is_published_first_and_read_after_it_completes(endpoint, layout, backend):
     """The copies come from another GPU. The lease is handed out while they are stalled; the reader's work is ordered after them
     on its own device; nothing synchronizes a device on the way."""
@@ -236,10 +237,11 @@ def test_cross_device_transfer_is_published_first_and_read_after_it_completes(en
 
 
 @needs2
+@pytest.mark.parametrize("layout", ["param", "packed", "range"])
 @pytest.mark.parametrize("backend", BACKENDS)
-def test_cross_device_overwrite_follows_a_delayed_reader(endpoint, backend):
+def test_cross_device_overwrite_follows_a_delayed_reader(endpoint, backend, layout):
     t = big_tensors()
-    with big_service(endpoint, ["cuda:0", "cuda:1"], slots=1, backend=backend):
+    with big_service(endpoint, ["cuda:0", "cuda:1"], slots=1, backend=backend, layout=layout):
         with Client.connect(endpoint, device="cuda:1") as c:
             side = torch.cuda.Stream(device="cuda:1")
             got = []
@@ -258,13 +260,14 @@ def test_cross_device_overwrite_follows_a_delayed_reader(endpoint, backend):
 
 
 @needs3
+@pytest.mark.parametrize("layout", ["param", "packed", "range"])
 @pytest.mark.parametrize("backend", BACKENDS)
 @pytest.mark.parametrize("delivery", ["event", "sync"])
-def test_independent_schedules_with_an_idle_source_owner(endpoint, delivery, backend):
+def test_independent_schedules_with_an_idle_source_owner(endpoint, delivery, backend, layout):
     """DESIGN.md §17.4: owner 0 and owner 1 serve workers that walk different unit sequences at different rates; owner 2 has no
     worker and only supplies its shards. No owner acts for another owner's request and no request order is shared."""
     t = big_tensors(layers=12)
-    pl = Placement.sharded_stream(["cuda:0", "cuda:1", "cuda:2"], backend=backend, slots=2, delivery=delivery)
+    pl = Placement.sharded_stream(["cuda:0", "cuda:1", "cuda:2"], backend=backend, slots=2, delivery=delivery, layout=layout)
     with Service.from_checkpoint(t, pl, units=prefix_units(["layers.*"])).start(endpoint) as svc:
         units = list(svc.manifest.units)
         errs, seen = [], {0: [], 1: []}

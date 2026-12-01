@@ -77,9 +77,11 @@ class PeerTransport:
         return self._streams[k]
 
     # ---- materialization
-    def materialize(self, slot: int, dst, copies, after=(), stall: float = 0.0):
+    def materialize(self, slot: int, dst, copies, after=(), stall: float = 0.0, stage=None, split: dict | None = None):
         """Submit the copies that reconstruct a unit in `dst` and return the completion token of all of them. `after`: events that
-        must complete on the device before the slot may be written."""
+        must complete on the device before the slot may be written. With `split` (a packed layout) the copies land in `stage`
+        and one fused copy-out, ordered after all of them, writes the slot."""
+        target = stage if split is not None else dst
         be = self.backend
         join = self._stream(slot, None)
         by: dict[int, list] = {}
@@ -96,7 +98,7 @@ class PeerTransport:
             if stall and first:
                 be.stall(st, stall)
             first = False
-            self._copy(slot, rank, dst, cs, st)
+            self._copy(slot, rank, target, cs, st)
             if st is not join:
                 j = be.event_new(self.device, interprocess=False)
                 be.event_record(j, st)
@@ -104,7 +106,12 @@ class PeerTransport:
                 be.event_free(j)
         if stall and first:
             be.stall(join, stall)
+        if split is not None:
+            self._split(stage, dst, split, join)                     # on the readiness stream, which now waits for every transfer
         return self.barrier(slot)
+
+    def _split(self, stage, dst, split: dict, stream) -> None:
+        self.backend.split_copy(stage, dst, split, stream)
 
     def barrier(self, slot: int):
         """A token that completes after everything submitted for the slot so far (also used when a submission failed half-way)."""

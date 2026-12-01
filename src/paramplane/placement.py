@@ -33,7 +33,9 @@ class Placement:
     buffer_bytes_per_device: int | None = None   # sharded_stream: slot pool budget B_g
     slots: int | None = None                     # sharded_stream: number of slots (default: as many as the budget holds, at least 2)
     allow_shared_device: bool = False            # tests only: several owners on one physical device
-    layout: str = "param"                        # sharded_stream: source layout, "param" (per-parameter shards) or "flat" (byte ranges)
+    layout: str = "param"                        # sharded_stream: source layout, "param" (per-parameter shards), "packed" (FSDP2-style: one
+                                                 # block per owner and unit, a staging buffer, one copy-out), "range" (each unit cut into
+                                                 # one direct contiguous range per owner) or "flat" (byte ranges of the whole checkpoint)
     delivery: str = "event"                      # sharded_stream: "event" (asynchronous, event-ordered) or "sync" (device synchronization)
     min_shard_bytes: int = MIN_SHARD_BYTES       # layout "param": smaller tensors are kept whole on one owner
 
@@ -95,18 +97,22 @@ def pieces(offset: int, nbytes: int, ranges: list[tuple[int, int]]) -> list[tupl
     return out
 
 
-def slot_plan(manifest: Manifest, placement: Placement) -> tuple[int, int]:
-    """(number of slots, bytes per slot) of a sharded owner's materialization pool. The largest unit must fit one slot."""
+def slot_plan(manifest: Manifest, placement: Placement, layout=None) -> tuple[int, int, int]:
+    """(number of slots, bytes per slot, staging bytes per slot) of a sharded owner's materialization pool. The largest unit must
+    fit one slot; a layout that stages its transfers (packed) needs a staging buffer per slot, charged to the same budget."""
     if not manifest.units:
         raise UnsupportedModel("sharded_stream needs units: the tensors each execution boundary uses")
-    slot = max(manifest.max_unit_bytes(), ALIGN)
+    layout = layout if layout is not None else placement.build_layout(manifest)
+    slot = max(layout.max_unit_bytes() if layout is not None else manifest.max_unit_bytes(), ALIGN)
+    stage = layout.max_staging_bytes() if layout is not None else 0
     budget = placement.buffer_bytes_per_device
-    n = placement.slots if placement.slots is not None else (max(2, budget // slot) if budget is not None else 2)
+    n = placement.slots if placement.slots is not None else (max(2, budget // (slot + stage)) if budget is not None else 2)
     if n < 1:
         raise CapacityExceeded("the slot pool needs at least one slot")
-    if budget is not None and n * slot > budget:
-        raise CapacityExceeded(f"{n} slots of {slot} bytes (the largest unit) exceed the buffer budget of {budget} bytes per device")
-    return n, slot
+    if budget is not None and n * (slot + stage) > budget:
+        raise CapacityExceeded(f"{n} slots of {slot} bytes (the largest unit)" + (f" with {stage} bytes of staging each" if stage else "")
+                               + f" exceed the buffer budget of {budget} bytes per device")
+    return n, slot, stage
 
 
 @dataclass
@@ -118,6 +124,7 @@ class DevicePlan:
     source_bytes: int
     slots: int
     slot_bytes: int
+    staging_bytes: int                           # per slot: the staging buffer of a packed layout (0 otherwise)
     worker_bytes: int
     required_bytes: int
     free_bytes: int | None
@@ -163,8 +170,8 @@ def resolve(manifest: Manifest, placement: Placement, worker_bytes_per_device: i
         why = transport_available(placement.backend)
         if why is not None:
             raise BackendUnavailable(why)
-        nslots, slot = slot_plan(manifest, placement)
         layout = placement.build_layout(manifest)
+        nslots, slot, stage = slot_plan(manifest, placement, layout)
         ranges = layout.ranges if layout.ranges is not None else [None] * n
         sizes = layout.owner_bytes
         if placement.backend == "nvshmem":
@@ -174,15 +181,15 @@ def resolve(manifest: Manifest, placement: Placement, worker_bytes_per_device: i
     else:
         ranges = [(0, W)] * n
         sizes = [W] * n
-        nslots, slot = 0, 0
+        nslots, slot, stage = 0, 0, 0
     plans = []
     for rank, (d, ident, free) in enumerate(zip(devs, idents, frees)):
         src = sizes[rank]
-        need = src + nslots * slot + worker_bytes_per_device + overhead_bytes
+        need = src + nslots * (slot + stage) + worker_bytes_per_device + overhead_bytes
         if free is not None and need > free:
-            raise CapacityExceeded(f"{placement.mode} on {d} ({ident}) needs {need} bytes (source {src}, slots {nslots} x {slot}, "
+            raise CapacityExceeded(f"{placement.mode} on {d} ({ident}) needs {need} bytes (source {src}, slots {nslots} x {slot} + staging {stage}, "
                                    f"workers {worker_bytes_per_device}, overhead {overhead_bytes}) but {free} are free")
-        plans.append(DevicePlan(d, ident, rank, ranges[rank], src, nslots, slot, worker_bytes_per_device, need, free))
+        plans.append(DevicePlan(d, ident, rank, ranges[rank], src, nslots, slot, stage, worker_bytes_per_device, need, free))
     return Plan(placement, plans, W, [f"explicit mode {placement.mode}"], layout.summary() if layout is not None else None)
 
 

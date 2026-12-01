@@ -135,6 +135,15 @@ class CpuBackend:
                 dst[c.dst:c.dst + c.nbytes].copy_(src[c.src:c.src + c.nbytes])
         run() if stream is None else stream.submit(run)
 
+    def split_copy(self, stage: torch.Tensor, dst: torch.Tensor, plan: dict, stream=None) -> None:
+        """The copy-out of a packed unit: one fused operation from the staging buffer's (owners, block) view to every tensor's
+        place in the slot (FSDP2's `split_with_sizes_copy`)."""
+        rows, S = plan["rows"], plan["row_bytes"]
+
+        def run():
+            torch.split_with_sizes_copy(stage[:rows * S].view(rows, S), plan["sizes"], dim=1, out=[dst[o:o + n].view(rows, -1) for o, n in plan["outs"]])
+        run() if stream is None else stream.submit(run)
+
     def stall(self, stream, amount: float) -> None:
         """Test hook: delay the work that follows on a stream by `amount` seconds."""
         if amount:

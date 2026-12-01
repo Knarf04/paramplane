@@ -1,0 +1,77 @@
+MPS: off
+computation alone (many small kernels): 4.91 ms [4.91..4.93]
+one remote copy (whole unit): transfer alone 2.05 ms | with the computation: computation 5.35 ms (+0.44), transfer 2.35 ms, both done after 5.37 ms [5.25..5.60] | added to the computation alone 0.45 ms | serial sum 6.96 ms
+direct: 3 remote quarters + 1 local quarter: transfer alone 1.66 ms | with the computation: computation 5.48 ms (+0.56), transfer 2.51 ms, both done after 5.49 ms [5.47..5.72] | added to the computation alone 0.58 ms | serial sum 6.57 ms
+packed: the same quarters to staging + copy-out: transfer alone 2.52 ms | with the computation: computation 6.73 ms (+1.82), transfer 5.81 ms, both done after 6.74 ms [6.59..7.07] | added to the computation alone 1.83 ms | serial sum 7.43 ms
+per-parameter: 21 remote + 7 local pieces: transfer alone 2.22 ms | with the computation: computation 6.27 ms (+1.36), transfer 7.95 ms, both done after 8.01 ms [7.85..8.17] | added to the computation alone 3.10 ms | serial sum 7.13 ms
+/usr/bin/nvidia-cuda-mps-control
+      8 Default
+MPS control daemon: 939934 
+MPS: on
+computation alone (many small kernels): 4.90 ms [4.90..5.00]
+one remote copy (whole unit): transfer alone 2.05 ms | with the computation: computation 5.18 ms (+0.28), transfer 2.09 ms, both done after 5.20 ms [5.18..5.24] | added to the computation alone 0.30 ms | serial sum 6.95 ms
+direct: 3 remote quarters + 1 local quarter: transfer alone 1.66 ms | with the computation: computation 5.34 ms (+0.44), transfer 1.73 ms, both done after 5.36 ms [5.32..5.54] | added to the computation alone 0.46 ms | serial sum 6.56 ms
+packed: the same quarters to staging + copy-out: transfer alone 2.53 ms | with the computation: computation 6.11 ms (+1.21), transfer 2.66 ms, both done after 6.12 ms [6.10..6.33] | added to the computation alone 1.22 ms | serial sum 7.43 ms
+per-parameter: 21 remote + 7 local pieces: transfer alone 2.24 ms | with the computation: computation 5.33 ms (+0.42), transfer 2.29 ms, both done after 5.34 ms [5.30..5.59] | added to the computation alone 0.44 ms | serial sum 7.14 ms
+resident: 4 layers in 18.259 ms (block of 64 tokens)
+
+peer, param layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531     28        1.880       4.640                0.41
+  1        mamba        531     28        1.965       4.644                0.42
+  2        mamba        531     24        1.960       4.641                0.42
+  3        mamba        531     25        1.972       4.643                0.42
+  total                2124    105        7.776      18.567                0.42
+  serial sum 26.344 ms | pipelined 21.354 ms | resident 18.259 ms | device-wide synchronizations by the package: 0
+
+peer, flat layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      1        0.988       4.633                0.21
+  1        mamba        531      1        0.983       4.644                0.21
+  2        mamba        531      1        2.232       4.639                0.48
+  3        mamba        531      2        2.310       4.642                0.50
+  total                2124      5        6.514      18.557                0.35
+  serial sum 25.071 ms | pipelined 20.586 ms | resident 18.259 ms | device-wide synchronizations by the package: 0
+
+peer, packed layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      5        2.642       4.639                0.57
+  1        mamba        531      5        2.715       4.636                0.59
+  2        mamba        531      5        2.684       4.635                0.58
+  3        mamba        531      5        2.694       4.645                0.58
+  total                2124     20       10.735      18.554                0.58
+  serial sum 29.289 ms | pipelined 24.495 ms | resident 18.259 ms | device-wide synchronizations by the package: 0
+
+nvshmem, param layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531     28        1.999       4.636                0.43
+  1        mamba        531     28        2.043       4.635                0.44
+  2        mamba        531     24        2.150       4.637                0.46
+  3        mamba        531     25        2.088       4.639                0.45
+  total                2124    105        8.279      18.548                0.45
+  serial sum 26.827 ms | pipelined 21.565 ms | resident 18.259 ms | device-wide synchronizations by the package: 0
+
+nvshmem, flat layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      1        1.006       4.644                0.22
+  1        mamba        531      1        1.029       4.641                0.22
+  2        mamba        531      1        2.246       4.649                0.48
+  3        mamba        531      2        2.306       4.643                0.50
+  total                2124      5        6.587      18.577                0.35
+  serial sum 25.164 ms | pipelined 20.450 ms | resident 18.259 ms | device-wide synchronizations by the package: 0
+
+nvshmem, packed layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      5        2.822       4.638                0.61
+  1        mamba        531      5        2.841       4.644                0.61
+  2        mamba        531      5        2.847       4.637                0.61
+  3        mamba        531      5        2.833       4.648                0.61
+  total                2124     20       11.344      18.568                0.61
+  serial sum 29.912 ms | pipelined 24.479 ms | resident 18.259 ms | device-wide synchronizations by the package: 0
+MPS servers while running: 1
+after quit: control 0, server 0
+[2026-12-01 02:05:20.160 Control 939934] NEW UI
+[2026-12-01 02:05:20.160 Control 939934] Cmd:quit
+[2026-12-01 02:05:20.160 Control 939934] Try shutting down server 940079, backoff is disabled
+[2026-12-01 02:05:21.142 Control 939934] Server 940079 exited with status 0
+[2026-12-01 02:05:21.142 Control 939934] Exit with status 0

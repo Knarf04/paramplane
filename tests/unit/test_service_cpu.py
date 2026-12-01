@@ -25,10 +25,10 @@ def start(endpoint, placement, **options):
     return Service.from_checkpoint(mixed_tensors(), placement, units=UNITS, options=options).start(endpoint)
 
 
-VARIANTS = [("param", "event"), ("flat", "sync"), ("flat", "event"), ("param", "sync")]
+VARIANTS = [("param", "event"), ("flat", "sync"), ("packed", "event"), ("range", "event"), ("flat", "event"), ("param", "sync"), ("packed", "sync"), ("range", "sync")]
 
 
-@pytest.fixture(params=VARIANTS[:2], ids=lambda v: f"{v[0]}-{v[1]}")
+@pytest.fixture(params=VARIANTS[:4], ids=lambda v: f"{v[0]}-{v[1]}")
 def variant(request):
     """The new default (per-parameter shards, event delivery) and the first version's path (byte ranges, synchronous)."""
     return request.param
@@ -41,7 +41,7 @@ def every_variant(request):
 
 def sharded(devices, variant, **kw):
     """A sharded placement of the test checkpoint; min_shard_bytes=64 makes the per-parameter layout split its (small) tensors."""
-    return Placement.sharded_stream(devices, layout=variant[0], delivery=variant[1], min_shard_bytes=64, **kw)
+    return Placement.sharded_stream(devices, layout=variant[0], delivery=variant[1], **({"min_shard_bytes": 64} if variant[0] == "param" else {}), **kw)
 
 
 def test_shared_resident(endpoint):
@@ -105,7 +105,9 @@ def test_sharded_reconstruction_any_order_and_idle_owner(endpoint, every_variant
         assert st[0]["bytes_transferred"] == 0 and st[2]["peer_bytes"] > 0             # owners 0 and 1 did nothing per request (one-sided reads)
         assert all(o["verify"]["intact"] and o["layout"]["kind"] == every_variant[0] and o["delivery"] == every_variant[1] for o in st)
         payload = sum(s.nbytes for s in man.tensors.values())
-        assert payload <= sum(o["source_bytes"] for o in st) <= payload + 64 * 3 * (len(man.tensors) + 1)   # every byte stored once; only alignment padding on top
+        pad = sum(s.nbytes // (s.shape[0] if s.shape else 1) for s in man.tensors.values() if s.nbytes) * 3 if every_variant[0] == "packed" else 0
+        assert payload <= sum(o["source_bytes"] for o in st) <= payload + pad + 64 * 3 * (len(man.tensors) + 1)   # every byte stored once; only padding on top
+        assert (st[2]["staging_bytes"] > 0) == (every_variant[0] == "packed")
         assert sum(st[2]["bytes_from"]) == st[2]["bytes_transferred"] and all(b > 0 for b in st[2]["bytes_from"])     # this owner drew from every owner
         if every_variant[0] == "flat":
             assert sum(o["source_bytes"] for o in st) == man.total_bytes and [o["source_range"][0] for o in st] == sorted(o["source_range"][0] for o in st)

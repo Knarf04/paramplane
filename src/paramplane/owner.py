@@ -99,6 +99,7 @@ class Owner:
         self.stopped = threading.Event()
         self.pool = Pool(cfg["slots"]) if self.streaming else None
         self.slot_bufs: list[torch.Tensor] = []
+        self.stage_bufs: list = []
         self.piece_checks: dict[str, tuple[int, int]] = {}
         self.stats = {"sessions_total": 0, "bytes_transferred": 0, "peer_bytes": 0, "fill_seconds": 0.0, "quarantined_slots": 0, "device_syncs": 0,
                       "transfers": 0, "copies": 0, "published_pending": 0, "published_complete": 0, "starvation_holds": 0, "credit_refusals": 0,
@@ -160,6 +161,8 @@ class Owner:
         if self.streaming:
             self.transport.attach_local(arena)
             self.slot_bufs = [self.backend.alloc(self.cfg["slot_bytes"], self.device) for _ in range(self.cfg["slots"])]
+            # packed layout: a staging buffer per slot (never mapped by a worker), where the transfers land before the copy-out
+            self.stage_bufs = [self.backend.alloc(self.cfg["staging_bytes"], self.device) if self.cfg.get("staging_bytes") else None for _ in range(self.cfg["slots"])]
             self.executor = ThreadPoolExecutor(max_workers=int(self.opt["transfer_threads"]), thread_name_prefix="paramplane-transfer")
             if self.events:
                 self.pump_thread = threading.Thread(target=self._pump, daemon=True, name="paramplane-pump")
@@ -276,6 +279,7 @@ class Owner:
         if self.streaming:
             self.transport.close()
         self.slot_bufs = []
+        self.stage_bufs = []
         self.arena = None
         self.backend.close()
 
@@ -545,7 +549,7 @@ class Owner:
                 time.sleep(float(self.opt["fill_delay"]))
             if self.lost is not None:
                 raise OwnerLost(self.lost)
-            token = self.transport.materialize(index, self.slot_bufs[index], self.layout.unit_copies(unit))
+            token = self.transport.materialize(index, self.slot_bufs[index], self.layout.unit_copies(unit), stage=self.stage_bufs[index], split=self.layout.staging(unit))
             self.stats["device_syncs"] += 1
             self.transport.drain()                                   # readiness: the slot's bytes are final on this device
             self.backend.event_free(token)
@@ -575,7 +579,8 @@ class Owner:
                 raise OwnerLost(self.lost)
             stall = float(self.opt["fill_delay"]) if be.name == "cpu" else float(self.opt["stall_ops"])
             try:
-                ready = self.transport.materialize(f.slot, self.slot_bufs[f.slot], self.layout.unit_copies(f.unit), after=own, stall=stall)
+                ready = self.transport.materialize(f.slot, self.slot_bufs[f.slot], self.layout.unit_copies(f.unit), after=own, stall=stall,
+                                                   stage=self.stage_bufs[f.slot], split=self.layout.staging(f.unit))
             except BaseException:
                 ready = self.transport.barrier(f.slot)               # whatever was enqueued still owns the slot until it completes
                 raise
@@ -855,6 +860,7 @@ class Owner:
         if self.pool is not None:
             with self.lock:
                 st["slot_bytes"] = self.cfg["slot_bytes"]
+                st["staging_bytes"] = self.cfg.get("staging_bytes", 0)
                 st["pool"] = self.pool.describe()
                 st["delivery"] = self.delivery
                 st["layout"] = {"kind": self.layout.kind, "identity": self.layout.identity, "params": self.layout.params}

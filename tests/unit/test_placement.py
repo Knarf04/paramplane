@@ -35,6 +35,12 @@ def test_explicit_modes_are_strict():
     p = resolve(m, Placement.sharded_stream(["cpu:0", "cpu:1"]))                # the default: per-parameter shards, event delivery
     assert p.layout["kind"] == "param" and p.placement.delivery == "event" and all(d.source_range is None for d in p.devices)
     assert [d.source_bytes for d in p.devices] == p.layout["owner_bytes"] and sum(p.layout["payload_bytes"]) == sum(s.nbytes for s in m.tensors.values())
+    p = resolve(m, Placement.sharded_stream(["cpu:0", "cpu:1"], layout="packed"))            # FSDP2-shaped: a staging buffer per slot, in the plan
+    d = p.devices[0]
+    assert p.layout["kind"] == "packed" and d.staging_bytes == p.layout["staging_bytes"] > 0 and d.slot_bytes >= m.max_unit_bytes()
+    assert d.required_bytes == d.source_bytes + d.slots * (d.slot_bytes + d.staging_bytes) and len({x.source_bytes for x in p.devices}) == 1
+    with pytest.raises(CapacityExceeded):
+        resolve(m, Placement.sharded_stream(["cpu:0", "cpu:1"], layout="packed", slots=2, buffer_bytes_per_device=2 * d.slot_bytes))   # the budget must also hold the staging
     with pytest.raises(UnsupportedModel):
         Placement.sharded_stream(["cpu:0", "cpu:1"], layout="diagonal")
     with pytest.raises(UnsupportedModel):

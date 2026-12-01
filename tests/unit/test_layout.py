@@ -41,13 +41,19 @@ def owner_buffers(man, lay, tensors):
 
 
 def materialize(man, lay, bufs, unit, junk=0xAB):
-    slot = np.full(max(man.max_unit_bytes(), ALIGN), junk, dtype=np.uint8)       # a reused slot holds old bytes
+    slot = np.full(max(lay.max_unit_bytes(), ALIGN), junk, dtype=np.uint8)       # a reused slot holds old bytes
+    st = lay.staging(unit)
+    target = slot if st is None else np.full(max(lay.max_staging_bytes(), 1), junk ^ 0xFF, dtype=np.uint8)     # and so does a reused staging buffer
     for c in lay.unit_copies(unit):
-        slot[c.dst:c.dst + c.nbytes] = bufs[c.rank][c.src:c.src + c.nbytes]
+        target[c.dst:c.dst + c.nbytes] = bufs[c.rank][c.src:c.src + c.nbytes]
+    if st is not None:                                                           # the copy-out, as the backends do it
+        stage = torch.from_numpy(target)[:st["rows"] * st["row_bytes"]].view(st["rows"], st["row_bytes"])
+        out = torch.from_numpy(slot)
+        torch.split_with_sizes_copy(stage, st["sizes"], dim=1, out=[out[o:o + n].view(st["rows"], -1) for o, n in st["outs"]])
     return slot
 
 
-@pytest.mark.parametrize("kind,params", [("flat", {}), ("param", {}), ("param", {"min_shard_bytes": 0}), ("param", {"min_shard_bytes": 64})])
+@pytest.mark.parametrize("kind,params", [("flat", {}), ("param", {}), ("param", {"min_shard_bytes": 0}), ("param", {"min_shard_bytes": 64}), ("packed", {}), ("range", {})])
 @pytest.mark.parametrize("n", [1, 2, 3, 5, 8])
 def test_exact_reconstruction_of_every_unit(kind, params, n):
     for tensors, units in ((edge_tensors(), EDGE_UNITS), (mixed_tensors(), MIXED_UNITS)):
@@ -57,25 +63,32 @@ def test_exact_reconstruction_of_every_unit(kind, params, n):
         assert lay.n == n and len(lay.owner_bytes) == n
         payload = sum(s.nbytes for s in man.tensors.values())
         assert sum(p.nbytes for name in man.tensors for p in lay.pieces(name)) == payload         # every byte once: nothing replicated, ties stored once
-        assert payload <= sum(lay.owner_bytes) <= payload + ALIGN * (len(man.tensors) * n + n)      # only alignment padding on top
+        rows_pad = sum((s.nbytes // (s.shape[0] if s.shape else 1)) * n for s in man.tensors.values() if s.nbytes) if kind == "packed" else 0     # FSDP2's padding: under one row per owner and tensor
+        assert payload <= sum(lay.owner_bytes) <= payload + rows_pad + ALIGN * (len(man.tensors) * n + n)      # only padding on top
         bufs = owner_buffers(man, lay, tensors)
         for unit in man.units:
             slot = materialize(man, lay, bufs, unit)
-            for placed in man.unit_layout(unit):
+            assert {p.name for p in lay.slot_layout(unit)} == set(man.units[unit]) and lay.unit_bytes(unit) <= lay.max_unit_bytes()
+            for placed in lay.slot_layout(unit):
                 got = slot[placed.slot_offset:placed.slot_offset + placed.spec.nbytes]
                 want = tensor_bytes(tensors[placed.name])
                 assert np.array_equal(got, want), (kind, n, unit, placed.name)
                 back = torch.from_numpy(got.copy()).view(placed.spec.torch_dtype).reshape(placed.spec.shape) if placed.spec.nbytes else None
                 assert back is None or (back.dtype == tensors[placed.name].dtype and torch.equal(back, tensors[placed.name]))   # stored dtype, exact values
             assert sum(c.payload for c in lay.unit_copies(unit)) == sum(p.spec.nbytes for p in {q.spec.name: q for q in man.unit_layout(unit)}.values())
+            if kind == "packed" and lay.staging(unit):                             # FSDP2's shape: one transfer per source owner (one more where a tied tensor lives elsewhere), one copy-out
+                tied_elsewhere = any(man.canonical(nm).name != nm and man.canonical(nm).name not in man.units[unit] for nm in man.units[unit])
+                assert len(lay.unit_copies(unit)) == n * (2 if tied_elsewhere and len({man.canonical(x).name for x in man.units[unit]}) > 1 else 1)
+                st = lay.staging(unit)
+                assert all(c.nbytes <= st["row_bytes"] for c in lay.unit_copies(unit)) and sum(st["sizes"]) == st["row_bytes"] and st["rows"] == n
 
 
 def test_param_layout_follows_dtensor_shard_semantics():
     dt = pytest.importorskip("torch.distributed.tensor")
     tensors = edge_tensors()
     man = build_manifest(tensors, units=prefix_units(EDGE_UNITS))
-    for n in (2, 3, 4, 7):
-        lay = build_layout(man, "param", n, min_shard_bytes=0)
+    for n, kind in [(n, k) for n in (2, 3, 4, 7) for k in ("param", "packed")]:
+        lay = build_layout(man, kind, n, **({"min_shard_bytes": 0} if kind == "param" else {}))
         bufs = owner_buffers(man, lay, tensors)
         for name, spec in man.tensors.items():
             t = tensors[name] if spec.shape else tensors[name].reshape(1)                          # a scalar is one row
@@ -183,3 +196,61 @@ def test_native_layout_equals_a_real_dtensor_mesh(tmp_path):
     if any("RuntimeError" in e and ("gloo" in e.lower() or "connect" in e.lower()) for e in errs):
         pytest.skip("the gloo process group did not form on this host")
     assert codes == [0] * n, errs
+
+
+def test_packed_layout_is_fsdp2_shaped():
+    """Equal padded shards in one block per owner at one offset on every owner; a unit costs owners + 1 device operations whatever
+    its number of tensors; the slot holds padded tensors and the staging buffer is accounted for."""
+    tensors = edge_tensors()
+    man = build_manifest(tensors, units=prefix_units(EDGE_UNITS))
+    for n in (2, 3, 4, 8):
+        lay = build_layout(man, "packed", n)
+        check(lay)
+        assert len(set(lay.owner_bytes)) == 1                                                     # symmetric: every owner stores the same number of bytes
+        for name, spec in man.tensors.items():
+            rows = spec.shape[0] if spec.shape else 1
+            assert lay.pad[name] == (0 if not spec.nbytes else -(-rows // n) * (spec.nbytes // rows))   # ceil(rows / n) rows: FSDP2's padded shard
+            assert all(p.local == lay.at[name] for p in lay.pieces(name))                         # the same offset on every owner
+        s = lay.summary()
+        assert s["max_copies_per_unit"] <= 2 * n + 1 and s["staging_bytes"] == lay.max_staging_bytes() > 0 and s["max_unit_bytes"] >= man.max_unit_bytes()
+        blk = lay.unit_copies("blk.1")
+        assert len(blk) == n and [c.rank for c in blk] == list(range(n)) and len({c.src for c in blk}) == 1 and len({c.nbytes for c in blk}) == 1
+        assert [c.dst for c in blk] == [r * lay.staging("blk.1")["row_bytes"] for r in range(n)]   # [owner 0's block][owner 1's block]...
+        par = build_layout(man, "param", n, min_shard_bytes=0)
+        assert len(par.unit_copies("blk.1")) > len(blk) or n == 1                                  # against one transfer per (tensor, owner)
+    assert build_layout(man, "packed", 4).identity != build_layout(man, "param", 4, min_shard_bytes=0).identity
+    with pytest.raises(UnsupportedModel):
+        build_layout(man, "packed", 4, min_shard_bytes=0)
+    doc = json.loads(build_layout(man, "packed", 4).to_json())
+    assert doc["kind"] == "packed" and [p["rows"] for p in doc["tensors"]["blk.0.w"]["pieces"]] == [[0, 3], [3, 6], [6, 9], [9, 10]]
+
+
+def test_range_layout_is_one_direct_copy_per_owner_and_unit():
+    """Direct per-unit range placement: each unit's bytes cut into one contiguous range per owner, copied straight to their place;
+    no staging; a tied tensor stays with its first unit; the owners hold balanced shares of every (large enough) unit."""
+    g = torch.Generator().manual_seed(2)
+    emb = torch.randn(300, 64, generator=g).half()
+    tensors = {"emb.weight": emb, "head.weight": emb, "head.bias": torch.randn(300, generator=g)}
+    for i in range(3):
+        tensors.update({f"blk.{i}.a": torch.randn(96, 40, generator=g).half(), f"blk.{i}.b": torch.randn(41, generator=g), f"blk.{i}.c": torch.randn(7, 9, 5, generator=g).double(),
+                        f"blk.{i}.n": torch.tensor(i, dtype=torch.int64)})
+    man = build_manifest(tensors, units=prefix_units(["emb", "blk.*", "head"]))
+    for n in (2, 3, 4, 8):
+        lay = build_layout(man, "range", n)
+        check(lay)
+        assert lay.staging("blk.1") is None and lay.max_staging_bytes() == 0 and lay.max_unit_bytes() == man.max_unit_bytes()
+        assert lay.slot_layout("blk.1") == man.unit_layout("blk.1")                                # the ordinary slot: tensors are plain views
+        for u in ("emb", "blk.0", "blk.1", "blk.2"):
+            cs = lay.unit_copies(u)
+            assert len(cs) == n and [c.rank for c in cs] == list(range(n))                          # one direct copy per source owner
+            assert all(a.dst + a.nbytes <= b.dst for a, b in zip(cs, cs[1:]))                       # contiguous ranges of the slot, in owner order
+            own = sum(c.payload for c in cs)
+            assert max(c.payload for c in cs) - min(c.payload for c in cs) <= 2 * ALIGN + own // (8 * n)   # about equal shares
+        head = lay.unit_copies("head")
+        assert len(head) <= 2 * n and sum(c.payload for c in head) == emb.numel() * 2 + 300 * 4      # its own bias, and the tied weight from where "emb" put it
+        assert sum(lay.owner_bytes) < sum(s.nbytes for s in man.tensors.values()) + ALIGN * n * (len(man.units) + 1)   # stored once
+        assert max(lay.owner_bytes) - min(lay.owner_bytes) <= ALIGN * 4 * len(man.units) + 1024
+        assert lay.summary()["max_copies_per_unit"] <= 2 * n
+    assert build_layout(man, "range", 4).identity != build_layout(man, "flat", 4).identity
+    with pytest.raises(UnsupportedModel):
+        build_layout(man, "range", 4, min_shard_bytes=0)

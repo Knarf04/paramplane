@@ -142,6 +142,9 @@ def owner_view(endpoint, before=None):
 def concurrent_worker(endpoint, device, cfg_dir, ids, w, start, hold, out):
     """One worker process of the concurrent runs. w: index, block, depth, passes, base (file with the resident logits)."""
     try:
+        if os.environ.get("PP_PIN_WORKERS"):                         # measurement hygiene: PP_PIN_WORKERS = "c0,c1,...": one CPU core of its own per worker
+            cores = [int(c) for c in os.environ["PP_PIN_WORKERS"].split(",")] if "," in os.environ["PP_PIN_WORKERS"] else sorted(os.sched_getaffinity(0))
+            os.sched_setaffinity(0, {cores[(torch.device(device).index * 4 + w["index"]) % len(cores)]})
         from transformers import AutoConfig
         adapter = bamba_stepping(AutoConfig.from_pretrained(cfg_dir))
         with Client.connect(endpoint, device=device, worker=f"w{w['index']}@{device}") as c:

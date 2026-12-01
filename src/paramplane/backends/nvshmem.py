@@ -133,6 +133,10 @@ class NvshmemTransport(PeerTransport):
             for c in copies:
                 get(base + c.dst, src + c.src, c.nbytes, rank, s)    # one-sided: PE `rank` does nothing
 
+    def _split(self, stage, dst, split: dict, stream) -> None:
+        with self._here():
+            self.backend.split_copy(stage, dst, split, stream)
+
     def drain(self) -> None:
         self.backend.sync(self.device)
 

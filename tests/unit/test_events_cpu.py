@@ -27,7 +27,7 @@ def same(a, b):
 
 
 def start(endpoint, devices=("cpu:0", "cpu:1"), slots=2, layout="param", delivery="event", **options):
-    pl = Placement.sharded_stream(list(devices), slots=slots, layout=layout, delivery=delivery, min_shard_bytes=64)
+    pl = Placement.sharded_stream(list(devices), slots=slots, layout=layout, delivery=delivery, **({"min_shard_bytes": 64} if layout == "param" else {}))
     return Service.from_checkpoint(mixed_tensors(), pl, units=UNITS, options=options).start(endpoint)
 
 
@@ -42,7 +42,7 @@ def asynchronous(client):
     return side
 
 
-@pytest.mark.parametrize("layout", ["param", "flat"])
+@pytest.mark.parametrize("layout", ["param", "flat", "packed", "range"])
 def test_publication_precedes_completion_and_readers_wait_for_readiness(endpoint, layout):
     t = mixed_tensors()
     with start(endpoint, layout=layout, fill_delay=0.4) as svc:
@@ -59,7 +59,7 @@ def test_publication_precedes_completion_and_readers_wait_for_readiness(endpoint
             assert st["published_pending"] == 1 and st["pending_transfers"] == 1 and st["pool"]["slots"][lease["slot"]]["state"] == "IN_USE"
             c.backend.event_wait(ev, None)                                      # what every consuming stream does before it reads
             spec = svc.manifest.canonical("layers.1.w")
-            placed = next(p for p in svc.manifest.unit_layout("layers.1") if p.name == "layers.1.w")
+            placed = next(p for p in c._layout.slot_layout("layers.1") if p.name == "layers.1.w")
             assert same(view(c._slots[lease["slot"]], placed.slot_offset, spec), t["layers.1.w"])
             c.channel.ask("release", leases=[lease["lease"]])                   # without an event: the reader states that its work has finished
             t0 = time.time()

@@ -1,0 +1,774 @@
+{
+ "provenance": {
+  "git_commit": null,
+  "git_dirty": null,
+  "package_source_sha256": "8f4254880da22016c1ee62a0b87e51cd64f67ea8e065f802d88ce5c5b9995ce9",
+  "versions": {
+   "python": "3.12.13",
+   "torch": "2.13.0+cu130",
+   "triton": "3.7.1",
+   "transformers": "5.16.1",
+   "safetensors": "0.8.0",
+   "numpy": "2.3.5"
+  },
+  "argv": [
+   "trace_forward.py",
+   "--dir",
+   "/tmp/pp/bamba",
+   "--endpoint",
+   "/tmp/ppt/t",
+   "--devices",
+   "cuda:0",
+   "cuda:1",
+   "cuda:2",
+   "cuda:3",
+   "--layers",
+   "4",
+   "--block",
+   "64",
+   "--repeats",
+   "20",
+   "--backends",
+   "peer",
+   "nvshmem",
+   "--layouts",
+   "param",
+   "flat",
+   "packed",
+   "--out",
+   "/u/hshen14/paramplane-runs/trace4_packed"
+  ],
+  "host": "gpuc05.delta.ncsa.illinois.edu",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-2c54feaf-6202-3f6b-e792-23103d41df3a",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-2305caa0-d8f4-48b8-d56e-8af5fc9207c9",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 2,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-81b87c16-cb1a-fce3-fbc6-b371c8f4cc0c",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 3,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-b5fc36ac-c194-456b-a25f-db875cf105fb",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 4,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-e8043cf9-95e7-8cd0-d792-cba7b125fc1a",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 5,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-02b71183-9da4-da3c-7858-ad73ae6ea74f",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 6,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-a6d47325-3130-f9a7-7623-4d91ff2b2075",
+    "total_bytes": 42405855232
+   },
+   {
+    "index": 7,
+    "name": "NVIDIA A100-SXM4-40GB",
+    "uuid": "GPU-0d92c9f6-e047-bea9-50a6-ef5036d96559",
+    "total_bytes": 42405855232
+   }
+  ],
+  "cuda_visible_devices": "0,1,2,3,4,5,6,7",
+  "numeric": {
+   "torch": "2.13.0+cu130",
+   "matmul_tf32": false,
+   "cudnn_tf32": true,
+   "cudnn_enabled": true,
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "float32_matmul_precision": "highest",
+   "autocast": false,
+   "triton_f32_default": "ieee"
+  }
+ },
+ "checkpoint": "d902b194e0d5deb955714749df763a1138631a6247b08a5e04ced145c2c26320",
+ "layers": 4,
+ "layer_kinds": [
+  "mamba",
+  "mamba",
+  "mamba",
+  "mamba"
+ ],
+ "block_tokens": 64,
+ "repeats": 20,
+ "slots": 2,
+ "owners": 4,
+ "unit_bytes": [
+  556911872,
+  556911872,
+  556911872,
+  556911872
+ ],
+ "smoke": false,
+ "configurations": [
+  {
+   "transport": "peer",
+   "layout": "param",
+   "delivery": "event",
+   "copies_per_unit": [
+    28,
+    28,
+    24,
+    25
+   ],
+   "serial": {
+    "transfer_seconds": [
+     0.001995849423110485,
+     0.002096541691571474,
+     0.0020560172852128744,
+     0.00210493803024292
+    ],
+    "compute_seconds": [
+     0.004637434147298336,
+     0.004636608064174652,
+     0.004638035548850894,
+     0.004641436273232102
+    ],
+    "transfer_min_max": [
+     [
+      0.001984434202313423,
+      0.0020163627341389656
+     ],
+     [
+      0.0020113042555749416,
+      0.0021768431179225445
+     ],
+     [
+      0.002005442976951599,
+      0.002185497898608446
+     ],
+     [
+      0.002004440873861313,
+      0.002170301042497158
+     ]
+    ],
+    "compute_min_max": [
+     [
+      0.004620904102921486,
+      0.004670787137001753
+     ],
+     [
+      0.004618319217115641,
+      0.004690885078161955
+     ],
+     [
+      0.004623959306627512,
+      0.005399907939136028
+     ],
+     [
+      0.004621414002031088,
+      0.004657982848584652
+     ]
+    ]
+   },
+   "pipelined_seconds": 0.025577231775969267,
+   "pipelined_min_max": [
+    0.025494538247585297,
+    0.025857896078377962
+   ],
+   "device_syncs_by_the_package": 0,
+   "fingerprint": 0.004675586707890034,
+   "traced_pass": [
+    {
+     "unit": "layer.0",
+     "transfer_start_ms": 0.13899803161621094,
+     "transfer_end_ms": 3.1147003173828125,
+     "device_start_ms": 1.0814666748046875,
+     "device_end_ms": 8.209228515625
+    },
+    {
+     "unit": "layer.1",
+     "transfer_start_ms": 1.0571479797363281,
+     "transfer_end_ms": 3.423929214477539,
+     "device_start_ms": 8.209228515625,
+     "device_end_ms": 14.665842056274414
+    },
+    {
+     "unit": "layer.2",
+     "transfer_start_ms": 8.20612907409668,
+     "transfer_end_ms": 11.626482009887695,
+     "device_start_ms": 14.665842056274414,
+     "device_end_ms": 21.12126350402832
+    },
+    {
+     "unit": "layer.3",
+     "transfer_start_ms": 14.62697982788086,
+     "transfer_end_ms": 17.719745635986328,
+     "device_start_ms": 21.12126350402832,
+     "device_end_ms": 25.699138641357422
+    }
+   ],
+   "serial_sum_seconds": 0.026806860463693738,
+   "transfer_over_compute": [
+    0.43037795464399675,
+    0.45217142845664976,
+    0.44329485264990415,
+    0.45351005730325994
+   ],
+   "transfer_over_compute_total": 0.4448400672352799,
+   "same_result_as_resident": true
+  },
+  {
+   "transport": "peer",
+   "layout": "flat",
+   "delivery": "event",
+   "copies_per_unit": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "serial": {
+    "transfer_seconds": [
+     0.0012371484190225601,
+     0.0012222060468047857,
+     0.002473811386153102,
+     0.0024768225848674774
+    ],
+    "compute_seconds": [
+     0.0046350599732249975,
+     0.004636827856302261,
+     0.004637434612959623,
+     0.004643250023946166
+    ],
+    "transfer_min_max": [
+     [
+      0.001226307824254036,
+      0.0012435605749487877
+     ],
+     [
+      0.0012149070389568806,
+      0.0012348238378763199
+     ],
+     [
+      0.002455702982842922,
+      0.0024876222014427185
+     ],
+     [
+      0.0024640592746436596,
+      0.0025460408069193363
+     ]
+    ],
+    "compute_min_max": [
+     [
+      0.0046239192597568035,
+      0.004682037979364395
+     ],
+     [
+      0.0046240403316915035,
+      0.004662681836634874
+     ],
+     [
+      0.004619750659912825,
+      0.004671238362789154
+     ],
+     [
+      0.00462579308077693,
+      0.00485128303989768
+     ]
+    ]
+   },
+   "pipelined_seconds": 0.025127583649009466,
+   "pipelined_min_max": [
+    0.02507237996906042,
+    0.025499226059764624
+   ],
+   "device_syncs_by_the_package": 0,
+   "fingerprint": 0.004675586707890034,
+   "traced_pass": [
+    {
+     "unit": "layer.0",
+     "transfer_start_ms": 0.19073486328125,
+     "transfer_end_ms": 2.0017623901367188,
+     "device_start_ms": 0.48851966857910156,
+     "device_end_ms": 6.689548492431641
+    },
+    {
+     "unit": "layer.1",
+     "transfer_start_ms": 0.46372413635253906,
+     "transfer_end_ms": 2.0017623901367188,
+     "device_start_ms": 6.689548492431641,
+     "device_end_ms": 13.75579833984375
+    },
+    {
+     "unit": "layer.2",
+     "transfer_start_ms": 6.767034530639648,
+     "transfer_end_ms": 10.733604431152344,
+     "device_start_ms": 13.75579833984375,
+     "device_end_ms": 20.702123641967773
+    },
+    {
+     "unit": "layer.3",
+     "transfer_start_ms": 13.714790344238281,
+     "transfer_end_ms": 17.285585403442383,
+     "device_start_ms": 20.702123641967773,
+     "device_end_ms": 25.18153190612793
+    }
+   ],
+   "serial_sum_seconds": 0.025962560903280973,
+   "transfer_over_compute": [
+    0.26691098414456393,
+    0.2635866770735501,
+    0.533443938862204,
+    0.5334243411606115
+   ],
+   "transfer_over_compute_total": 0.3994049046435329,
+   "same_result_as_resident": true
+  },
+  {
+   "transport": "peer",
+   "layout": "packed",
+   "delivery": "event",
+   "copies_per_unit": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "serial": {
+    "transfer_seconds": [
+     0.0028348504565656185,
+     0.0028507602401077747,
+     0.0028844387270510197,
+     0.002845590002834797
+    ],
+    "compute_seconds": [
+     0.004635255550965667,
+     0.004635881166905165,
+     0.004636476980522275,
+     0.004634523531422019
+    ],
+    "transfer_min_max": [
+     [
+      0.0028166957199573517,
+      0.0028700660914182663
+     ],
+     [
+      0.002820152323693037,
+      0.0028835819102823734
+     ],
+     [
+      0.002850920893251896,
+      0.0029192878864705563
+     ],
+     [
+      0.0028228475712239742,
+      0.002875917125493288
+     ]
+    ],
+    "compute_min_max": [
+     [
+      0.004625913221389055,
+      0.0046753850765526295
+     ],
+     [
+      0.004624108783900738,
+      0.005186168011277914
+     ],
+     [
+      0.0046250117011368275,
+      0.004898902028799057
+     ],
+     [
+      0.00461853900924325,
+      0.004751498345285654
+     ]
+    ]
+   },
+   "pipelined_seconds": 0.02977503603324294,
+   "pipelined_min_max": [
+    0.02924874285236001,
+    0.030010845977813005
+   ],
+   "device_syncs_by_the_package": 0,
+   "fingerprint": 0.004675586707890034,
+   "traced_pass": [
+    {
+     "unit": "layer.0",
+     "transfer_start_ms": 0.21505355834960938,
+     "transfer_end_ms": 3.269195556640625,
+     "device_start_ms": 0.8502006530761719,
+     "device_end_ms": 10.406017303466797
+    },
+    {
+     "unit": "layer.1",
+     "transfer_start_ms": 0.8246898651123047,
+     "transfer_end_ms": 9.432554244995117,
+     "device_start_ms": 10.406017303466797,
+     "device_end_ms": 16.69621467590332
+    },
+    {
+     "unit": "layer.2",
+     "transfer_start_ms": 10.396003723144531,
+     "transfer_end_ms": 18.259048461914062,
+     "device_start_ms": 16.69621467590332,
+     "device_end_ms": 25.38585662841797
+    },
+    {
+     "unit": "layer.3",
+     "transfer_start_ms": 16.66545867919922,
+     "transfer_end_ms": 24.4293212890625,
+     "device_start_ms": 25.38585662841797,
+     "device_end_ms": 29.967069625854492
+    }
+   ],
+   "serial_sum_seconds": 0.029957776656374335,
+   "transfer_over_compute": [
+    0.6115845017379963,
+    0.6149338469801403,
+    0.6221186342924758,
+    0.6139983934792277
+   ],
+   "transfer_over_compute_total": 0.6156593107402555,
+   "same_result_as_resident": true
+  },
+  {
+   "transport": "nvshmem",
+   "layout": "param",
+   "delivery": "event",
+   "copies_per_unit": [
+    28,
+    28,
+    24,
+    25
+   ],
+   "serial": {
+    "transfer_seconds": [
+     0.002182157477363944,
+     0.0021892408840358257,
+     0.0022695555817335844,
+     0.0021793318446725607
+    ],
+    "compute_seconds": [
+     0.0046391268260777,
+     0.004640900529921055,
+     0.004638566402718425,
+     0.004639282589778304
+    ],
+    "transfer_min_max": [
+     [
+      0.002162856049835682,
+      0.0022157751955091953
+     ],
+     [
+      0.002162956167012453,
+      0.0022367238998413086
+     ],
+     [
+      0.002260478213429451,
+      0.0023369924165308475
+     ],
+     [
+      0.002140976022928953,
+      0.002229209989309311
+     ]
+    ],
+    "compute_min_max": [
+     [
+      0.004619701765477657,
+      0.004669975023716688
+     ],
+     [
+      0.004631261806935072,
+      0.004659474827349186
+     ],
+     [
+      0.004625943023711443,
+      0.004698979202657938
+     ],
+     [
+      0.004624669905751944,
+      0.004651520401239395
+     ]
+    ]
+   },
+   "pipelined_seconds": 0.0254271668381989,
+   "pipelined_min_max": [
+    0.025361770298331976,
+    0.027826189063489437
+   ],
+   "device_syncs_by_the_package": 0,
+   "fingerprint": 0.004675586707890034,
+   "traced_pass": [
+    {
+     "unit": "layer.0",
+     "transfer_start_ms": 0.15473365783691406,
+     "transfer_end_ms": 3.404855728149414,
+     "device_start_ms": 0.6718635559082031,
+     "device_end_ms": 9.044170379638672
+    },
+    {
+     "unit": "layer.1",
+     "transfer_start_ms": 0.6630420684814453,
+     "transfer_end_ms": 6.038904190063477,
+     "device_start_ms": 9.044170379638672,
+     "device_end_ms": 14.828920364379883
+    },
+    {
+     "unit": "layer.2",
+     "transfer_start_ms": 9.090185165405273,
+     "transfer_end_ms": 13.337373733520508,
+     "device_start_ms": 14.828920364379883,
+     "device_end_ms": 20.368099212646484
+    },
+    {
+     "unit": "layer.3",
+     "transfer_start_ms": 14.768600463867188,
+     "transfer_end_ms": 18.40806007385254,
+     "device_start_ms": 20.368099212646484,
+     "device_end_ms": 24.941682815551758
+    }
+   ],
+   "serial_sum_seconds": 0.0273781621363014,
+   "transfer_over_compute": [
+    0.47038107798594503,
+    0.47172760327898394,
+    0.48927952834813676,
+    0.4697562182295741
+   ],
+   "transfer_over_compute_total": 0.47528529785257406,
+   "same_result_as_resident": true
+  },
+  {
+   "transport": "nvshmem",
+   "layout": "flat",
+   "delivery": "event",
+   "copies_per_unit": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "serial": {
+    "transfer_seconds": [
+     0.0013097389601171017,
+     0.0012921513989567757,
+     0.0025552534498274326,
+     0.0025786322075873613
+    ],
+    "compute_seconds": [
+     0.004640454426407814,
+     0.004636822966858745,
+     0.004639267455786467,
+     0.004637598991394043
+    ],
+    "transfer_min_max": [
+     [
+      0.0012927320785820484,
+      0.0016364539042115211
+     ],
+     [
+      0.0012805592268705368,
+      0.0013173087500035763
+     ],
+     [
+      0.00254199281334877,
+      0.0025801858864724636
+     ],
+     [
+      0.0025056260637938976,
+      0.003134360071271658
+     ]
+    ],
+    "compute_min_max": [
+     [
+      0.004622946958988905,
+      0.0047330427914857864
+     ],
+     [
+      0.004622896667569876,
+      0.004667740780860186
+     ],
+     [
+      0.004627666901797056,
+      0.0047836569137871265
+     ],
+     [
+      0.0046306210570037365,
+      0.006446219049394131
+     ]
+    ]
+   },
+   "pipelined_seconds": 0.022792755626142025,
+   "pipelined_min_max": [
+    0.02264552004635334,
+    0.022995724342763424
+   ],
+   "device_syncs_by_the_package": 0,
+   "fingerprint": 0.004675586707890034,
+   "traced_pass": [
+    {
+     "unit": "layer.0",
+     "transfer_start_ms": 0.179290771484375,
+     "transfer_end_ms": 2.001523971557617,
+     "device_start_ms": 0.47969818115234375,
+     "device_end_ms": 6.660699844360352
+    },
+    {
+     "unit": "layer.1",
+     "transfer_start_ms": 0.44846534729003906,
+     "transfer_end_ms": 2.001523971557617,
+     "device_start_ms": 6.660699844360352,
+     "device_end_ms": 12.394189834594727
+    },
+    {
+     "unit": "layer.2",
+     "transfer_start_ms": 6.762981414794922,
+     "transfer_end_ms": 11.23046875,
+     "device_start_ms": 12.394189834594727,
+     "device_end_ms": 18.369197845458984
+    },
+    {
+     "unit": "layer.3",
+     "transfer_start_ms": 12.371063232421875,
+     "transfer_end_ms": 16.36815071105957,
+     "device_start_ms": 18.369197845458984,
+     "device_end_ms": 22.94325828552246
+    }
+   ],
+   "serial_sum_seconds": 0.02628991985693574,
+   "transfer_over_compute": [
+    0.2822436855889938,
+    0.2786717129794055,
+    0.5507881307080745,
+    0.5560274211661055
+   ],
+   "transfer_over_compute_total": 0.41692982888410524,
+   "same_result_as_resident": true
+  },
+  {
+   "transport": "nvshmem",
+   "layout": "packed",
+   "delivery": "event",
+   "copies_per_unit": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "serial": {
+    "transfer_seconds": [
+     0.0030998606234788895,
+     0.003052471438422799,
+     0.003071456914767623,
+     0.0030769926961511374
+    ],
+    "compute_seconds": [
+     0.004636557772755623,
+     0.00463699852116406,
+     0.004632435040548444,
+     0.004637379199266434
+    ],
+    "transfer_min_max": [
+     [
+      0.0029836380854249,
+      0.003176177851855755
+     ],
+     [
+      0.0029778569005429745,
+      0.0031131599098443985
+     ],
+     [
+      0.0029780170880258083,
+      0.0031228079460561275
+     ],
+     [
+      0.002996311988681555,
+      0.0031834100373089314
+     ]
+    ],
+    "compute_min_max": [
+     [
+      0.004622685723006725,
+      0.004677488934248686
+     ],
+     [
+      0.004618840292096138,
+      0.006098279729485512
+     ],
+     [
+      0.004619681276381016,
+      0.006652895826846361
+     ],
+     [
+      0.004621424246579409,
+      0.0046761357225477695
+     ]
+    ]
+   },
+   "pipelined_seconds": 0.028633485548198223,
+   "pipelined_min_max": [
+    0.028158308006823063,
+    0.02987398998811841
+   ],
+   "device_syncs_by_the_package": 0,
+   "fingerprint": 0.004675586707890034,
+   "traced_pass": [
+    {
+     "unit": "layer.0",
+     "transfer_start_ms": 0.164031982421875,
+     "transfer_end_ms": 4.194974899291992,
+     "device_start_ms": 0.8635520935058594,
+     "device_end_ms": 10.752439498901367
+    },
+    {
+     "unit": "layer.1",
+     "transfer_start_ms": 0.8637905120849609,
+     "transfer_end_ms": 7.755041122436523,
+     "device_start_ms": 10.752439498901367,
+     "device_end_ms": 17.212867736816406
+    },
+    {
+     "unit": "layer.2",
+     "transfer_start_ms": 10.67209243774414,
+     "transfer_end_ms": 15.810489654541016,
+     "device_start_ms": 17.212867736816406,
+     "device_end_ms": 23.687362670898438
+    },
+    {
+     "unit": "layer.3",
+     "transfer_start_ms": 17.194032669067383,
+     "transfer_end_ms": 21.7134952545166,
+     "device_start_ms": 23.687362670898438,
+     "device_end_ms": 28.255939483642578
+    }
+   ],
+   "serial_sum_seconds": 0.03084415220655501,
+   "transfer_over_compute": [
+    0.6685693946689603,
+    0.6582860495837543,
+    0.6630329163566613,
+    0.663519751983593
+   ],
+   "transfer_over_compute_total": 0.663351986115068,
+   "same_result_as_resident": true
+  }
+ ],
+ "resident_fingerprint": 0.004675586707890034,
+ "resident_seconds": 0.018271401058882475,
+ "resident_min_max": [
+  0.018229887820780277,
+  0.01835128478705883
+ ]
+}

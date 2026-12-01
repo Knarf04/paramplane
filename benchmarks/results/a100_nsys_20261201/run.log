@@ -1,0 +1,71 @@
+resident: 4 layers in 18.623 ms (block of 64 tokens)
+  serial sum 28.976 ms | pipelined 27.245 ms | resident 18.623 ms | device-wide synchronizations by the package: 0
+--- peer_param_nomps
+processes with device activity: 6; kernels of the worker: 34524; kernels of others: 97920; memory copies: 7918 (by others: 7897)
+phase                   n  wall ms  kernels  busy ms  span ms  idle ms  others: copies  copy ms  kernels  kern ms
+resident pass           3   18.617      244   18.127   18.565    0.444               0    0.000        0    0.000
+pipelined pass          3   27.322      244   24.494   24.831    0.338              13    0.594        0    0.000
+serial compute 0        3    4.817       61    4.526    4.750    0.229               0    0.000        0    0.000
+serial compute 1        3    4.905       61    4.526    4.841    0.318               0    0.000        0    0.000
+serial compute 2        3    4.910       61    4.516    4.839    0.323               0    0.000        0    0.000
+serial compute 3        3    4.884       61    4.526    4.831    0.299               0    0.000        0    0.000
+resident: 4 layers in 18.621 ms (block of 64 tokens)
+  serial sum 30.490 ms | pipelined 30.074 ms | resident 18.621 ms | device-wide synchronizations by the package: 0
+--- peer_packed_nomps
+processes with device activity: 6; kernels of the worker: 35285; kernels of others: 114150; memory copies: 11320 (by others: 11299)
+phase                   n  wall ms  kernels  busy ms  span ms  idle ms  others: copies  copy ms  kernels  kern ms
+resident pass           3   18.612      244   18.144   18.563    0.414               0    0.000        0    0.000
+pipelined pass          3   30.065      244   24.720   26.738    2.054               5    0.837        3    3.062
+serial compute 0        3    4.776       61    4.521    4.724    0.209               0    0.000        0    0.000
+serial compute 1        3    4.755       61    4.517    4.704    0.188               0    0.000        0    0.000
+serial compute 2        3    4.764       61    4.521    4.716    0.191               0    0.000        0    0.000
+serial compute 3        3    4.762       61    4.519    4.713    0.189               0    0.000        0    0.000
+resident: 4 layers in 18.629 ms (block of 64 tokens)
+  serial sum 26.966 ms | pipelined 22.520 ms | resident 18.629 ms | device-wide synchronizations by the package: 0
+--- nvshmem_flat_nomps
+processes with device activity: 6; kernels of the worker: 6318; kernels of others: 77855; memory copies: 6652 (by others: 5286)
+phase                   n  wall ms  kernels  busy ms  span ms  idle ms  others: copies  copy ms  kernels  kern ms
+resident: 4 layers in 18.628 ms (block of 64 tokens)
+  serial sum 28.626 ms | pipelined 26.149 ms | resident 18.628 ms | device-wide synchronizations by the package: 0
+--- nvshmem_param_nomps
+processes with device activity: 6; kernels of the worker: 18442; kernels of others: 114587; memory copies: 11998 (by others: 9645)
+phase                   n  wall ms  kernels  busy ms  span ms  idle ms  others: copies  copy ms  kernels  kern ms
+==== MPS ON
+/usr/bin/nvidia-cuda-mps-control
+      8 Default
+MPS control daemon: 1084003 
+resident: 4 layers in 18.603 ms (block of 64 tokens)
+  serial sum 28.121 ms | pipelined 21.785 ms | resident 18.603 ms | device-wide synchronizations by the package: 0
+--- peer_param_mps
+processes with device activity: 6; kernels of the worker: 35029; kernels of others: 97920; memory copies: 7918 (by others: 7897)
+phase                   n  wall ms  kernels  busy ms  span ms  idle ms  others: copies  copy ms  kernels  kern ms
+resident pass           3   18.598      244   18.109   18.548    0.440               0    0.000        0    0.000
+pipelined pass          3   21.773      244   18.697   19.564    0.867              19    1.054        0    0.000
+serial compute 0        3    4.959       61    4.536    4.861    0.326               0    0.000        0    0.000
+serial compute 1        3    4.787       61    4.529    4.740    0.211               0    0.000        0    0.000
+serial compute 2        3    4.822       61    4.525    4.775    0.251               0    0.000        0    0.000
+serial compute 3        3    4.852       61    4.533    4.799    0.264               0    0.000        0    0.000
+resident: 4 layers in 18.650 ms (block of 64 tokens)
+  serial sum 30.135 ms | pipelined 24.788 ms | resident 18.650 ms | device-wide synchronizations by the package: 0
+--- peer_packed_mps
+processes with device activity: 6; kernels of the worker: 34964; kernels of others: 114150; memory copies: 11320 (by others: 11299)
+phase                   n  wall ms  kernels  busy ms  span ms  idle ms  others: copies  copy ms  kernels  kern ms
+resident pass           3   18.644      244   18.094   18.550    0.449               0    0.000        0    0.000
+pipelined pass          3   24.777      244   19.530   21.770    2.240               5    1.215        3    2.538
+serial compute 0        3    4.809       61    4.550    4.762    0.212               0    0.000        0    0.000
+serial compute 1        3    4.787       61    4.515    4.735    0.184               0    0.000        0    0.000
+serial compute 2        3    4.763       61    4.519    4.717    0.198               0    0.000        0    0.000
+serial compute 3        3    4.767       61    4.539    4.720    0.185               0    0.000        0    0.000
+resident: 4 layers in 18.631 ms (block of 64 tokens)
+  serial sum 25.929 ms | pipelined 20.630 ms | resident 18.631 ms | device-wide synchronizations by the package: 0
+--- nvshmem_flat_mps
+processes with device activity: 6; kernels of the worker: 6318; kernels of others: 77844; memory copies: 6652 (by others: 5286)
+phase                   n  wall ms  kernels  busy ms  span ms  idle ms  others: copies  copy ms  kernels  kern ms
+MPS servers while running: 1
+after quit: control 0, server 0
+[2026-12-01 03:48:22.623 Control 1084003] NEW UI
+[2026-12-01 03:48:22.623 Control 1084003] Cmd:quit
+[2026-12-01 03:48:22.623 Control 1084003] Try shutting down server 1084035, backoff is disabled
+[2026-12-01 03:48:23.914 Control 1084003] Server 1084035 exited with status 0
+[2026-12-01 03:48:23.914 Control 1084003] Exit with status 0
+==== NSYS DONE

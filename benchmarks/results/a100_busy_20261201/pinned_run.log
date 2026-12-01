@@ -1,0 +1,44 @@
+MPS: off; workers pinned to their own cores: True
+replicated       None    None   aligned      1557 ± 4     tok/s  per worker [390, 389, 390, 391]  wait p50 0.00 p99 0.0 ms  gpu 32.7 GiB  accepted True
+replicated       None    None   staggered    1141 ± 5     tok/s  per worker [480, 410, 314, 285]  wait p50 0.00 p99 0.0 ms  gpu 32.8 GiB  accepted True
+sharded x4       peer    param  aligned       976 ± 9     tok/s  per worker [254, 250, 245, 244]  wait p50 9.87 p99 13.4 ms  gpu 23.3 GiB  accepted True
+sharded x4       peer    param  staggered     637 ± 25    tok/s  per worker [319, 256, 194, 159]  wait p50 9.78 p99 14.7 ms  gpu 23.4 GiB  accepted True
+sharded x4       peer    flat   aligned      1034 ± 18    tok/s  per worker [264, 263, 259, 259]  wait p50 8.77 p99 16.5 ms  gpu 22.4 GiB  accepted True
+sharded x4       peer    flat   staggered     678 ± 14    tok/s  per worker [335, 265, 206, 170]  wait p50 9.41 p99 16.2 ms  gpu 22.5 GiB  accepted True
+sharded x4       peer    range  aligned      1004 ± 7     tok/s  per worker [263, 257, 251, 252]  wait p50 8.77 p99 13.3 ms  gpu 23.3 GiB  accepted True
+sharded x4       peer    range  staggered     652 ± 24    tok/s  per worker [324, 264, 199, 163]  wait p50 9.57 p99 14.6 ms  gpu 23.4 GiB  accepted True
+sharded x4       nvshmem param  aligned      1212 ± 4     tok/s  per worker [311, 303, 303, 307]  wait p50 7.45 p99 13.3 ms  gpu 25.7 GiB  accepted True
+sharded x4       nvshmem param  staggered     819 ± 15    tok/s  per worker [380, 314, 240, 205]  wait p50 8.37 p99 14.3 ms  gpu 25.7 GiB  accepted True
+sharded x4       nvshmem flat   aligned      1242 ± 14    tok/s  per worker [321, 315, 311, 311]  wait p50 7.24 p99 16.0 ms  gpu 24.9 GiB  accepted True
+sharded x4       nvshmem flat   staggered     820 ± 25    tok/s  per worker [394, 323, 246, 205]  wait p50 8.50 p99 14.8 ms  gpu 24.9 GiB  accepted True
+sharded x4       nvshmem range  aligned      1214 ± 5     tok/s  per worker [305, 306, 304, 309]  wait p50 7.59 p99 13.0 ms  gpu 25.7 GiB  accepted True
+sharded x4       nvshmem range  staggered     812 ± 18    tok/s  per worker [383, 315, 241, 203]  wait p50 8.33 p99 14.1 ms  gpu 25.7 GiB  accepted True
+{"runs": 14, "not_accepted": 0}
+==== MPS ON
+/usr/bin/nvidia-cuda-mps-control
+      8 Default
+MPS control daemon: 1055312 
+MPS: on; workers pinned to their own cores: True
+replicated       None    None   aligned      1555 ± 3     tok/s  per worker [389, 389, 391, 390]  wait p50 0.00 p99 0.0 ms  gpu 32.7 GiB  accepted True
+replicated       None    None   staggered    1137 ± 4     tok/s  per worker [479, 410, 314, 284]  wait p50 0.00 p99 0.0 ms  gpu 32.8 GiB  accepted True
+sharded x4       peer    param  aligned      1378 ± 1     tok/s  per worker [345, 345, 345, 345]  wait p50 5.30 p99 12.3 ms  gpu 23.3 GiB  accepted True
+sharded x4       peer    param  staggered     949 ± 22    tok/s  per worker [430, 363, 279, 237]  wait p50 5.81 p99 9.5 ms  gpu 23.4 GiB  accepted True
+sharded x4       peer    flat   aligned      1378 ± 10    tok/s  per worker [361, 345, 353, 347]  wait p50 4.93 p99 13.7 ms  gpu 22.4 GiB  accepted True
+sharded x4       peer    flat   staggered     929 ± 41    tok/s  per worker [428, 363, 273, 232]  wait p50 6.17 p99 13.3 ms  gpu 22.5 GiB  accepted True
+sharded x4       peer    range  aligned      1376 ± 1     tok/s  per worker [344, 344, 344, 345]  wait p50 4.81 p99 12.3 ms  gpu 23.3 GiB  accepted True
+sharded x4       peer    range  staggered     957 ± 20    tok/s  per worker [434, 362, 281, 239]  wait p50 5.68 p99 9.7 ms  gpu 23.4 GiB  accepted True
+sharded x4       nvshmem param  aligned      1404 ± 8     tok/s  per worker [360, 351, 357, 351]  wait p50 4.94 p99 12.3 ms  gpu 25.7 GiB  accepted True
+sharded x4       nvshmem param  staggered     963 ± 21    tok/s  per worker [434, 368, 285, 241]  wait p50 5.99 p99 10.3 ms  gpu 25.7 GiB  accepted True
+sharded x4       nvshmem flat   aligned      1380 ± 13    tok/s  per worker [363, 356, 345, 346]  wait p50 4.97 p99 14.1 ms  gpu 24.9 GiB  accepted True
+sharded x4       nvshmem flat   staggered     935 ± 47    tok/s  per worker [431, 364, 276, 233]  wait p50 6.22 p99 13.5 ms  gpu 24.9 GiB  accepted True
+sharded x4       nvshmem range  aligned      1405 ± 9     tok/s  per worker [365, 351, 351, 355]  wait p50 4.95 p99 12.2 ms  gpu 25.7 GiB  accepted True
+sharded x4       nvshmem range  staggered     960 ± 22    tok/s  per worker [434, 364, 285, 240]  wait p50 6.10 p99 10.3 ms  gpu 25.7 GiB  accepted True
+{"runs": 14, "not_accepted": 0}
+MPS servers while running: 1
+after quit: control 0, server 0
+[2026-12-01 03:29:03.503 Control 1055312] NEW UI
+[2026-12-01 03:29:03.504 Control 1055312] Cmd:quit
+[2026-12-01 03:29:03.504 Control 1055312] Try shutting down server 1055456, backoff is disabled
+[2026-12-01 03:29:04.580 Control 1055312] Server 1055456 exited with status 0
+[2026-12-01 03:29:04.580 Control 1055312] Exit with status 0
+==== BUSY DONE

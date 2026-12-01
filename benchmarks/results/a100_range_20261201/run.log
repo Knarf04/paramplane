@@ -1,0 +1,158 @@
+22 passed, 69 deselected, 1 warning in 212.12s (0:03:32)
+resident: 4 layers in 18.230 ms (block of 64 tokens)
+
+peer, param layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531     28        1.995       4.631                0.43
+  1        mamba        531     28        2.032       4.634                0.44
+  2        mamba        531     24        2.044       4.630                0.44
+  3        mamba        531     25        2.049       4.633                0.44
+  total                2124    105        8.119      18.528                0.44
+  serial sum 26.647 ms | pipelined 25.515 ms | resident 18.230 ms | device-wide synchronizations by the package: 0
+
+peer, flat layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      1        1.238       4.637                0.27
+  1        mamba        531      1        1.224       4.632                0.26
+  2        mamba        531      1        2.473       4.633                0.53
+  3        mamba        531      2        2.475       4.633                0.53
+  total                2124      5        7.410      18.535                0.40
+  serial sum 25.945 ms | pipelined 25.037 ms | resident 18.230 ms | device-wide synchronizations by the package: 0
+
+peer, packed layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      5        2.847       4.632                0.61
+  1        mamba        531      5        2.902       4.634                0.63
+  2        mamba        531      5        2.871       4.631                0.62
+  3        mamba        531      5        2.889       4.635                0.62
+  total                2124     20       11.509      18.531                0.62
+  serial sum 30.040 ms | pipelined 29.675 ms | resident 18.230 ms | device-wide synchronizations by the package: 0
+
+peer, range layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      4        1.964       4.634                0.42
+  1        mamba        531      4        1.991       4.634                0.43
+  2        mamba        531      4        1.993       4.636                0.43
+  3        mamba        531      4        1.988       4.633                0.43
+  total                2124     16        7.936      18.537                0.43
+  serial sum 26.473 ms | pipelined 25.836 ms | resident 18.230 ms | device-wide synchronizations by the package: 0
+
+nvshmem, param layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531     28        2.232       4.638                0.48
+  1        mamba        531     28        2.311       4.640                0.50
+  2        mamba        531     24        2.322       4.637                0.50
+  3        mamba        531     25        2.278       4.635                0.49
+  total                2124    105        9.143      18.550                0.49
+  serial sum 27.693 ms | pipelined 25.332 ms | resident 18.230 ms | device-wide synchronizations by the package: 0
+
+nvshmem, flat layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      1        1.312       4.632                0.28
+  1        mamba        531      1        1.297       4.637                0.28
+  2        mamba        531      1        2.558       4.633                0.55
+  3        mamba        531      2        2.584       4.636                0.56
+  total                2124      5        7.751      18.538                0.42
+  serial sum 26.289 ms | pipelined 22.715 ms | resident 18.230 ms | device-wide synchronizations by the package: 0
+
+nvshmem, packed layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      5        3.019       4.634                0.65
+  1        mamba        531      5        3.008       4.642                0.65
+  2        mamba        531      5        2.984       4.629                0.64
+  3        mamba        531      5        2.989       4.634                0.65
+  total                2124     20       12.000      18.540                0.65
+  serial sum 30.540 ms | pipelined 28.527 ms | resident 18.230 ms | device-wide synchronizations by the package: 0
+
+nvshmem, range layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      4        2.162       4.634                0.47
+  1        mamba        531      4        2.162       4.636                0.47
+  2        mamba        531      4        2.251       4.632                0.49
+  3        mamba        531      4        2.162       4.635                0.47
+  total                2124     16        8.737      18.537                0.47
+  serial sum 27.274 ms | pipelined 25.099 ms | resident 18.230 ms | device-wide synchronizations by the package: 0
+==== MPS ON
+/usr/bin/nvidia-cuda-mps-control
+      8 Default
+MPS control daemon: 965389 
+resident: 4 layers in 18.243 ms (block of 64 tokens)
+
+peer, param layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531     28        1.903       4.629                0.41
+  1        mamba        531     28        1.951       4.628                0.42
+  2        mamba        531     24        1.993       4.631                0.43
+  3        mamba        531     25        1.947       4.627                0.42
+  total                2124    105        7.794      18.516                0.42
+  serial sum 26.309 ms | pipelined 21.180 ms | resident 18.243 ms | device-wide synchronizations by the package: 0
+
+peer, flat layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      1        0.977       4.627                0.21
+  1        mamba        531      1        0.964       4.625                0.21
+  2        mamba        531      1        2.217       4.628                0.48
+  3        mamba        531      2        2.291       4.626                0.50
+  total                2124      5        6.449      18.506                0.35
+  serial sum 24.956 ms | pipelined 20.418 ms | resident 18.243 ms | device-wide synchronizations by the package: 0
+
+peer, packed layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      5        2.599       4.629                0.56
+  1        mamba        531      5        2.593       4.624                0.56
+  2        mamba        531      5        2.630       4.627                0.57
+  3        mamba        531      5        2.598       4.626                0.56
+  total                2124     20       10.421      18.506                0.56
+  serial sum 28.927 ms | pipelined 24.370 ms | resident 18.243 ms | device-wide synchronizations by the package: 0
+
+peer, range layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      4        1.756       4.630                0.38
+  1        mamba        531      4        1.801       4.626                0.39
+  2        mamba        531      4        1.801       4.631                0.39
+  3        mamba        531      4        1.788       4.630                0.39
+  total                2124     16        7.146      18.516                0.39
+  serial sum 25.662 ms | pipelined 21.142 ms | resident 18.243 ms | device-wide synchronizations by the package: 0
+
+nvshmem, param layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531     28        1.960       4.631                0.42
+  1        mamba        531     28        1.997       4.628                0.43
+  2        mamba        531     24        2.058       4.629                0.44
+  3        mamba        531     25        1.984       4.625                0.43
+  total                2124    105        7.999      18.513                0.43
+  serial sum 26.512 ms | pipelined 21.418 ms | resident 18.243 ms | device-wide synchronizations by the package: 0
+
+nvshmem, flat layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      1        1.000       4.627                0.22
+  1        mamba        531      1        0.990       4.624                0.21
+  2        mamba        531      1        2.258       4.626                0.49
+  3        mamba        531      2        2.259       4.628                0.49
+  total                2124      5        6.507      18.506                0.35
+  serial sum 25.012 ms | pipelined 20.364 ms | resident 18.243 ms | device-wide synchronizations by the package: 0
+
+nvshmem, packed layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      5        2.761       4.627                0.60
+  1        mamba        531      5        2.745       4.626                0.59
+  2        mamba        531      5        2.788       4.629                0.60
+  3        mamba        531      5        2.754       4.629                0.59
+  total                2124     20       11.047      18.510                0.60
+  serial sum 29.557 ms | pipelined 24.568 ms | resident 18.243 ms | device-wide synchronizations by the package: 0
+
+nvshmem, range layout, 4 owners, event delivery
+  layer    kind         MiB    ops  transfer ms  compute ms  transfer / compute
+  0        mamba        531      4        1.904       4.645                0.41
+  1        mamba        531      4        1.926       4.638                0.42
+  2        mamba        531      4        2.008       4.641                0.43
+  3        mamba        531      4        1.948       4.640                0.42
+  total                2124     16        7.786      18.564                0.42
+  serial sum 26.350 ms | pipelined 21.486 ms | resident 18.243 ms | device-wide synchronizations by the package: 0
+MPS servers while running: 1
+after quit: control 0, server 0
+[2026-12-01 02:24:34.520 Control 965389] NEW UI
+[2026-12-01 02:24:34.520 Control 965389] Cmd:quit
+[2026-12-01 02:24:34.520 Control 965389] Try shutting down server 966141, backoff is disabled
+[2026-12-01 02:24:35.434 Control 965389] Server 966141 exited with status 0
+[2026-12-01 02:24:35.434 Control 965389] Exit with status 0

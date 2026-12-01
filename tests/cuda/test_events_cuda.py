@@ -34,11 +34,12 @@ def same(a, b):
     return a.dtype == b.dtype and a.shape == b.shape and torch.equal(a.cpu(), b.cpu())
 
 
-@pytest.mark.parametrize("layout", ["param", "flat"])
+@pytest.mark.parametrize("layout", ["param", "flat", "packed", "range"])
 def test_stalled_transfer_is_published_first_and_read_after_it_completes(endpoint, layout):
     t = big_tensors()
     with start(endpoint, layout=layout, stall_ops=60) as svc:
-        assert svc.plan.layout["kind"] == layout and (layout == "flat" or svc.plan.layout["split_tensors"] == 6)
+        assert svc.plan.layout["kind"] == layout and (layout == "flat" or svc.plan.layout["split_tensors"] >= 6)
+        assert layout != "packed" or svc.plan.layout["max_copies_per_unit"] == 3                   # two owners: two transfers and one copy-out per unit
         with Client.connect(endpoint, device=DEV) as c:
             with c.use("layers.0") as w:                                        # the first use pays for library start-up in the owner: not judged
                 w["layers.0.w"].sum().item()
@@ -63,11 +64,12 @@ def test_stalled_transfer_is_published_first_and_read_after_it_completes(endpoin
         assert status(endpoint, verify=True, full=True)["owners"][0]["verify"]["intact"]
 
 
-def test_slot_is_not_overwritten_under_a_delayed_reader_on_another_stream(endpoint):
+@pytest.mark.parametrize("layout", ["param", "packed", "range"])
+def test_slot_is_not_overwritten_under_a_delayed_reader_on_another_stream(endpoint, layout):
     """One slot. The reader's work on a unit runs on a side stream behind a long computation; the block is left at once and the next
     unit is requested immediately. The overwrite must follow the side stream's read."""
     t = big_tensors()
-    with start(endpoint, slots=1):
+    with start(endpoint, slots=1, layout=layout):
         with Client.connect(endpoint, device=DEV) as c:
             side = torch.cuda.Stream()
             got = []
@@ -114,8 +116,8 @@ def test_model_outputs_are_identical_in_every_layout_and_delivery(endpoint):
     ids = torch.randint(0, 37, (2, 11), generator=torch.Generator().manual_seed(3)).cuda()
     want = ref(ids).cpu()
     outs = {}
-    for layout, delivery in (("param", "event"), ("flat", "event"), ("param", "sync"), ("flat", "sync")):
-        pl = Placement.sharded_stream([DEV, DEV], slots=2, allow_shared_device=True, layout=layout, delivery=delivery, min_shard_bytes=64)
+    for layout, delivery in (("param", "event"), ("flat", "event"), ("param", "sync"), ("flat", "sync"), ("packed", "event"), ("packed", "sync"), ("range", "event"), ("range", "sync")):
+        pl = Placement.sharded_stream([DEV, DEV], slots=2, allow_shared_device=True, layout=layout, delivery=delivery, **({"min_shard_bytes": 64} if layout == "param" else {}))
         with Service.from_checkpoint(ref.state_dict(), pl, units=prefix_units(UNITS), ties=TIES).start(endpoint) as svc:
             assert layout == "flat" or svc.plan.layout["split_tensors"] > 0
             for depth in (0, 1):
